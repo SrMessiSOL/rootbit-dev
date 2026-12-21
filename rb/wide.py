@@ -52,7 +52,8 @@ def lower(source):
             return lo,hi
         if isinstance(n.op,ast.Mult):
             # Base 2^32 convolution. Any nonzero high-high product overflows.
-            output.append(f'require {h}*{k} == 0')
+            if h != '0' and k != '0':
+                output.append(f'require {h}*{k} == 0')
             p=bind(f'({a}%{B})*({b}%{B})')
             u=bind(f'({a}/{B})*({b}%{B})+{p}/{B}')
             v=bind(f'({b}/{B})*({a}%{B})+{u}%{B}')
