@@ -5,7 +5,7 @@ from pathlib import Path
 from zipfile import ZipFile,ZipInfo,ZIP_STORED
 
 root=Path(__file__).resolve().parents[1]
-modules='__init__ adaptive client codec compact compiler dev division evaluation fixture features flow frontend ir language layouts localopt opt paired precision ranges35 profile project ratio registry sbpf schedule solana terminal tlv tuned wide'
+modules='__init__ adaptive client codec compact compiler dev digits37 division evaluation fixture features flow frontend ir language layouts localopt opt paired precision ranges35 profile project ratio registry sbpf schedule solana terminal tlv tuned wide'
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output', type=Path, default=root/'docs/compiler.zip')
 with ZipFile(parser.parse_args().output,'w') as bundle:

@@ -1,4 +1,4 @@
-# Rootbit 3.5 language guide
+# Rootbit 3.7 language guide
 
 See [verification](verified/README.md) for invariant, ensures, old, safe and the verify command.
 Rootbit compiles trusted .root source into binary IR and direct sBPFv3 ELF. No interpreter or project runtime is deployed. See [binary architecture](BINARY.md).
@@ -107,6 +107,12 @@ rootbit build --emit asm
 ~~~
 
 Commit Rootbit.json, Rootbit.lock and vendor. add snapshots a local file under its SHA-256 digest. Only fn, struct and enum declarations and comments are accepted. use imports pinned declarations at that line. Re-add to update the snapshot. rootbit remove math drops its lock entry. There is no registry, network resolution, install hook or transitive dependency resolver.
+
+## Account queries and compiler profiles in 3.7
+
+Both SPL account layouts expose full-width option tags. A token program can require `source.delegate_option == 0` without narrowing the tag. See [strict and compatibility extension queries](token22/README.md#query-modes-in-37) for truncation behavior.
+
+The generic `--digits37` flag optimizes eligible wide division. Use it separately from the specialized finance profiles. The [finance build guide](compare/V37.md) describes the exact source layout, compact errors, runtime assumptions and verification limits.
 
 ## New in 0.9
 

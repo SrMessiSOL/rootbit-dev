@@ -1,0 +1,33 @@
+{
+  "heads": {
+    "Solizardking/Crust": "50cf13ded6c60a87977547197ecbfbf082d8b9b8",
+    "TheTradoor/Sated": "0c7b5e12f1b0504fcd170450c2f130f5076082d2",
+    "aeyakovenko/lean-svm": "882e2dae6e2fa1984b6d3241c416fb6bcb4c5da3",
+    "anthropics/rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "blueshift-gg/quasar": "b0de7db4cd271654a2dcf78807dd865e98e0b339",
+    "Lean-Client/lean-rattle": "d9db05979dbe443e50ad96aaa45c0f5a1b36365a"
+  },
+  "registry": {
+    "anchor-lang": [
+      "1.2.2",
+      "ce734f46dca7bc34c93f206871293d0bebaa89184d92231e1cd7a3c532993585"
+    ],
+    "pinocchio": [
+      "0.12.0",
+      "402c0799a02d9b979837f50cade9f758898813430873542b87a62aaa3d56022a"
+    ],
+    "typesol": [
+      "0.51.0",
+      "sha512-wM88ngS9flw75mRbfIh3qN//3uejIYYUmA9ruRNuFxO/4abBD03T7yD/LZlDWK2evAvYadxKj3XcMBi7jvVZ+Q==",
+      null
+    ]
+  },
+  "platform": "v1.59",
+  "tags": {
+    "anza-xyz/platform-tools:v1.59": "3c4a7954e523b5a29227b329138631caddee399e",
+    "anza-xyz/pinocchio:pinocchio@0.12.0": "unresolved",
+    "anza-xyz/pinocchio:v0.12.0": "unresolved",
+    "solana-foundation/anchor:v1.2.2": "unresolved",
+    "coral-xyz/anchor:v1.2.2": "unresolved"
+  }
+}

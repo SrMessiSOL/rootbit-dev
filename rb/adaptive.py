@@ -9,7 +9,8 @@ ERR='error_1'
 def slots(c, start, stop):
     """Normalize internal targets to relative indexes for structural matching."""
     for op,d,s,off,k,_ in c.insns[start:stop]:
-        if isinstance(off,str) and off!=ERR:
+        # Failure exits are linked later. Keep their exact identities in patterns.
+        if isinstance(off,str) and off!=ERR and off not in c.failures.values():
             off=c.labels[off]-start
         yield op,d,s,off,k
 
@@ -155,7 +156,8 @@ def dead(c,i,values,depth=0):
             values.discard(d)
         elif op&~8 in JUMPS.values():
             if d in values or (op&8 and s in values):return False
-            if o!=ERR and not dead(c,c.labels[o],values.copy(),depth+1):return False
+            if o!=ERR and o not in c.failures.values():
+                if not dead(c,c.labels[o],values.copy(),depth+1):return False
         elif op:
             if op&8 and s in values:return False
             if op in (0xb7,0xbf,0x18):values.discard(d)
@@ -251,6 +253,9 @@ def switch(c,start,head):
             tests.add(j)
             if (x>k if op==0x25 else x!=k):
                 if label==ERR:return -1
+                # The rebuilt switch has only one default error destination.
+                # Decline this rewrite instead of collapsing a custom status.
+                if label in c.failures.values():return -2
                 target=c.labels[label]
                 if target<=j:return -2
                 j=target

@@ -1,4 +1,38 @@
 # Release history
+
+## 3.7.0
+
+This release includes the compiler work developed during the 3.6 cycle.
+
+### Compiler and language
+
+- Keep the purchase amount in a caller-saved register until settlement. Reuse the vesting cap assignment and eliminate redundant deposit ceiling checks under the verified reserve bound.
+- Link Receipt Claim and Remove Liquidity output and guard checks to five divisor regions of the standard ELF under the floor helper contract.
+- Add [ten-seed results](compare/million37/README.md), duplicate accounting and a separate distinct-input replay. The dashboard retains the earlier two-seed study.
+
+- Normalize wide divisors in [2^62, 2^63) with one double and a carry. Reuse the successful floor status in Add Liquidity, share the rent multiplier and dispatch Vesting earlier.
+- Update the dashboard with two paired runs, per-operation quantiles and explicit proof boundaries.
+
+- Add `--digits37` for eligible wide unsigned divisions. The compiler appends two 16-bit digits and uses the existing fallback outside the supported range.
+- Add the opt-in `--finance37` profile for the pinned [14-operation kernel](compare/full.root). It shares fee calculations and scales paired quotients. The separate experimental `--zero-entry37` profile assumes a zeroed entry register.
+- Read the full 32-bit delegate and close-authority tags on SPL Token and Token-2022 accounts. Keep strict extension queries by default. The explicit [compatibility readers](token22/README.md#query-modes-in-37) skip complete unknown records within the existing scan bound.
+- Reject a one-byte TLV header encountered during a scan with error 7. This changes the generated fee example by five instructions. The fixture digest has been refreshed.
+- Check qualified module names for collisions before emission, preserve field labels, and support named errors after contract declarations. Tighten Clock key verification, handle accounts without data in simulations and scope Rust naming attributes to generated items.
+
+### Validation and reproduction
+
+- Compare nested and explicit call lowering with and without optimizations. Cover first-error precedence, short-circuit behavior and rollback in the regression examples.
+- Add arithmetic lemmas, executable differential tests and scoped symbolic checks. See [proof boundaries](compare/V37.md#scope-of-verification) before relying on the results.
+- Add [paired LiteSVM results](compare/RESULTS37.md), receipt verification and isolated replay with pinned binaries. The standard profile is the release reference.
+
+### Community credits
+
+- [@JoeStrangeQ](https://github.com/JoeStrangeQ) contributed earlier Clock, tooling and frontend fixes ([#2](https://github.com/SrMessiSOL/rootbit/pull/2), [#6](https://github.com/SrMessiSOL/rootbit/pull/6), [#9](https://github.com/SrMessiSOL/rootbit/pull/9)) and raised the token tag and unknown extension cases ([#3](https://github.com/SrMessiSOL/rootbit/pull/3), [#12](https://github.com/SrMessiSOL/rootbit/pull/12)).
+- [@Solizardking](https://github.com/Solizardking) proposed a full Crust replay in [#5](https://github.com/SrMessiSOL/rootbit/pull/5).
+- [@ryotis](https://github.com/ryotis) raised nested multiline calls inside expressions in [#10](https://github.com/SrMessiSOL/rootbit/pull/10).
+
+The release uses maintainer implementations and independent tests for the cases raised in #3, #5, #10 and #12. Those four submissions remain closed without merge.
+
 ## 3.5.0
 
 - Add the opt-in `--range-opt --compact-errors` profile with live-range promotion, in-place wide division and inline fixed-point squaring.

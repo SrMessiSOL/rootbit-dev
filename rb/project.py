@@ -69,6 +69,7 @@ def source(path):
     deps=lock(base)
     output=[]
     namespaces={}
+    old_names = set()
     total=len(text)
     for line in text.splitlines():
         m=re.fullmatch(r'\s*use\s+(\w+)(?:\s+as\s+(\w+))?\s*',line)
@@ -83,14 +84,19 @@ def source(path):
             if m[2]:
                 alias=ident(m[2])
                 check(alias not in namespaces,'duplicate namespace '+alias)
-                exports=set(re.findall(r'(?m)^\s*(?:fn|error|struct|type|(?:checked\s+)?enum)\s+(\w+)',line))
+                exports=set(re.findall(r'(?m)^\s*(?:fn|type|error|struct|(?:checked\s+)?enum)\s+(\w+)',line))
                 prefix=alias+'__'
                 check(prefix not in text,'reserved module prefix '+prefix)
+                new_names = {prefix + export for export in exports}
+                check(old_names.isdisjoint(new_names), 'module name collision')
+                old_names.update(new_names)
                 namespaces[alias]=exports
                 def scope(token):
-                    value=token[1]
-                    return prefix+value if value and value in exports else token[0]
-                line=re.sub(r'"(?:[^"\\]|\\.)*"|#[^\n]*|(\b\w+\b)(?!\s*:)',scope,line)
+                    value=token[0]
+                    if line[token.end():].lstrip().startswith(':'):
+                        return value
+                    return prefix+value if value in exports else value
+                line=re.sub(r'"(?:[^"\\]|\\.)*"|#[^\n]*|\b\w+\b',scope,line)
         elif '::' in line:
             def resolve(token):
                 if token[1] is None:return token[0]

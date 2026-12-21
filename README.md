@@ -2,7 +2,7 @@
 <h1 align="center">Rootbit</h1>
 <p align="center"><strong>Write it. Prove it. Run it.</strong></p>
 <p align="center">A verification-first programming language for Solana</p>
-<p align="center"><a href="CHANGELOG.md">v3.5.0</a> · <a href="LANGUAGE.md">Language</a> · <a href="V15.md">Developer tools</a> · <a href="verified/README.md">Verification</a> · <a href="https://rootbit.org/">Benchmark dashboard</a></p>
+<p align="center"><a href="CHANGELOG.md">v3.7.0</a> · <a href="LANGUAGE.md">Language</a> · <a href="V15.md">Developer tools</a> · <a href="verified/README.md">Verification</a> · <a href="https://rootbit.org/benchmarks/">Benchmark dashboard</a></p>
 
 Rootbit compiles account declarations, checked arithmetic, program-derived addresses (PDAs) and cross-program invocations (CPIs) directly to Solana sBPF. You can inspect the binary IR, read the emitted assembly and check supported state transitions with Z3.
 
@@ -70,7 +70,11 @@ See [binary architecture](BINARY.md), [editor support](editor/README.md) and the
 
 [Enter the community benchmark challenge](CHALLENGE.md) · [Interactive dashboard](https://rootbit.org/benchmarks/#full)
 
-**Rootbit 3.5** · [Full suite](https://rootbit.org/benchmarks/) and [verification](https://rootbit.org/verification/). The opt-in range build averages 139.963 CU over 140,000 accepted inputs. Its 8,392-byte ELF has linked acceptance and output proofs for all 14 finance operations under the [documented assumptions](compare/RANGE35.md).
+**Rootbit 3.7 private candidate** · The [million-input study](compare/million37/README.md) covers 100,000 distinct inputs per operation. Standard finance averaged **108.627 CU** with a **7,192-byte ELF** against pinned peer builds.
+
+**Previous 3.7 dashboard** · The opt-in standard finance profile averaged **108.847 CU** over 280,000 accepted inputs with a **7,240-byte ELF**. The [12-implementation replay](compare/RESULTS37.md) reports 13 wins, 1 tie, 0 losses by operation mean. The [build guide](compare/V37.md) explains the specialized kernel, verification limits and the experimental zero-register assumption.
+
+**Historical Rootbit 3.5** · [Full suite](https://rootbit.org/benchmarks/) and [verification](https://rootbit.org/verification/). The opt-in range build averages 139.963 CU over 140,000 accepted inputs. Its 8,392-byte ELF has linked acceptance and output proofs for all 14 finance operations under the [documented assumptions](compare/RANGE35.md).
 
 **Same-input control** · [Quotient scaling and register reuse](compare/FUSED34.md) reduce the 14-operation mean from 161.498 to 147.563 CU and save 432 ELF bytes. See the [TypeScript adapters](sdk/README.md). The [signed settlement replay](compare/signed34.json) measures four actions across nine programs and a separate Rootbit liquidation. Micro studies retain the 2.6 baseline.
 

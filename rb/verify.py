@@ -33,8 +33,8 @@ class State:
             for field in ('key','owner'):
                 self.declare(name+'.'+field,'pubkey')
             if 'clockvar' in acc.flags:
-                clock_key = int.from_bytes(address('SysvarC1ock11111111111111111111111111111111'), 'little')
-                self.conditions.append(self.env[name+'.key'] == clock_key)
+                canonical = int.from_bytes(address('SysvarC1ock11111111111111111111111111111111'), byteorder='little')
+                self.conditions.append(canonical == self.env[name + '.key'])
         self.initial = self.env.copy()
         keys = [self.env[k+'.key'] for k in program.accounts]
         if len(keys)>1:
@@ -44,7 +44,7 @@ class State:
         value=z.Int('in.'+name)
         self.env[name]=value
         self.types[name]=kind
-        self.conditions.extend([value>=0,value<2**{'u8':8,'u64':64,'pubkey':256}[kind]])
+        self.conditions.extend([value>=0,value<2**{'u32':32,'u8':8,'u64':64,'pubkey':256}[kind]])
 
     def fork(self):
         from copy import copy
@@ -170,7 +170,7 @@ class State:
                         if key.startswith(account+'.') and key!=account+'.key':
                             changed.append(key)
                             self.env[key]=z.FreshInt('external')
-                            self.conditions.extend([self.env[key]>=0,self.env[key]<2**{'pubkey':256,'u64':64,'u8':8}[kind]])
+                            self.conditions.extend([self.env[key]>=0,self.env[key]<2**{'pubkey':256,'u64':64,'u32':32,'u8':8}[kind]])
             self.calls.append(dict(operation='custom_interface',interface=spec,unconstrained=changed))
             return
         modes=[m.func.id for m in metas.elts]

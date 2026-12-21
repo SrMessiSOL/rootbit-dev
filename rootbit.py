@@ -44,6 +44,16 @@ def main():
     parser.add_argument("--tuned",action="store_true",help="enable global allocation, selective loads and narrow arithmetic")
     parser.add_argument("--precision",action="store_true",help="specialize exact wide arithmetic on bounded operands")
     parser.add_argument("--compact-wide",action="store_true",help="optimize wide divisions and register lifetimes")
+    parser.add_argument("--bounded-ratios",action="store_true",help="prove and specialize bounded strict proportional prices")
+    parser.add_argument("--finance-next",action="store_true",help="experimental verified finance specialization")
+    parser.add_argument("--digits37",action="store_true",help="use radix-65536 wide division")
+    parser.add_argument("--finance37",action="store_true",help="compact financial kernel with shared division")
+    parser.add_argument("--zero-entry37",action="store_true",help="experimental finance37 only, requires zeroed r0 at invocation")
+    parser.add_argument("--finance-compact",action="store_true",help="experimental fixed-layout v3.6 finance pass")
+    parser.add_argument("--finance-trim",action="store_true",help="experimental compact finance specialization")
+    parser.add_argument("--finance-opt",action="store_true",help="experimental specialization for the certified finance layout")
+    parser.add_argument("--dense",action="store_true",help="experimental v3.6 shared tails and wide arithmetic (implies --inline-power)")
+    parser.add_argument("--inline-power",action="store_true",help="experimental v3.6 inline fixed-point accumulator (implies --range-opt)")
     parser.add_argument("--range-opt",action="store_true",help="experimental spill promotion for fused builds")
     parser.add_argument("--fused",action="store_true",help="use quotient scaling and fused register allocation")
     parser.add_argument("--no-specialize",action="store_true",help="disable bounded ratio and dispatch specializations")
@@ -96,6 +106,26 @@ def main():
             compiler.compact_errors=args.compact_errors
             if args.fast_returns is not None:compiler.fast_returns=args.fast_returns
             if args.no_specialize:compiler.specialize=False
+            compiler.bounded_ratios=args.bounded_ratios
+            if args.zero_entry37 and not args.finance37:raise ValueError("zero-entry37 requires finance37")
+            if args.digits37 and (args.finance_opt or args.finance_next or args.finance_trim or args.finance_compact or args.finance37):raise ValueError("digits37 needs generic lowering")
+            compiler.zero_entry37=args.zero_entry37
+            compiler.finance37=args.finance37
+            compiler.digits37=args.digits37
+            args.finance_compact |= args.finance37
+            compiler.finance_compact=args.finance_compact
+            args.finance_trim |= args.finance_compact
+            compiler.finance_trim=args.finance_trim
+            args.finance_next |= args.finance_trim
+            compiler.finance_next=args.finance_next
+            args.finance_opt |= args.finance_next
+            if args.finance_opt and args.dense:raise ValueError("choose one finance profile")
+            compiler.finance_opt=args.finance_opt
+            args.inline_power |= args.finance_opt
+            compiler.dense=args.dense
+            args.inline_power |= args.dense
+            compiler.inline_power=args.inline_power
+            args.range_opt |= args.inline_power
             compiler.range_opt=args.range_opt
             args.fused |= args.range_opt
             compiler.fused=args.fused

@@ -344,7 +344,7 @@ class Compiler(Assembler):
                 from .division import emit
                 emit(self,node,env,depth)
                 return
-            if name in ("has_extension","extension_u8","extension_u64"):
+            if name.removesuffix("_compat") in ("has_extension","extension_u8","extension_u64"):
                 tlv.emit(self,node)
                 return
             check(name in self.p.functions, f"unknown function '{name}'")
@@ -498,7 +498,7 @@ class Compiler(Assembler):
         payload = []
         for arg in data.elts:
             check(isinstance(arg, ast.Call) and isinstance(arg.func, ast.Name)
-                  and arg.func.id in SIZES and len(arg.args) == 1 and not arg.keywords,
+                  and arg.func.id in SIZES and arg.func.id != "u32" and len(arg.args) == 1 and not arg.keywords,
                   "encode data with u8, u64 or pubkey")
             payload.append((SIZES[arg.func.id], arg.args[0]))
 
@@ -847,6 +847,9 @@ class Compiler(Assembler):
                                 if self.global_alloc:
                                     from .flow import optimize as flow
                                     flow(self)
+                                    if getattr(self,"inline_power",False):
+                                        from .dense import optimize as reduce_size
+                                        reduce_size(self)
         elif self.fixed:
             if not self.repeat_bounds:schedule.coalesce(self)
             if self.late:
@@ -867,6 +870,13 @@ class Compiler(Assembler):
             except ImportError as exc:
                 raise ValueError("contracts require z3-solver (install rootbit-solana[verify])") from exc
             self.verification = verify(original)
+        if getattr(self,"finance_opt",False):
+            from .finance36 import specialize
+            result=specialize(self,elf(code))
+            if getattr(self,"finance37",False):
+                from .digits37 import lower
+                return lower(self,result[0])
+            return result
         return elf(code), assembly
 
 

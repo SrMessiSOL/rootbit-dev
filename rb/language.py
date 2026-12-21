@@ -6,11 +6,12 @@ from .codec import decode, TOKENS
 
 SPL22 = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
 SPL = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
-SIZES = {"u8": 1, "u64": 8, "pubkey": 32}
+SIZES = {"u32": 4, "u8": 1, "u64": 8, "pubkey": 32}
 META = {"key": (8, "pubkey"), "owner": (40, "pubkey"), "lamports": (72, "u64"),
         "size": (80, "u64"), "is_signer": (1, "u8"), "is_writable": (2, "u8")}
 TOKEN_FIELDS = {"mint": (88, "pubkey"), "authority": (120, "pubkey"),
-                "balance": (152, "u64"), "status": (196, "u8")}
+                "balance": (152, "u64"), "status": (196, "u8"),
+                "delegate_option": (160, "u32"), "close_authority_option": (217, "u32")}
 
 
 def check(ok, message):
@@ -51,7 +52,7 @@ def fields(tokens, base):
     check(len(tokens) % 3 == 0, "expected fields such as amount:u64")
     for i in range(0, len(tokens), 3):
         name, sep, kind = tokens[i:i+3]
-        check(sep == ":" and kind in SIZES, "expected field type u8, u64 or pubkey")
+        check(sep == ":" and kind in SIZES and kind != "u32", "expected field type u8, u64 or pubkey")
         check(name.isidentifier() and not keyword.iskeyword(name) and name not in result,
               f"invalid or duplicate field '{name}'")
         result[name] = (pos, kind)

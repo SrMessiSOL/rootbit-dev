@@ -20,15 +20,30 @@ import Site from '../components/Site.astro'
 #pair[aria-pressed=true]{background:#c1ffdf}
 #bars .row b{font-variant-numeric:tabular-nums}
 @media(max-width:680px){#explorer .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px}#explorer .tabs button{text-align:left;font-size:13px}#explorer .stats div{padding:10px;min-width:0;overflow-wrap:anywhere}#explorer .stats b{font-size:20px}}
-</style><div><div class="eyebrow">LiteSVM / v3.5 preview</div><h1 class="studytitle">Benchmarks</h1></div>
+</style><div><div class="eyebrow">LiteSVM / v3.7 · standard</div><h1 class="studytitle">Benchmarks</h1></div>
 <a id="inspect" href="#full">Compare 12 implementations ↓</a></div>
 <div class="numbers">
-<div><span>Mean compute</span><strong>139.96 <small>CU</small></strong><span>147.76 CU for v3.4 on these inputs</span></div>
-<div><span>Program size</span><strong>8,392 <small>bytes</small></strong><span>Smallest of the 12 full ELFs</span></div>
-<div><span>Inputs per implementation</span><strong>140,000</strong><span>10,000 per operation</span></div>
+<div><span>Mean compute</span><strong>108.847 <small>CU</small></strong><span>Across 14 operations</span></div>
+<div><span>Program size</span><strong>7,240 <small>bytes</small></strong><span>Smallest of the 12 full ELFs</span></div>
+<div><span>Inputs per implementation</span><strong>280,000</strong><span>10,000 per operation × 2 seeds</span></div>
 </div>
 </div></section>
 <div class="wrap">
+<section class="audit37" aria-label="Paired input results">
+<div><div class="eyebrow">Standard profile / paired inputs</div>
+<h2>259,994 wins · 20,004 ties · 2 losses</h2>
+<p>Each input is compared with the lowest CU among 11 pinned peer binaries. Rootbit leads on 13 operation means. Vault coverage ties at 50 CU. The standard build makes no assumption about the initial value of r0.</p></div>
+<details><summary>Method and proof limits</summary>
+<p>Seeds 300377153748466 and 342684806868047. Both runs use identical inputs across all entries. Only accepted inputs count towards performance. We checked 280,000 rejected inputs separately for Rootbit.</p>
+<p>Symbolic comparison covers 12 selectors under helper contracts. Receipt claim and remove liquidity have arithmetic checks and differential tests. Full instruction-level equivalence for these two operations remains open.</p>
+<p>New upstream revisions exist. These results describe the pinned builds. <a href="/evidence/finance37.json">Download pooled results</a> · <a href="/evidence/roster37.json">Build identities</a> · <a href="/evidence/300377153748466-standard.json">Run A</a> · <a href="/evidence/342684806868047-standard.json">Run B</a></p></details>
+</section>
+<style>
+.audit37{margin:30px auto;padding:8px 0 8px 20px;border-left:3px solid #159671}
+.audit37 h2{font-size:clamp(20px,3vw,30px);line-height:1.25;margin:10px 0}
+.audit37 p{max-width:80ch;line-height:1.55;overflow-wrap:anywhere}
+.audit37 summary{cursor:pointer;font-weight:650}
+</style>
 <section class="panel" id="explorer" aria-label="Benchmark results">
 <div class="sectionhead"><div><div class="eyebrow">Benchmark explorer / LiteSVM</div><h2>Compare performance</h2></div>
 <a class="challenge" href="https://github.com/SrMessiSOL/rootbit/issues/1">Submit a faster program ↗</a></div>
@@ -50,12 +65,12 @@ import Site from '../components/Site.astro'
 <details><summary>How to read these results</summary>
 <p>CU measures a successful program invocation in LiteSVM. DeFi stress uses signed transactions. The other studies skip signature verification. Each case has equal weight. P95 uses nearest rank. ELF size includes dispatch and all operations in the selected module. The overview averages module sizes.</p>
 <p>All twelve financial implementations run arithmetic, branching and state updates. The <a href="/settlement/">historical settlement study</a> covers nine implementations with PDA checks and token transfers. Rattle and Sated have no measured settlement entry.</p></details>
-<p><a href="/evidence/range35.json">Full suite results</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/v2.6.0/compare/README.md">Method</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/signed34.json">DeFi results</a></p>
+<p><a href="/evidence/finance37.json">Full suite results</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/v2.6.0/compare/README.md">Method</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/signed34.json">DeFi results</a></p>
 <footer><a href="https://github.com/SrMessiSOL/rootbit/tree/main/compare">Method &amp; source ↗</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/fused34-finance.json">v3.4 archive ↗</a><a href="https://raw.githubusercontent.com/SrMessiSOL/rootbit/main/compare/fused34.csv.gz">v3.4 CSV.gz ↓</a><a href="/settlement/">Settlement benchmarks →</a></footer>
 </div>
 <script is:inline src="/comparison.js"></script>
 <script is:inline src="/fused34.js"></script>
-<script is:inline src="/range35.js"></script>
+<script is:inline src="/finance37.js"></script>
 <script is:inline src="/signed34.js"></script>
 <script is:inline src="/community.js"></script>
 <script is:inline>
@@ -69,7 +84,7 @@ const notes={
  stress:'Rootbit 3.4 · 40,000 paired successes per implementation. Signed LiteSVM transactions with two token transfers and PDA checks. Four paired actions across nine implementations. Crust and Sated lack the required settlement programs. Liquidation is Rootbit only and excluded from the aggregate.',
  micro:'Rootbit uses --compact-errors to share internal failure codes and return sequences. Against handwritten sBPF it won 29 operations by mean CU and tied three. Rattle requires signed state and a wider tag.',
  detailed:'Default Rootbit settings preserve error codes. The nine other implementations use exactly the same binaries and observations as in the compact view.',
- full:'Rootbit 3.5 uses --compact-errors --range-opt. Seed 350035. Twelve implementations with one ELF each, 140,000 accepted cases each. Output checks cover all 14 selectors. The Rootbit translation checks cover all 14 under the documented assumptions. Sated uses TheTradoor’s dispatcher. Eight ports use generated formulas, including handwritten sBPF macros. Anchor, Quasar and TypeSOL add layout tags. No CPIs. See the method for differences.',
+ full:'Rootbit 3.7 · standard finance profile with compact errors. Two seeds × 10,000 valid cases per operation. All implementations use one ELF each. P95 and median are pooled across both runs.',
  signed:'Both programs require the state account to sign and receive five 64-bit words. The wrappers perform different layout checks.',
  decisions:'Bounded inputs, identical 80-byte instructions and 48-byte results. This Rootbit benchmark retains checked u64 arithmetic and supports a narrower domain. Rattle includes wider arithmetic, exponential schedules and four additional operations in its ELF. No transfers or CPIs.'
 };
@@ -114,7 +129,7 @@ function render(){
 const buttons=document.querySelectorAll('button[data-id]');
 function select(id){
  active=id;
- study.names.rootbit=id==='full'?'Rootbit 3.5':['shared','stress'].includes(id)?'Rootbit 3.4':'Rootbit 2.6';
+ study.names.rootbit=id==='full'?'Rootbit 3.7':['shared','stress'].includes(id)?'Rootbit 3.4':'Rootbit 2.6';
  get('rb').previousElementSibling.textContent=study.names.rootbit;
  const partial=['community','shared'].includes(id);
  get('receipt').hidden=!partial;

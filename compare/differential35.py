@@ -23,11 +23,11 @@ def build(program, optimized):
     return binary, targets
 
 
-def signatures(program, build, op):
+def signatures(program, build, op, *, ratio_contract=None):
     binary, targets = build
     code, mem, _, _, fields = branches._fixed_abi(program, binary, op)
     paths = {}
-    for state, guard in branches.execute(code, mem, fields, targets):
+    for state, guard in branches.execute(code, mem, fields, targets, ratio_summary=ratio_contract):
         guard = z.simplify(guard)
         if not z.is_false(guard):
             outputs = tuple(branches.canonical_words(z.simplify(state[k])) for k in fields)

@@ -53,21 +53,27 @@ class RangeBuild(unittest.TestCase):
 
 class RangeArithmetic(unittest.TestCase):
     @staticmethod
-    def compile(source):
+    def compile(source, inline_power=False):
         compiler = Compiler(Program(ir.encode(source)))
         compiler.fused = compiler.compact_wide = compiler.precision = compiler.tuned = True
         compiler.global_alloc = compiler.adaptive = compiler.live_alloc = compiler.paired = True
         compiler.compact_errors = compiler.range_opt = True
+        compiler.inline_power = inline_power
         return compiler, compiler.build()[0]
 
     def test_inline_square_and_early_exit(self):
+        for inline in (False, True):
+            with self.subTest(inline_power=inline):
+                self.check_power(inline)
+
+    def check_power(self, inline):
         from rb.dev import simulate
         c, elf = self.compile("""program power_demo
 input x:u64 n:u64
 account out mut owned value:u64
 out.value = pow_scaled(x,n)
 accept
-""")
+""", inline_power=inline)
         scale = 10**18
         for base in (0,1,10**9-1,10**9,scale//2,scale-1,scale):
             for exponent in (0,1,2,3,16,32768,65535):

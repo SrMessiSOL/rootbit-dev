@@ -14,6 +14,9 @@ def invoke(c, node, env, depth):
     name=node.func.id
     power=name=='pow_scaled'
     check(not node.keywords and len(node.args)==(2 if power else 3),'wrong ratio argument count')
+    if c.fixed and c.specialize and not env and name=="muldiv_strict" and getattr(c,"bounded_ratios",False):
+        from .bounded import lower
+        if lower(c,node.args,depth):return
     if c.fixed and c.specialize and not env and name=='muldiv':
         import ast
         x,y,den=node.args
@@ -77,16 +80,22 @@ def power(c):
         c.mov(6,7)
         c.jump(square)
         c.mark(multiply)
-    c.mov(2,6)
-    c.mov(3,7)
-    if getattr(c,'precision',False):
-        call(c,'scaled')
+    direct = getattr(c,'inline_power',False) and getattr(c,'precision',False) and getattr(c,'range_opt',False)
+    if direct:
+        from .precision import scaled
+        c.mov(3,7)
+        scaled(c, inline=True)
     else:
-        c.mov(4,9)
-        c.const(5,0)
-        call(c,'ratio')
-        c.branch('!=',5,0,'bad_ratio')
-    c.mov(6,0)
+        c.mov(2,6)
+        c.mov(3,7)
+        if getattr(c,'precision',False):
+            call(c,'scaled')
+        else:
+            c.mov(4,9)
+            c.const(5,0)
+            call(c,'ratio')
+            c.branch('!=',5,0,'bad_ratio')
+        c.mov(6,0)
     c.mark(square)
     c.alu('/',8,2)
     c.branch('==',8,0,finish)
@@ -105,7 +114,10 @@ def power(c):
         c.alu('+',0,2,reg=True)
         c.alu('/',0,B)
         c.alu('*',7,7,reg=True)
-        c.alu('+',0,7,reg=True)
+        # Both terms are nonnegative and their sum is bounded by SCALE.
+        # On the short zero exit the cross term in r0 must also be zero.
+        if direct:c.alu('+',7,0,reg=True)
+        else:c.alu('+',0,7,reg=True)
     else:
         c.mov(2,7)
         c.mov(3,7)
@@ -116,7 +128,7 @@ def power(c):
             c.const(5,0)
             call(c,'ratio')
             c.branch('!=',5,0,'bad_ratio')
-    c.mov(7,0)
+    if not direct:c.mov(7,0)
     c.repeat_bounds[len(c.insns)]=15
     if c.short_power:
         # A positive exponent remains. A zero square is final.
@@ -187,19 +199,34 @@ def ratio(c):
     # Adjust before division. (2^64-1)^2 + d-1 fits 128 bits.
     adjusted,up,dec=c.label(),c.label(),c.label()
     c.branch('==',5,0,adjusted)
-    c.branch('==',5,1,up)
-    c.branch('!=',0,0,dec)
-    c.branch('==',2,0,'bad_ratio')
-    c.alu('-',2,1)
-    c.mark(dec)
-    c.alu('-',0,1)
-    c.jump(adjusted)
-    c.mark(up)
-    c.mov(3,4)
-    c.alu('-',3,1)
-    op('+',0,3)
-    c.branch('>=',0,3,adjusted,reg=True)
-    c.alu('+',2,1)
+    if reuse and getattr(c,'dense',False):
+        # ceil(P/d) = floor((P+d-1)/d). Add d with carry before
+        # sharing strict's checked decrement. P+d fits two limbs.
+        decrement=c.label()
+        c.branch('!=',5,1,decrement)
+        op('+',0,4)
+        c.branch('>=',0,4,decrement,reg=True)
+        c.alu('+',2,1)
+        c.mark(decrement)
+        c.branch('!=',0,0,dec)
+        c.branch('==',2,0,'bad_ratio')
+        c.alu('-',2,1)
+        c.mark(dec)
+        c.alu('-',0,1)
+    else:
+        c.branch('==',5,1,up)
+        c.branch('!=',0,0,dec)
+        c.branch('==',2,0,'bad_ratio')
+        c.alu('-',2,1)
+        c.mark(dec)
+        c.alu('-',0,1)
+        c.jump(adjusted)
+        c.mark(up)
+        c.mov(3,4)
+        c.alu('-',3,1)
+        op('+',0,3)
+        c.branch('>=',0,3,adjusted,reg=True)
+        c.alu('+',2,1)
     c.mark(adjusted)
     c.branch('>=',2,4,'bad_ratio',reg=True)
     wide,normalize,done=c.label(),c.label(),c.label()
@@ -207,6 +234,11 @@ def ratio(c):
     op('/',0,4)
     c.jump(done)
     c.mark(wide)
+    if getattr(c,"digits37",False):
+        from .digits37 import digits
+        fallback=c.label()
+        digits(c,fallback,done)
+        c.mark(fallback)
     c.branch('>=',4,9,normalize,reg=True)
     # Small divisor. Each digit can be divided in one 64-bit register.
     c.mov(3,0)
@@ -322,7 +354,7 @@ def ratio(c):
 
 def append(c):
     if 'pow_scaled' in c.ratios:
-        if getattr(c,'precision',False):
+        if getattr(c,'precision',False) and not (getattr(c,'inline_power',False) and getattr(c,'range_opt',False)):
             from .precision import scaled
             scaled(c)
         c.mark('power')

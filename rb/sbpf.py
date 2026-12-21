@@ -97,6 +97,9 @@ class Assembler:
             from .ratio import append
             self.sections.append(('shared wide arithmetic',len(self.insns)))
             append(self)
+        return self.encode_linked()
+
+    def encode_linked(self):
         code = bytearray()
         listing = []
         labels = {}
