@@ -58,22 +58,25 @@ def swap(program,base,new,op):
 
 
 def check_swap_guards(original, candidate, allowed):
-    """Use exact matches first. Prove any rewritten predicate in both directions."""
+    """Prove both directions, even if simplification split or joined terms."""
     def terms(expr):
-        return set(expr.children()) if z.is_and(expr) else {expr}
+        if not z.is_and(expr):
+            return {expr}
+        return set().union(*(terms(child) for child in expr.children()))
 
     before, after = terms(original), terms(candidate)
-    removed = before - after
-    for added in sorted(after - before, key=lambda e: e.sexpr()):
-        for previous in sorted(removed, key=lambda e: e.sexpr()):
-            if proof35.discharge(added != previous) == z.unsat:
-                removed.remove(previous)
-                break
-        else:
-            check(False, 'new swap guard')
-    for term in removed - allowed:
-        check(any(proof35.discharge(term != bound) == z.unsat for bound in allowed),
-              'unexpected swap guard')
+    if after <= before and before - after <= allowed:
+        return
+    # No new restriction is permitted, even outside the certified bounds.
+    # Only the reverse implication may use the independently proved bounds.
+    def implies(source, target, reason):
+        if target <= source:
+            return
+        goal = z.And(z.And(*source), z.Not(z.And(*(target - source))))
+        check(proof35.discharge(goal) == z.unsat, reason)
+
+    implies(before, after, 'new swap guard')
+    implies(after | allowed, before, 'unexpected swap guard')
 
 
 def liquidity(program,base,new):

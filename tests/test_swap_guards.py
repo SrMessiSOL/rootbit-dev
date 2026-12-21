@@ -25,3 +25,14 @@ class SwapGuards(unittest.TestCase):
         with patch('rb.checked36.proof35.discharge', return_value=z.unknown):
             with self.assertRaises(ValueError):
                 check_swap_guards(z.Or(a,b), z.Or(b,a), set())
+
+    def test_grouped_and_split(self):
+        a, b, c = z.Bools('a b c')
+        grouped = z.And(a, z.Not(z.Or(z.Not(b), z.Not(c))))
+        split = z.And(z.And(a,b), c)
+        check_swap_guards(grouped, split, set())
+        check_swap_guards(split, grouped, set())
+        with self.assertRaises(ValueError):
+            check_swap_guards(grouped, z.And(a,b), set())
+        with self.assertRaises(ValueError):
+            check_swap_guards(a, z.And(a,b), {b})
