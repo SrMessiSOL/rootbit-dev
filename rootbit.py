@@ -49,6 +49,10 @@ def main():
     parser.add_argument("--digits37",action="store_true",help="use radix-65536 wide division")
     parser.add_argument("--finance37",action="store_true",help="compact financial kernel with shared division")
     parser.add_argument("--suffix37",action="store_true",help="opt in to shared finance37 success tails")
+    parser.add_argument("--goal37", choices=("mean","worst","size","balanced"), help="select a measured full.root profile")
+    parser.add_argument("--max-elf37", type=int)
+    parser.add_argument("--max-observed-cu37", type=int)
+    parser.add_argument("--shared37",action="store_true",help="share the compact finance37 short quotient")
     parser.add_argument("--zero-entry37",action="store_true",help="experimental finance37 only, requires zeroed r0 at invocation")
     parser.add_argument("--finance-compact",action="store_true",help="experimental fixed-layout v3.6 finance pass")
     parser.add_argument("--finance-trim",action="store_true",help="experimental compact finance specialization")
@@ -72,6 +76,18 @@ def main():
     parser.add_argument("--emit", choices=["so","rbb","asm","bits","json","idl","mjs","ts","rs"], default="so")
     args = parser.parse_args(sys.argv[2:] if cmd else sys.argv[1:])
     try:
+        profile = None
+        if args.goal37:
+            from rb.goals37 import choose
+            if (cmd not in (None,"build") or args.emit != "so" or args.no_opt or
+                args.zero_entry37 or args.shared37 or args.suffix37 or args.digits37):
+                raise ValueError("goal37 needs an optimized ELF build without manual profile overrides")
+            profile = choose(args.goal37,args.max_elf37,args.max_observed_cu37)
+            args.finance37 = args.compact_errors = True
+            args.shared37 = profile.name == "shared"
+            args.suffix37 = profile.name == "suffix"
+        elif args.max_elf37 is not None or args.max_observed_cu37 is not None:
+            raise ValueError("profile budgets require --goal37")
         if args.cpi_spec and (cmd!="verify" or args.equivalence):raise ValueError("custom CPI specs require IR verify")
         if args.equivalence and (cmd!="verify" or args.no_opt):raise ValueError("--equivalence needs optimized verify")
         if args.against and cmd!="verify":raise ValueError("--against requires verify")
@@ -111,6 +127,8 @@ def main():
             if args.zero_entry37 and not args.finance37:raise ValueError("zero-entry37 requires finance37")
             if args.digits37 and (args.finance_opt or args.finance_next or args.finance_trim or args.finance_compact or args.finance37):raise ValueError("digits37 needs generic lowering")
             compiler.zero_entry37=args.zero_entry37
+            compiler.shared37=args.shared37
+            args.suffix37 |= args.shared37
             if args.suffix37 and (not args.finance37 or args.zero_entry37):
                 raise ValueError("suffix37 requires finance37 with standard entry")
             compiler.suffix37=args.suffix37
@@ -151,6 +169,9 @@ def main():
             if args.short_power is not None:compiler.short_power=args.short_power
             if args.cpi_spec:compiler.p.cpi_spec=json.loads(args.cpi_spec.read_text())
             elf, asm = compiler.build(verify_all=cmd=="verify")
+            if profile:
+                profile.validate(elf)
+                print("Measured profile", profile.name, file=sys.stderr)
         else:
             if args.emit in ("json","idl","mjs","ts","rs"):
                 raise ValueError("this output requires a modern Rootbit program")

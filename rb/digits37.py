@@ -215,6 +215,9 @@ def lower(c,binary):
     if getattr(c, 'suffix37', False):
         from .suffix37 import compact
         a=compact(a,elf(code))
+        if getattr(c, 'shared37', False):
+            from .shared37 import outline
+            a=outline(a)
         code,listing=a.encode_linked()
     c.insns,c.labels,c.repeat_bounds=a.insns,a.labels,a.repeat_bounds
     c.sections=[('finance37',0),('wide',a.labels['power'])]

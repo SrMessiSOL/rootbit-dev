@@ -37,6 +37,17 @@ def validate(doc):
     for group in ('accounts', 'inputs'):
         require(len({x['name'] for x in doc[group]}) == len(doc[group]))
     for a in doc['accounts']:
+        fields = a.get('fields', [])
+        require(len({field['name'] for field in fields}) == len(fields))
+        end = 0
+        for field in sorted(fields, key=lambda f: f['offset']):
+            require(field['name'] not in ('owner','key'))
+            require(type(field['offset']) is int and end <= field['offset'])
+            end = field['offset'] + WIDTH[field['type']]
+        if fields:
+            require(type(a.get('size')) is int and end <= a['size'])
+        else:
+            require(a.get('size') in (None,0))
         if 'flags' in a:
             require(('mut' in a['flags']) == a['writable'])
             require(('signer' in a['flags']) == a['signer'])

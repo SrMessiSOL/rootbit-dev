@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "rootbit-abi-1 native instruction profile draft 1",
+  "title": "rootbit-abi-1 native instruction profile draft 2",
   "type": "object",
   "additionalProperties": false,
   "required": ["format","program","instructionBytes","inputs","accounts"],
@@ -18,9 +18,9 @@
       "type":"object","additionalProperties":false,"required":["name","signer","writable"],
       "properties":{
         "name":{"$ref":"#/definitions/name"},"signer":{"type":"boolean"},"writable":{"type":"boolean"},
-        "address":{"type":"null"},"fields":{"type":"array","maxItems":0},
-        "size":{"enum":[null,0]},
-        "flags":{"type":"array","uniqueItems":true,"items":{"enum":["signer","mut"]}}
+        "address":{"type":"null"},"fields":{"type":"array","items":{"$ref":"#/properties/inputs/items"}},
+        "size":{"type":["null","integer"],"minimum":0},
+        "flags":{"type":"array","uniqueItems":true,"items":{"enum":["signer","mut","owned"]}}
       }
     }}
   },
