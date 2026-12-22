@@ -20,3 +20,16 @@ cargo run --offline --locked --manifest-path suite/harness/Cargo.toml --bin abi_
 ```
 
 The binary is uncompiled and unexecuted as of this change. Entry-validation mutations are not implemented by this binary. Record compiler flags, revision, ELF digest and actual output; do not treat the source model as VM evidence.
+
+## Entry replay and combined verification
+
+After building the ELF and provisioning the locked dependencies as above, run:
+
+```sh
+python3 protocols/rootbit-abi-1/test_receipt.py
+python3 protocols/rootbit-abi-1/check.py --client
+python3 protocols/rootbit-abi-1/replay.py
+cargo run --offline --locked --manifest-path suite/harness/Cargo.toml --bin abi_vault -- /tmp/abi-vault.so --entry
+```
+
+The entry mode includes a baseline control and twelve mutations. Its debug transaction outcomes are preliminary evidence; paired controls and explicit invocation classification are still required before claiming full entry conformance. Keep all execution evidence tied to the exact PR head. Do not merge until the existing review and signature requirements are satisfied.
