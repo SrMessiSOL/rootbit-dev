@@ -7,3 +7,16 @@ For each success, compare the entire account data to the initial bytes with only
 Missing signatures, incorrect account ownership, malformed account data and invalid instruction lengths belong to a separate entry-validation suite. Their exact error behavior is not specified by this source-level vector set; establish it from the pinned compiler and VM contract before assigning expected codes. This fixture performs no SPL token transfer or PDA derivation.
 
 The eleven cases were checked against a source-derived arithmetic model, not executed in LiteSVM. Keep external executables out of the maintainer environment and follow AGENTS.md. Report encoding and runtime conformance independently.
+
+## Maintainer execution
+
+From a trusted isolated checkout at the PR head with provisioned dependencies:
+
+```sh
+python3 rootbit.py protocols/rootbit-abi-1/vault.root -o /tmp/abi-vault.so
+sha256sum /tmp/abi-vault.so
+python3 -c 'import json; d=json.load(open("protocols/rootbit-abi-1/runtime-vectors.json")); print("\n".join(",".join([c["id"],c["amount"],c["balance"],str(c["holderMatchesOwner"]).lower(),str(c["expected"]["customError"] or 0),c["expected"]["balance"]]) for c in d["cases"]))' > /tmp/abi-vault.csv
+cargo run --offline --locked --manifest-path suite/harness/Cargo.toml --bin abi_vault -- /tmp/abi-vault.so /tmp/abi-vault.csv
+```
+
+The binary is uncompiled and unexecuted as of this change. Entry-validation mutations are not implemented by this binary. Record compiler flags, revision, ELF digest and actual output; do not treat the source model as VM evidence.
