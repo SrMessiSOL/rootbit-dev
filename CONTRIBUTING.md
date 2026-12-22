@@ -6,12 +6,21 @@ Maintainers inspect the full commit history, generated files, dependency changes
 
 A contribution can be accepted after independent validation, verified signatures, required checks and an explicit owner decision. Feedback and revision are the default when a change needs more work. No automatic approval or merge.
 
-## Maintainer workflow
+## Independent review
 
-Use a clean checkout with Git, Python 3.12 and Node 22 to reproduce the pull request checks. In a virtual environment run
+Prepare a trusted disposable image in advance with Python 3.12, z3-solver 4.13.4.0, Git and Node 22. Verify the toolchain separately. Start each review offline with a fresh instance, an export of the pinned trusted baseline and independently written cases. Confirm the dependency is available before testing.
 
 ~~~sh
-python3 -m pip install z3-solver==4.13.4.0
+python3 -I -c "from importlib.metadata import version; import sys; sys.exit(version('z3-solver') != '4.13.4.0')"
+~~~
+
+If a dependency is missing or the version differs, stop and rebuild the trusted image separately. Keep incoming objects and review notes outside the reproduction environment. Transfer only approved behavior requirements to a separate environment for independent implementation.
+
+## Development on trusted sources
+
+The following commands are for trusted development checkouts only. Never run them on a submission during independent review. Use the prepared toolchain in a fresh disposable environment.
+
+~~~sh
 bash tools/regressions.sh
 ~~~
 
