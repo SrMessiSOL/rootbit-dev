@@ -1,10 +1,11 @@
-# Private v3.7 financial replay 17
+# Public v3.7 financial replay 17
 
 From the repository root, with the pinned Python and Z3 dependencies:
 
 ```sh
 python3 rootbit.py --compact-errors --finance37 --bounded37 compare/full.root -o control.so
 python3 rootbit.py --compact-errors --finance37 --compact37 compare/full.root -o candidate.so
+python3 compare/replay37r17/check.py --candidate candidate.so
 python3 compare/compact37_check.py control.so candidate.so
 python3 compare/vault37_proof.py
 ```

@@ -1,5 +1,7 @@
 """Cross-check the archived summaries and receipt indexes without running ELFs."""
 from pathlib import Path
+import argparse
+import hashlib
 import csv
 import re
 from math import isclose
@@ -40,13 +42,24 @@ def verify(profile, receipt, seed_file, count):
         require(len(op)==len(header) and min(totals)>=0 and sum(totals)==10000*count,'counts')
     wins = sum(float(op[1])<min(map(float,op[2:-3])) for op in ops)
     print(profile, wins, 'strict mean wins', [sum(int(op[i]) for op in ops) for i in (-3,-2,-1)])
-    return [row[-1] for row in summary]
+    return [(row[0], int(row[4]), row[5]) for row in summary]
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--candidate', type=Path, help='Check a rebuilt Rootbit ELF against both datasets')
+    args = parser.parse_args()
     control = verify('control','run-control.log','allseeds',10)
     main = verify('direct','run-third.log','allseeds',10)
     reserve = verify('direct-reserve','reserve.log','reserve-seeds',3)
     require(main == reserve and main[1:] == control[1:], 'different ELF cohort')
     require(set((ROOT/'allseeds').read_text().split()).isdisjoint(
         (ROOT/'reserve-seeds').read_text().split()),'repeated seeds')
+
+    if args.candidate is not None:
+        _, size, digest = main[0]
+        with args.candidate.open('rb') as stream:
+            data = stream.read(size + 1)
+        require(len(data) == size, 'candidate ELF size mismatch')
+        require(hashlib.sha256(data).hexdigest() == digest, 'candidate ELF digest mismatch')
+        print('Verified candidate', size, digest)

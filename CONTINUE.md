@@ -1,6 +1,6 @@
 # Rootbit 3.7 public development checkpoint
 
-Continue on `development/v3.7`. The repository name and older branch names retain the word `private` for link compatibility. All branches are publicly readable. The last compiler commit is `96ad09a4a445caaccff39a4136c6896076805c4f`. The branch includes the approved issue 4 work from `59044f8`. The public ancestry goes through `ec5fd4d`. Public work since that snapshot needs separate review. This is a development candidate. Integration into upstream main and a tagged release require separate decisions.
+Continue on [rootbit-dev](https://github.com/SrMessiSOL/rootbit-dev/tree/development/v3.7) branch `development/v3.7`. Older branch names retain the word `private` for link compatibility. All branches are publicly readable. The last compiler commit is `96ad09a4a445caaccff39a4136c6896076805c4f`. The branch includes the approved issue 4 work from `59044f8`. The public ancestry goes through `ec5fd4d`. Public work since that snapshot needs separate review. This is a development candidate. Integration into upstream main and a tagged release require separate decisions.
 
 ## Reproduce the compiler result
 
@@ -9,7 +9,7 @@ Use a trusted Linux environment with Python 3.10, Git and the pinned Z3 dependen
 ```sh
 sha256sum --quiet -c SHA256SUMS
 python3 rootbit.py --compact-errors --finance37 --compact37 compare/full.root -o /tmp/rootbit-compact37.so
-sha256sum /tmp/rootbit-compact37.so
+python3 compare/replay37r17/check.py --candidate /tmp/rootbit-compact37.so
 ```
 
 Expected ELF size is 6,688 bytes. Expected SHA-256 is `cabe6534142f7912e505b28b8afcb37e331412b02bace5c89748c53ed5b4f4b4`.
