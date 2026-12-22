@@ -1,0 +1,123 @@
+{
+  "profile": "rootbit-abi-1",
+  "fixture": "vault.root",
+  "sourceBlob": "c4fa54b4c8ca692436bd3896d9a581270b220377",
+  "assumptions": {
+    "validAccountMetadata": true,
+    "validSignatures": true,
+    "validProgramOwnership": true,
+    "bump": 0
+  },
+  "cases": [
+    {
+      "id": "zero-amount",
+      "amount": "0",
+      "balance": "100",
+      "holderMatchesOwner": true,
+      "expected": {
+        "customError": 18,
+        "balance": "100"
+      }
+    },
+    {
+      "id": "owner-mismatch",
+      "amount": "1",
+      "balance": "100",
+      "holderMatchesOwner": false,
+      "expected": {
+        "customError": 16,
+        "balance": "100"
+      }
+    },
+    {
+      "id": "insufficient",
+      "amount": "101",
+      "balance": "100",
+      "holderMatchesOwner": true,
+      "expected": {
+        "customError": 17,
+        "balance": "100"
+      }
+    },
+    {
+      "id": "partial",
+      "amount": "1",
+      "balance": "100",
+      "holderMatchesOwner": true,
+      "expected": {
+        "customError": null,
+        "balance": "99"
+      }
+    },
+    {
+      "id": "exact",
+      "amount": "100",
+      "balance": "100",
+      "holderMatchesOwner": true,
+      "expected": {
+        "customError": null,
+        "balance": "0"
+      }
+    },
+    {
+      "id": "empty",
+      "amount": "1",
+      "balance": "0",
+      "holderMatchesOwner": true,
+      "expected": {
+        "customError": 17,
+        "balance": "0"
+      }
+    },
+    {
+      "id": "max-exact",
+      "amount": "18446744073709551615",
+      "balance": "18446744073709551615",
+      "holderMatchesOwner": true,
+      "expected": {
+        "customError": null,
+        "balance": "0"
+      }
+    },
+    {
+      "id": "max-partial",
+      "amount": "1",
+      "balance": "18446744073709551615",
+      "holderMatchesOwner": true,
+      "expected": {
+        "customError": null,
+        "balance": "18446744073709551614"
+      }
+    },
+    {
+      "id": "precedence-zero",
+      "amount": "0",
+      "balance": "0",
+      "holderMatchesOwner": false,
+      "expected": {
+        "customError": 18,
+        "balance": "0"
+      }
+    },
+    {
+      "id": "precedence-owner",
+      "amount": "2",
+      "balance": "1",
+      "holderMatchesOwner": false,
+      "expected": {
+        "customError": 16,
+        "balance": "1"
+      }
+    },
+    {
+      "id": "precision",
+      "amount": "9007199254740993",
+      "balance": "9007199254740994",
+      "holderMatchesOwner": true,
+      "expected": {
+        "customError": null,
+        "balance": "1"
+      }
+    }
+  ]
+}
