@@ -1,0 +1,119 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Rootbit ABI v1 vault replay receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile",
+    "manifest",
+    "errors",
+    "cases"
+  ],
+  "properties": {
+    "profile": {
+      "const": "rootbit-abi-1"
+    },
+    "manifest": {
+      "const": "5e0403671df2250ee5ce96f05740bb9e0979e336c6e620519879ed81519c522b"
+    },
+    "errors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unauthorized",
+        "insufficient_funds",
+        "invalid_amount"
+      ],
+      "properties": {
+        "unauthorized": {
+          "const": 16
+        },
+        "insufficient_funds": {
+          "const": 17
+        },
+        "invalid_amount": {
+          "const": 18
+        }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 32,
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "args",
+          "wire",
+          "metas"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "amount",
+              "bump",
+              "owner"
+            ],
+            "properties": {
+              "amount": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,19})$",
+                "maxLength": 20
+              },
+              "bump": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "owner": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64,
+                "pattern": "^[0-9a-f]+$"
+              }
+            }
+          },
+          "wire": {
+            "type": "string",
+            "minLength": 82,
+            "maxLength": 82,
+            "pattern": "^[0-9a-f]+$"
+          },
+          "metas": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "additionalItems": false,
+              "items": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+                },
+                {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64,
+                  "pattern": "^[0-9a-f]+$"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
