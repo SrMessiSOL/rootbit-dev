@@ -52,6 +52,7 @@ def main():
     parser.add_argument("--goal37", choices=("mean","worst","size","balanced"), help="select a measured full.root profile")
     parser.add_argument("--max-elf37", type=int)
     parser.add_argument("--max-observed-cu37", type=int)
+    parser.add_argument("--bounded37",action="store_true",help="range-checked shared finance37 lowering")
     parser.add_argument("--shared37",action="store_true",help="share the compact finance37 short quotient")
     parser.add_argument("--zero-entry37",action="store_true",help="experimental finance37 only, requires zeroed r0 at invocation")
     parser.add_argument("--finance-compact",action="store_true",help="experimental fixed-layout v3.6 finance pass")
@@ -80,7 +81,7 @@ def main():
         if args.goal37:
             from rb.goals37 import choose
             if (cmd not in (None,"build") or args.emit != "so" or args.no_opt or
-                args.zero_entry37 or args.shared37 or args.suffix37 or args.digits37):
+                args.zero_entry37 or args.bounded37 or args.shared37 or args.suffix37 or args.digits37):
                 raise ValueError("goal37 needs an optimized ELF build without manual profile overrides")
             profile = choose(args.goal37,args.max_elf37,args.max_observed_cu37)
             args.finance37 = args.compact_errors = True
@@ -127,6 +128,8 @@ def main():
             if args.zero_entry37 and not args.finance37:raise ValueError("zero-entry37 requires finance37")
             if args.digits37 and (args.finance_opt or args.finance_next or args.finance_trim or args.finance_compact or args.finance37):raise ValueError("digits37 needs generic lowering")
             compiler.zero_entry37=args.zero_entry37
+            compiler.bounded37=args.bounded37
+            args.shared37 |= args.bounded37
             compiler.shared37=args.shared37
             args.suffix37 |= args.shared37
             if args.suffix37 and (not args.finance37 or args.zero_entry37):

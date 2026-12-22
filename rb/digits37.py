@@ -218,6 +218,9 @@ def lower(c,binary):
         if getattr(c, 'shared37', False):
             from .shared37 import outline
             a=outline(a)
+            if getattr(c,"bounded37",False):
+                from .bounded37 import bounded
+                a=bounded(a)
         code,listing=a.encode_linked()
     c.insns,c.labels,c.repeat_bounds=a.insns,a.labels,a.repeat_bounds
     c.sections=[('finance37',0),('wide',a.labels['power'])]
