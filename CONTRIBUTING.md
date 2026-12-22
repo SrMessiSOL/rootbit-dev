@@ -1,6 +1,10 @@
 # Contributing
 
-For supply-chain security, only maintainer-authored changes are eligible for merge. We thank external authors and close all external pull requests without merging. Please share expected behavior, minimal examples, specifications and independent benchmark observations through issues. Maintainers reproduce reports in isolation and implement changes independently, crediting the original reporters. Follow [SECURITY.md](SECURITY.md) for sensitive reports.
+We welcome community pull requests. Start with the behavior you expect, a small example and the limits of your testing. Sign every commit and keep unrelated changes separate. Please use [security guidance](SECURITY.md) for sensitive reports.
+
+Maintainers inspect the full commit history, generated files, dependency changes and workflows as data. We reproduce reports independently in disposable environments without credentials, inherited build caches or networking. We do not run submitted code or installation steps on maintainer computers. If isolation is unavailable, the review pauses. New commits require another review.
+
+A contribution can be accepted after independent validation, verified signatures, required checks and an explicit owner decision. Feedback and revision are the default when a change needs more work. No automatic approval or merge.
 
 ## Maintainer workflow
 
@@ -31,9 +35,9 @@ bash defi/features.sh
 
 Include one positive and one rejecting fixture for new syntax. For optimizer changes supply an unoptimized comparison, invalid inputs, CU measurements and ELF sizes. If executable hashes change, regenerate affected measurements before updating the report. Avoid changes that remove safety checks to improve CU scores. See [security guidance](SECURITY.md) before reporting vulnerabilities. Contributions to the original Rootbit code use the repository MIT license.
 
-## Pull requests targeting main
+## Pull request review
 
-Open internal PRs early for feedback. Before merging, check the following.
+Open draft PRs early for feedback. Before merging, check the following.
 
 1. **Sign every incoming commit.** [Set up commit signing](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits), use `git commit -S` and check that GitHub marks each commit **Verified**. A sign-off with `-s` alone is insufficient. To sign your latest unpublished change, use `git commit --amend --no-edit -S`. Coordinate before rewriting any shared branch.
 2. **Run the regression suite and resolve conflicts.** Address maintainer feedback and keep CI green. A passing automated check does not replace technical review.

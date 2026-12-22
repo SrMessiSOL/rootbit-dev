@@ -7,12 +7,12 @@ For Rootbit, use the workspace's work/audit-merged/local-review against a truste
 For every PR, including existing PRs and maintainer PRs, verify signatures before merging.
 
 - Check every incoming commit for a verified signature on GitHub.
-- Greptile is advisory while Rootbit is below 50 GitHub stars. A missing score or a failed Greptile check alone does not block merging. Review any actual findings.
-- At 50 stars, check eligibility for Greptile for Open Source and verify reviews work across authors before restoring the 5/5 requirement for the current head.
+- Greptile is advisory for all authors. A missing score or a failed Greptile check alone does not block merging. Review any actual findings.
+- Do not enable mandatory bot scores without a new owner decision.
 
 Recheck after any new commits. Record the evidence in the review and request missing items in feedback. Do not bypass these requirements through integration branches or squash merges. Existing test and review requirements still apply.
 
-For SrMessiSOL/rootbit the owner has adopted maintainer-only implementation. For each external PR under review, verify authorship and branch, thank the contributor individually, explain the supply-chain policy, and close without merging. Invite issues or specifications, credit the reporter, and design independent solutions from the reported behavior. Avoid duplicate messages and keep maintainer branches separate. Never merge external submissions by squash, cherry-pick or integration branch. This policy does not authorize merging any PR.
+Community PRs are welcome and may be accepted after review. Keep them open for feedback. Never close, approve, merge or publish a submission automatically. Pin the current head, verify authorship and all commit signatures, inspect every parent and repeat the review after changes. Require independent reproduction, full maintainer review and an explicit owner decision before integration. Do not install contributor dependencies or execute contributor code, tests, binaries, editor tasks or CI on the host. Keep untrusted material out of trusted checkouts. If an independent implementation is needed, use the separation procedure below. Credit contributors and coordinate scope before duplicating their work.
 
 ## Strict local separation for external contributions
 
