@@ -220,7 +220,7 @@ def lower(c,binary):
             a=outline(a)
             if getattr(c,"bounded37",False):
                 from .bounded37 import bounded
-                a=bounded(a)
+                a=bounded(a,getattr(c,"compact37",False))
         code,listing=a.encode_linked()
     c.insns,c.labels,c.repeat_bounds=a.insns,a.labels,a.repeat_bounds
     c.sections=[('finance37',0),('wide',a.labels['power'])]

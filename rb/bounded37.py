@@ -4,7 +4,7 @@ from .language import check
 from .sbpf import Assembler, elf
 
 
-def bounded(a):
+def bounded(a, compact=False):
     code,_ = a.encode_linked()
     check(sha256(elf(code)).hexdigest() ==
           '43017c197a4ca205a63432ef5d3d195db213d551af4ff89a5a07a97014a836f0',
@@ -61,4 +61,7 @@ def bounded(a):
     for i,(op,d,s,off,k,t) in enumerate(out.insns):
         if op==133 and s==1:
             out.insns[i]=(op,d,s,off,out.labels[t.split()[1]]-i-1,t)
+    if compact:
+        from .compact37 import lower
+        return lower(out,pos)
     return out
