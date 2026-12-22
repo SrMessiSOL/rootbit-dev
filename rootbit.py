@@ -48,6 +48,7 @@ def main():
     parser.add_argument("--finance-next",action="store_true",help="experimental verified finance specialization")
     parser.add_argument("--digits37",action="store_true",help="use radix-65536 wide division")
     parser.add_argument("--finance37",action="store_true",help="compact financial kernel with shared division")
+    parser.add_argument("--suffix37",action="store_true",help="opt in to shared finance37 success tails")
     parser.add_argument("--zero-entry37",action="store_true",help="experimental finance37 only, requires zeroed r0 at invocation")
     parser.add_argument("--finance-compact",action="store_true",help="experimental fixed-layout v3.6 finance pass")
     parser.add_argument("--finance-trim",action="store_true",help="experimental compact finance specialization")
@@ -110,6 +111,9 @@ def main():
             if args.zero_entry37 and not args.finance37:raise ValueError("zero-entry37 requires finance37")
             if args.digits37 and (args.finance_opt or args.finance_next or args.finance_trim or args.finance_compact or args.finance37):raise ValueError("digits37 needs generic lowering")
             compiler.zero_entry37=args.zero_entry37
+            if args.suffix37 and (not args.finance37 or args.zero_entry37):
+                raise ValueError("suffix37 requires finance37 with standard entry")
+            compiler.suffix37=args.suffix37
             compiler.finance37=args.finance37
             compiler.digits37=args.digits37
             args.finance_compact |= args.finance37

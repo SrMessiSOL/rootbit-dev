@@ -1,0 +1,6 @@
+{
+  "args":{"quantity":"18364758544493064720","nonce":128,"recipient":"000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"},
+  "wire":"1032547698badcfe80000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "metas":[["payer",true,true],["operator",true,false],["ledger",false,true],["asset",false,false]],
+  "errors":{"MissingApproval":16,"LimitExceeded":17,"ZeroQuantity":18}
+}

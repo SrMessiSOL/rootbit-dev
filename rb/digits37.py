@@ -212,6 +212,10 @@ def lower(c,binary):
         if op==133 and s==1:
             a.insns[i]=(op,d,s,o,a.labels[t.split()[1]]-i-1,t)
     code,listing=a.encode_linked()
+    if getattr(c, 'suffix37', False):
+        from .suffix37 import compact
+        a=compact(a,elf(code))
+        code,listing=a.encode_linked()
     c.insns,c.labels,c.repeat_bounds=a.insns,a.labels,a.repeat_bounds
     c.sections=[('finance37',0),('wide',a.labels['power'])]
     return elf(code),listing

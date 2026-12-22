@@ -251,7 +251,8 @@ class State:
         elif '=' in row:
             i=row.index('=')
             key=ast.unparse(expression(row[:i]))
-            check(self.types.get(key)!='pubkey','unsupported pubkey store')
+            if self.types.get(key) == 'pubkey' and self.types.get(ast.unparse(row[i + 1])) != 'pubkey':
+                check(False, 'expected pubkey')
             v=self.value(row[i+1])
             self.env[key]=self.bounded(v,255) if self.types.get(key)=='u8' else v
         else:raise ValueError('unsupported verification statement '+head)

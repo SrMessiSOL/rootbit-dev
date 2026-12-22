@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "rootbit-abi-1 native instruction profile draft 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format","program","instructionBytes","inputs","accounts"],
+  "properties": {
+    "format": {"const":"rootbit-abi-1"},
+    "program": {"$ref":"#/definitions/name"},
+    "instructionBytes": {"type":"integer","minimum":0},
+    "pdas": {"type":"array","maxItems":0},
+    "errors": {"type":"object","propertyNames":{"$ref":"#/definitions/name"},"additionalProperties":{"type":"integer","minimum":16,"maximum":2147483647}},
+    "inputs": {"type":"array","items":{
+      "type":"object","additionalProperties":false,"required":["name","offset","type"],
+      "properties":{"name":{"$ref":"#/definitions/name"},"offset":{"type":"integer","minimum":0},"type":{"enum":["u8","u64","pubkey"]}}
+    }},
+    "accounts": {"type":"array","maxItems":32,"items":{
+      "type":"object","additionalProperties":false,"required":["name","signer","writable"],
+      "properties":{
+        "name":{"$ref":"#/definitions/name"},"signer":{"type":"boolean"},"writable":{"type":"boolean"},
+        "address":{"type":"null"},"fields":{"type":"array","maxItems":0},
+        "size":{"enum":[null,0]},
+        "flags":{"type":"array","uniqueItems":true,"items":{"enum":["signer","mut"]}}
+      }
+    }}
+  },
+  "definitions":{"name":{"type":"string","pattern":"^[A-Za-z_][A-Za-z0-9_]*$","not":{"pattern":"[^A-Za-z0-9_]"}}}
+}

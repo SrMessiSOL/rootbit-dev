@@ -1,0 +1,11 @@
+program transfer
+input quantity:u64 nonce:u8 recipient:pubkey
+account payer signer mut
+account operator signer
+account ledger mut
+account asset
+error MissingApproval = 16
+error LimitExceeded = 17
+error ZeroQuantity = 18
+require quantity > 0 else ZeroQuantity
+accept

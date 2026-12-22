@@ -54,14 +54,29 @@ def swap(program,base,new,op):
         allowed={norm(z.ULE(share,fee)),norm(z.ULE(reinvest,rest))}
         if op==4:allowed.add(norm(z.ULE(amount,e['b'])))
         # Match every other condition and certify the guarded inputs.
-        before, after = set(old[values].children()), set(guard.children())
-        check(after <= before,'new swap guard')
-        for removed in (before-after)-allowed:
-            # AST ordering can change when multiple builds share a Z3 context.
-            # Accept only a proved match to one of the certified bounds.
-            from .proof35 import discharge
-            check(any(discharge(removed != bound)==z.unsat for bound in allowed),
-                  'unexpected swap guard')
+        check_swap_guards(old[values], guard, allowed)
+
+
+def check_swap_guards(original, candidate, allowed):
+    """Prove both directions, even if simplification split or joined terms."""
+    def terms(expr):
+        if not z.is_and(expr):
+            return {expr}
+        return set().union(*(terms(child) for child in expr.children()))
+
+    before, after = terms(original), terms(candidate)
+    if after <= before and before - after <= allowed:
+        return
+    # No new restriction is permitted, even outside the certified bounds.
+    # Only the reverse implication may use the independently proved bounds.
+    def implies(source, target, reason):
+        if target <= source:
+            return
+        goal = z.And(z.And(*source), z.Not(z.And(*(target - source))))
+        check(proof35.discharge(goal) == z.unsat, reason)
+
+    implies(before, after, 'new swap guard')
+    implies(after | allowed, before, 'unexpected swap guard')
 
 
 def liquidity(program,base,new):

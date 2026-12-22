@@ -25,11 +25,25 @@ def certificate(lo,hi,scale,offset):
     value=scale-1-h*radix-q
     solver=z.Solver()
     solver.set(timeout=5000)
-    solver.add(x>=lo,x<=hi,h>=0,l>=0,l<d,q>=0,r>=0,r<d,
-               high==h*d+l,l*radix+low==q*d+r)
-    # The two Euclidean divisions reconstruct x*scale-1 exactly.
-    solver.add(z.Or(l*radix+low>=M,h*radix+q>=scale,
-                    x*scale-1!=value*d+(d-1-r),d-1-r<0,d-1-r>=d))
+    # Avoid asking the nonlinear solver to discover the cancellation.
+    # First certify the monotonicity used by the quotient bound.
+    quotient=z.Int("arbitrary_quotient")
+    solver.add(d>0,quotient>=scale,quotient*d<scale*d)
+    check(solver.check()==z.unsat,'unproved quotient monotonicity')
+    # Represent the two products by independent integers. This relaxes the
+    # constraints, so unsatisfiability still proves the original conditions.
+    hd,qd=z.Ints('price_high_product price_low_product')
+    product=hd*radix+qd
+    identity=x*scale-1-(value*d+(d-1-r))
+    relaxed=x*scale-1-(scale*d-product-1-r)
+    check(z.is_true(z.simplify(identity==z.substitute(relaxed,(hd,h*d),(qd,q*d)),
+                               som=True)), 'price identity mismatch')
+    solver.reset()
+    solver.set(timeout=5000)
+    solver.add(x>=lo,x<=hi,l>=0,l<d,r>=0,r<d,
+               high==hd+l,l*radix+low==qd+r)
+    solver.add(z.Or(l*radix+low>=M,product>=scale*d,
+                    relaxed!=0,d-1-r<0,d-1-r>=d))
     check(solver.check()==z.unsat,'unproved bounded price')
     return radix,high,low
 
