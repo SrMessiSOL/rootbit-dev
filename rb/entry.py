@@ -134,19 +134,23 @@ class Entry:
     def pda(self):
         check(len(self.p.pdas)==1,'expected one signer derivation')
         _,name,seeds=self.p.pdas[0]
-        check(len(seeds)==2 and isinstance(seeds[0],ast.Constant) and isinstance(seeds[0].value,str)
-              and isinstance(seeds[1],ast.Attribute) and seeds[1].attr=='key','unsupported signer seeds')
+        n = len(seeds)
+        check(n in (2, 3), 'unsupported signer seeds')
+        check(isinstance(seeds[0], ast.Constant) and isinstance(seeds[0].value, str), 'unsupported signer layout')
         seed=seeds[0].value.encode()
         names=list(self.p.accounts)
-        authority=names.index(seeds[1].value.id)
+        keys = []
+        for s in seeds[1:]:
+            check(isinstance(s, ast.Attribute) and s.attr == 'key' and isinstance(s.value, ast.Name), 'invalid seed format')
+            keys.append(names.index(s.value.id))
         vault=names.index(name)
-        check(0<len(seed)<=8 and max(authority,vault)<4,'unsupported signer layout')
-        desc=-16-8*max(0,len(names)-4)-80
+        check(vault < 4 and all(index < 4 for index in keys) and 1 <= len(seed) <= 8, 'unsupported signer layout')
+        desc = -16 - 8 * max(0, len(names) - 4) - 16 * (n + 3)
         bump=desc-8
         literal=bump-8
         found=literal-32
         marker=found-24
-        check(self.m.c.signed=={name:(desc,3,bump)},'unexpected signer map')
+        check(self.m.c.signed == {name: (desc, n + 1, bump)}, 'unexpected signer map')
         self.m.protected.append((literal,literal+8))
         t=self.take
         self.stack_word(literal,seed)
@@ -155,20 +159,21 @@ class Entry:
             t(0x7b,10,2,desc+offset)
             t(0x7a,10,off=desc+offset+8,imm=size)
         item(0,10,literal,len(seed))
-        item(16,6+authority,8,32)
+        for i, key in enumerate(keys, start=1):
+            item(i * 16, key + 6, 8, 32)
         domain=b'ProgramDerivedAddress'
         for i in range(0,len(domain),8):self.stack_word(marker+i,domain[i:i+8])
-        item(32,10,bump,1)
+        item(16 * n, 10, bump, 1)
         t(0x79,2,10,-16)
-        t(0x7b,10,2,desc+48)
-        t(0x7a,10,off=desc+56,imm=32)
-        item(64,10,marker,len(domain))
+        t(0x7b, 10, 2, desc + 16 * (n + 1))
+        t(0x7a, 10, off=desc + 16 * (n + 1) + 8, imm=32)
+        item(16 * (n + 2), 10, marker, len(domain))
         done=self.end-13
         for candidate in (255,254,253):
             t(0x7a,10,off=bump,imm=candidate)
             retry=self.pc
             self.pointer(1,10,desc)
-            t(0xb7,2,imm=5)
+            t(0xb7, 2, imm=n + 3)
             self.pointer(3,10,found)
             t(0x85,imm=SHA256)
             self.branch(0x55,0)
@@ -183,7 +188,7 @@ class Entry:
         t(0x73,10,2,bump)
         self.branch(0x55,2,target=retry)
         self.pointer(1,10,desc)
-        t(0xb7,2,imm=2)
+        t(0xb7, 2, imm=n)
         t(0x79,3,10,-16)
         self.pointer(4,10,found)
         self.pointer(5,10,bump)
