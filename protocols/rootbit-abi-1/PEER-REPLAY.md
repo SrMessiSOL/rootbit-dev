@@ -7,3 +7,9 @@ Produce a UTF-8 JSON object with profile, manifest (SHA-256 of original manifest
 Return only the JSON receipt and provenance text; no executable artifacts are required. Maintainers compare using the existing replay.py --peer FILE in a trusted isolated environment, subject to AGENTS.md. Report mismatches rather than editing the peer output. A matching receipt establishes encoding conformance for these cases, not program correctness or security.
 
 This package is staged privately for review. Do not publish it or any private compiler artifacts without approval.
+
+## Validation levels
+
+Validate receipt shape against receipt.schema.json (JSON Schema Draft 7). This schema is specific to the pinned vault fixture, not a general ABI manifest schema. Reject duplicate JSON keys before schema validation. Schema validation does not establish the exact u64 upper bound, ordered case identity, or semantic correspondence between arguments, wire and metas; the existing replay comparison is required for those checks. The schema includes expected error codes and is a post-generation validation aid, not an input-only fixture.
+
+Report encoding conformance separately from runtime behavior. Runtime tests require a pinned program ELF and trusted execution environment, with separately recorded success/failure results and state changes. A receipt alone does not establish runtime conformance.
