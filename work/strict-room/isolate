@@ -1,0 +1,36 @@
+#!/bin/bash
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+cd "$(dirname "$0")"
+case "${1:-}" in
+  handoff) entry=handoff.py ;;
+  test) entry=test_handoff.py ;;
+  demo) entry=decision.py ;;
+  *) exit 2 ;;
+esac
+shift
+root=$(mktemp -d)
+trap 'rmdir "$root"' EXIT
+env -i PATH="$PATH" HOME=/nonexistent unshare -Urnmpif -- bash --noprofile --norc -euc '
+root=$1
+entry=$2
+shift 2
+mount --make-rprivate /
+mount -t tmpfs -o nodev,nosuid,size=96m tmpfs "$root"
+mkdir -p "$root/usr/lib"
+cp -R /usr/lib/python3.10 "$root/usr/lib/"
+find "$root" -name "*.pyc" -delete
+for f in /usr/bin/python3.10 /usr/lib/python3.10/lib-dynload/_ctypes*.so; do
+  cp --parents "$f" "$root"
+  for lib in $(ldd "$f" |grep -oE "/[^ ]+\.so(\.[0-9]+)*"); do
+    cp -L --parents "$lib" "$root"
+  done
+done
+cp drop.py "$entry" "$root/"
+if [[ $entry == test_handoff.py ]]; then cp handoff.py "$root/"; fi
+mount -i -t tmpfs -o remount,ro,nosuid,nodev tmpfs "$root"
+ulimit -t 10
+ulimit -v 262144
+ulimit -c 0
+exec chroot "$root" /usr/bin/python3.10 -ISB /drop.py "/$entry" "$@"
+' -- "$root" "$entry" "$@"

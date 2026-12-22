@@ -1,0 +1,5 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+./isolate test
+./isolate handoff --baseline a2d82598a68fb6f48b3da1cb2c0e98bc06f9802c --submission f836423c360430f2c4c831f4b10192c09e61c06b --approved-sha256 b99f22bac4cc225ff9f6fb196e518c0e13360cc3721ac26d1a770bc82a99ad64 < fixture.json | ./isolate demo

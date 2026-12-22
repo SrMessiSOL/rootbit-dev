@@ -1,0 +1,1 @@
+{"baseline":"a2d82598a68fb6f48b3da1cb2c0e98bc06f9802c","submission":"f836423c360430f2c4c831f4b10192c09e61c06b","cases":[{"category":"bounds","inputs":[0,2147483646,2147483647,2147483648,2147483649,4294967295],"expected":[1,1,1,0,0,0]}]}
