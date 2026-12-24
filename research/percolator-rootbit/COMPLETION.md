@@ -9,15 +9,15 @@ offline research port, not an official release, and not ready for real funds.
 | Checked signed full-width arithmetic | Compiled Rootbit ELFs; independent mathematical replay |
 | Persistent-width exact mul/div | Specialized compiled ELFs; same-input comparisons |
 | Pure notional, effective quantity, margin, single funding-segment math | Compiled, synthetic valuation replay |
-| Selected mathematical lemmas | 33 actual Z3 checks, not compiler equivalence |
+| Selected mathematical lemmas | 42 actual Z3 checks, not compiler equivalence |
 | Exact upstream Rust outputs | Expanded harness and branch-only CI prepared; no Rust or remote CI execution observed |
-| Portable research state | Six versioned record layouts; compiled and independently replayed |
+| Portable research state | Ten versioned research layouts, compiled and independently replayed |
 | Portable representation of full market and portfolio | Partial synthetic projection only; production layout not implemented |
-| State transition engine | Five arithmetic-only state projections and host-composition test; complete position lifecycle, credit, reconciliation and transition engine not implemented |
-| Source-domain credit and quote-stock arithmetic | Three pure compiled kernels; supplied aggregate inputs, no authentic backing or lien lifecycle |
+| State transition engine | Partial integrated F/K/B refresh and four-leg aggregation; synthetic four-domain reservation state. Actual position lifecycle, value movement, authorization, and production reconciliation remain pending. |
+| Source-domain credit and quote-stock arithmetic | Three pure compiled kernels and synthetic reservation relabeling; no authentic backing, individual lien lifecycle or value movement |
 | Complete upstream public routes and invariant suite | Not implemented |
 | Solana wrapper, authentic account loading, custody, runtime limits | Not implemented |
-| Actual LiteSVM execution and compute units | 26,246 standalone cases, 72 paired calls, 264 chained composition calls, 64 additional K-projection chain calls, 120 credit/stock dataflow calls; signature verification disabled; all successful |
+| Actual LiteSVM execution and compute units | 26,623 standalone cases, 72 paired calls, 264 chained composition calls, 64 additional K-projection chain calls, 120 credit/stock dataflow calls, 304 integrated-engine and 240 reservation dataflow calls; signature verification disabled; all successful |
 | Actual validator execution | Not measured |
 | Full reproducible Rust-vs-Rootbit risk engine benchmark | Not measured |
 | Production safety certification, review, mainnet deployment | Not performed; research only |
@@ -40,6 +40,12 @@ The branch-specific workflow is present but no remote run has been observed.
 
 
 ## Definition of done for the independent repository
+
+Milestone 8 implements a bounded mathematical refresh and aggregation path
+with fixed leg identities/snapshots plus a separate simulated reservation
+state. A genuine opening/resizing/closing lifecycle and integrated
+reconciliation against authenticated market/account records remain open.
+See [ENGINE_INTEGRATION.md](ENGINE_INTEGRATION.md).
 
 The name **percolator-rootbit** is reserved for the eventual separate
 repository. Do not represent this checkpoint as a finished port. The

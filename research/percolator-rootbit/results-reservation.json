@@ -1,0 +1,54 @@
+{
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "seed": 20270108,
+  "measurement": "local simulator instruction count",
+  "layout": {
+    "bytes": 160,
+    "fields": [
+      "version",
+      "instance",
+      "sequence",
+      "insurance_stock",
+      "d0_budget",
+      "d0_reserved",
+      "d0_valid",
+      "d0_impaired",
+      "d1_budget",
+      "d1_reserved",
+      "d1_valid",
+      "d1_impaired",
+      "d2_budget",
+      "d2_reserved",
+      "d2_valid",
+      "d2_impaired",
+      "d3_budget",
+      "d3_reserved",
+      "d3_valid",
+      "d3_impaired"
+    ]
+  },
+  "kernels": {
+    "state_reservation_book4": {
+      "passed": 214,
+      "accepted": 144,
+      "expected_rejections": {
+        "130": 1,
+        "150": 2,
+        "151": 1,
+        "152": 2,
+        "153": 1,
+        "154": 6,
+        "155": 7,
+        "156": 2,
+        "157": 6,
+        "158": 42
+      },
+      "elf_bytes": 10656,
+      "elf_sha256": "f4bd340896a4d5450ab625312ed2f2bb9ee1c45f89ac7f8308de936de516651f",
+      "accepted_local_steps_min": 3650,
+      "accepted_local_steps_mean": 3726.41,
+      "accepted_local_steps_max": 3782
+    }
+  }
+}

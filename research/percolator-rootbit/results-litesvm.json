@@ -3,10 +3,10 @@
   "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
   "wasm_sha256": "b3a9c3a8c4afa499d354e66941b73e50e96960ecfea9bbcc204cc688d9b76e78",
   "js_sha256": "f89c11b0c1f4513a5ecc2758683e77e2bb1c45e6c4a3a2955f9d47f383a86211",
-  "fixture_sha256": "438e00796506feac0f7ff3e6bf7de1836c0255b57d36d80e8658115030163bee",
+  "fixture_sha256": "41b331ac7ed818b60e0018aab6a23070849f7581ad1ade0c7ed9fab6e4d23ea5",
   "scope": "fresh local unsigned transaction per fixture; exact writable output bytes or custom rejection; rejection post-state not exposed",
-  "total": 26246,
-  "passed": 26246,
+  "total": 26623,
+  "passed": 26623,
   "failed": 0,
   "suites": {
     "narrow": {
@@ -47,6 +47,14 @@
     },
     "credit_stock": {
       "passed": 757,
+      "failed": 0
+    },
+    "integrated_engine": {
+      "passed": 163,
+      "failed": 0
+    },
+    "reservation_state": {
+      "passed": 214,
       "failed": 0
     }
   },
@@ -619,6 +627,72 @@
       "cu_min": 1255,
       "cu_max": 1301,
       "cu_mean": 1286.503
+    },
+    "state_integrated_leg_refresh": {
+      "passed": 88,
+      "accepted": 65,
+      "expected_rejections": {
+        "103": 1,
+        "108": 1,
+        "110": 4,
+        "120": 1,
+        "121": 1,
+        "122": 2,
+        "123": 2,
+        "130": 2,
+        "131": 1,
+        "132": 1,
+        "150": 2,
+        "151": 3,
+        "152": 2
+      },
+      "failed": 0,
+      "elf_bytes": 167024,
+      "elf_sha256": "47941549217f07e80c1c0682f04ac983e298df6a5e97013a83533160c399f2fd",
+      "cu_min": 19418,
+      "cu_max": 20461,
+      "cu_mean": 19973.477
+    },
+    "state_integrated_portfolio4": {
+      "passed": 75,
+      "accepted": 65,
+      "expected_rejections": {
+        "103": 1,
+        "120": 2,
+        "130": 1,
+        "141": 1,
+        "150": 1,
+        "151": 1,
+        "152": 3
+      },
+      "failed": 0,
+      "elf_bytes": 34984,
+      "elf_sha256": "5fb37ec1a1d93bda22d536b172a2c888e583e7ae53e487520bbd280b10c8be0a",
+      "cu_min": 3879,
+      "cu_max": 3879,
+      "cu_mean": 3879
+    },
+    "state_reservation_book4": {
+      "passed": 214,
+      "accepted": 144,
+      "expected_rejections": {
+        "130": 1,
+        "150": 2,
+        "151": 1,
+        "152": 2,
+        "153": 1,
+        "154": 6,
+        "155": 7,
+        "156": 2,
+        "157": 6,
+        "158": 42
+      },
+      "failed": 0,
+      "elf_bytes": 10656,
+      "elf_sha256": "f4bd340896a4d5450ab625312ed2f2bb9ee1c45f89ac7f8308de936de516651f",
+      "cu_min": 3650,
+      "cu_max": 3782,
+      "cu_mean": 3726.41
     }
   },
   "failures": []

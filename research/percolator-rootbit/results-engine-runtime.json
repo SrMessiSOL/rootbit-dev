@@ -1,0 +1,97 @@
+{
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "runtime": "LiteSVM 0.18.1",
+  "scope": "synthetic atomic arithmetic refresh; no authorization or production state equivalence",
+  "seed": 20270107,
+  "passed_histories": 8,
+  "calls_by_kernel": {
+    "state_integrated_leg_refresh": 160,
+    "state_integrated_portfolio4": 48,
+    "state_funding_leg_carry": 32,
+    "state_k_leg_projection": 32,
+    "state_loss_carry": 32
+  },
+  "expected_rejections": {
+    "state_integrated_leg_refresh": 0,
+    "state_integrated_portfolio4": 8,
+    "state_funding_leg_carry": 0,
+    "state_k_leg_projection": 0,
+    "state_loss_carry": 0
+  },
+  "accepted_cu_by_kernel": {
+    "state_integrated_leg_refresh": 3170494,
+    "state_integrated_portfolio4": 155160,
+    "state_funding_leg_carry": 235980,
+    "state_k_leg_projection": 149602,
+    "state_loss_carry": 90558
+  },
+  "runtime_calls": 304,
+  "integrated_leg_comparisons_to_individual_runtime_contracts": 32,
+  "histories": [
+    {
+      "history": 0,
+      "epochs": 5,
+      "individual_contract_comparisons": 4,
+      "portfolio_sequence": 5,
+      "final_portfolio_sha256": "b4a41d7232ab51efde927bf7f57e4ebf4dfaf8bca67674c49b7b45e6d9fc101a",
+      "chained_output_sha256": "da216bb5c7d8c8b8917ae0ba9c3e54b70aa02b47d4738b03cfa3d6d75dcc65ac"
+    },
+    {
+      "history": 1,
+      "epochs": 5,
+      "individual_contract_comparisons": 4,
+      "portfolio_sequence": 5,
+      "final_portfolio_sha256": "9467dee481160dc7b5f5788a571822ff4452291386511384e6e59616a100e8a8",
+      "chained_output_sha256": "fa5088390496cab31ab978d1449ceeed61d1d0f988625ed2bdffe731aefac371"
+    },
+    {
+      "history": 2,
+      "epochs": 5,
+      "individual_contract_comparisons": 4,
+      "portfolio_sequence": 5,
+      "final_portfolio_sha256": "855270f0adcd6039c766bc5974dc34725deff32597f5399395e75ff2fc1a20aa",
+      "chained_output_sha256": "43a65a929d0f8eec44dafea91a2e5a6fd7042fb4a81979bebb062afd8505e851"
+    },
+    {
+      "history": 3,
+      "epochs": 5,
+      "individual_contract_comparisons": 4,
+      "portfolio_sequence": 5,
+      "final_portfolio_sha256": "6b96c66c391e45d3abf0cf63d1571f4c8616985a75922212f8575f182090ef75",
+      "chained_output_sha256": "75297702dec5d8dd0599d2e40bb22697d1e83f852b0b2610b8ccde2073108695"
+    },
+    {
+      "history": 4,
+      "epochs": 5,
+      "individual_contract_comparisons": 4,
+      "portfolio_sequence": 5,
+      "final_portfolio_sha256": "b1d4fa8abdbb4868c713738d5eaa5ad5ad6b6caf6bed8ac02f140eed62e4f6b5",
+      "chained_output_sha256": "110c62047d4852b0fdbd99f3e5ee40ec5d738738a4b39d696d8f4c1542f96699"
+    },
+    {
+      "history": 5,
+      "epochs": 5,
+      "individual_contract_comparisons": 4,
+      "portfolio_sequence": 5,
+      "final_portfolio_sha256": "49b7498ee8f7f16d5068ebfc7ccf004f28cd2ff9987ce5b97d42d4fbb43bac15",
+      "chained_output_sha256": "45f5208f298c561b0977f9e29b70d21ffe9daa344e2410b48464aa159bdd4f50"
+    },
+    {
+      "history": 6,
+      "epochs": 5,
+      "individual_contract_comparisons": 4,
+      "portfolio_sequence": 5,
+      "final_portfolio_sha256": "35de679093a7609d5663013d5ab27b761a8d64a7f5fa1f0ecdc4c31fec15378d",
+      "chained_output_sha256": "b33d28130319aeb728cb42339326c23e0ac2d23b7de937b057ad2dfd2e7df90d"
+    },
+    {
+      "history": 7,
+      "epochs": 5,
+      "individual_contract_comparisons": 4,
+      "portfolio_sequence": 5,
+      "final_portfolio_sha256": "9789d6cac73ef2d15ade1295c2d26336ee00c52a6383e51bef4e84488eed0086",
+      "chained_output_sha256": "ff0ae26ff1847cb4ea6b526f6a7509f8ce0ca103060b3ff3d258e506ad103d3a"
+    }
+  ]
+}

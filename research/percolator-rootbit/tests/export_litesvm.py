@@ -16,6 +16,8 @@ import replay_state as state
 import replay_funding_leg as leg
 import replay_k_leg as k_leg
 import replay_credit as credit
+import replay_engine as engine
+import replay_reservation as reservation
 
 ROOT=wide.ROOT
 
@@ -88,6 +90,9 @@ def all_cases():
     yield "k_leg","state_k_leg_projection",k_rows()
     for name,cases in credit.vectors(random.Random(20270104),160).items():
         yield "credit_stock",name,cases
+    for name,cases in engine.fixtures().items():
+        yield "integrated_engine",name,cases
+    yield "reservation_state","state_reservation_book4",reservation.fixtures()
 
 
 

@@ -1,0 +1,60 @@
+{
+  "z3_version": "4.13.3.0",
+  "scope": "synthetic mathematical invariants; not production protocol proofs",
+  "lemmas": {
+    "reservation_allocate_preserves_bounds": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "0e12833f686688565a4e06a75ade9f793fea7d67aaa4ec2e58f302612ad4fd43",
+      "proved": true
+    },
+    "reservation_release_free_preserves_bounds": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "3f3c907838c068aa7441d0f8501d7013cd56a597c419d79b92a4aa3be07cd904",
+      "proved": true
+    },
+    "reservation_encumber_preserves_bounds": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "878d10dc401580a4c9bb3ab0762edac2aedf29544a0e49426969d5f108c23baa",
+      "proved": true
+    },
+    "reservation_unencumber_preserves_bounds": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "db3eeb848df4216b7be4df1e67603d24ae5bbc7b33666a5e339cf44411ce270a",
+      "proved": true
+    },
+    "reservation_impair_preserves_bounds": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "e22108c6263bacdc3234c503ffbcab603550470e4ac35785a9ef1ed8eb5d4dcd",
+      "proved": true
+    },
+    "reservation_reconcile_impaired_release_preserves_bounds": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "075bff4799fb51ecd612dedaa8e4882a3564cebfef546a91eecc3fceacb13a0e",
+      "proved": true
+    },
+    "impairment_preserves_encumbrance_total": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "d8fd9d3750b773c0dbfebd8b140d1684e9f27cc5727496723e89c74e13119642",
+      "proved": true
+    },
+    "four_signed_i128_aggregate_fits_i192": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "62e35835856b1987afab242fa9f1d15945f7320e1f2a98b67c85ef1bf612ef73",
+      "proved": true
+    },
+    "four_unsigned_u128_aggregate_fits_u192": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "1b84911c1887fe490f57206c6d441c1f79b7bc2c0efb40d3616bf4042ef46a79",
+      "proved": true
+    }
+  }
+}

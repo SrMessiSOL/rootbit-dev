@@ -1,0 +1,90 @@
+{
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "runtime": "LiteSVM 0.18.1",
+  "scope": "synthetic encumbrance relabeling; no authenticated claims or token movements",
+  "seed": 20270109,
+  "passed_histories": 8,
+  "runtime_calls": 240,
+  "calls_by_kernel": {
+    "state_reservation_book4": 200,
+    "source_credit_rate_math": 32,
+    "quote_stock_reconcile_math": 8
+  },
+  "expected_rejections": {
+    "state_reservation_book4": 8,
+    "source_credit_rate_math": 0,
+    "quote_stock_reconcile_math": 0
+  },
+  "accepted_cu_by_kernel": {
+    "state_reservation_book4": 702781,
+    "source_credit_rate_math": 96583,
+    "quote_stock_reconcile_math": 10040
+  },
+  "histories": [
+    {
+      "history": 0,
+      "revision": 24,
+      "stock": 10000,
+      "reserved_total": 70,
+      "state_sha256": "d9108ef7f414471804ce0917860aac3ec5ff357ab4dada20e4a4530ca333c3d1",
+      "dataflow_sha256": "11ed873bf15012019dc433d3a5c7177fdc13e8ba75898ea2fb40c4ca1afde549"
+    },
+    {
+      "history": 1,
+      "revision": 24,
+      "stock": 10000,
+      "reserved_total": 74,
+      "state_sha256": "6da2d0e673a7157b2d5ab5d1155685182d5cc7dec06a6ee4c8d5425522c5349f",
+      "dataflow_sha256": "3ef16333b705fcb22d78a7ebaf477489d166cc5f5637345afa51134a2cc5c899"
+    },
+    {
+      "history": 2,
+      "revision": 24,
+      "stock": 10000,
+      "reserved_total": 86,
+      "state_sha256": "04e5fa02f18cfe36427f2334451f4f3f64cbd3310f310eb3061ea27c61d3a956",
+      "dataflow_sha256": "22f6eee86f33c7036831b8d07647d3787e6a95875fd35c20a3c75cb68da3cced"
+    },
+    {
+      "history": 3,
+      "revision": 24,
+      "stock": 10000,
+      "reserved_total": 57,
+      "state_sha256": "d28ae3902b5d1f7052bdf3800b9b77a19f8cd0172855096915b1c0b3c4d25b20",
+      "dataflow_sha256": "a6007c23fdfecd94ac3d3f157c8adfab91bdcfd14c2ca7a779388e303655f395"
+    },
+    {
+      "history": 4,
+      "revision": 24,
+      "stock": 10000,
+      "reserved_total": 87,
+      "state_sha256": "df129f900cbe4c45156e7ba199d32148b83667f63300e54363221f60af5e35f7",
+      "dataflow_sha256": "e1a4057209a7051acced9018c97cb42109fd34ece2c0544ae14b7d06a590057f"
+    },
+    {
+      "history": 5,
+      "revision": 24,
+      "stock": 10000,
+      "reserved_total": 60,
+      "state_sha256": "9a527793ae85ac13d975dbd37817e404ff04ad37630d42c4536005919fd658b1",
+      "dataflow_sha256": "7a16e025c6acc33a917b815001c1780fe1c55662801b3e426cb0f1fd67893e77"
+    },
+    {
+      "history": 6,
+      "revision": 24,
+      "stock": 10000,
+      "reserved_total": 81,
+      "state_sha256": "3a90181fc549810d5cfd736cf35016254236dcaa5d80b779f0ef1cb08f8e8ed4",
+      "dataflow_sha256": "11ff3a09a5143814a4b9de68ac71118d0c1fca387fa60cabe7e4467995868c1e"
+    },
+    {
+      "history": 7,
+      "revision": 24,
+      "stock": 10000,
+      "reserved_total": 94,
+      "state_sha256": "77b81d3d5b5de59f1ae00282a3fcc2734742af763c4119f36ea5936e8e756fd1",
+      "dataflow_sha256": "f7fc493f39fc48a402e637a37a91cff861b5bda29d5f5709aa55100df953c733"
+    }
+  ]
+}

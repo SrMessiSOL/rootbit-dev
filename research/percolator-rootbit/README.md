@@ -143,6 +143,18 @@ The eventual separate repository will be created only after the full
 reference, state-machine and verification gates are satisfied. The current
 branch is a research checkpoint, not a complete Percolator port.
 
+## Milestone 8 — integrated state engine (research)
+
+Three new state kernels integrate F/K/B refresh and valuation in one
+instruction, four-leg portfolio aggregation at a common revision, and
+bounded synthetic reserve/encumbrance relabeling. **44 distinct ELFs**,
+**26,623/26,623 standalone LiteSVM calls** and 42 mathematical lemmas.
+Eight integrated portfolio histories and eight reservation histories add
+544 actual LiteSVM calls, including 32 direct comparisons of integrated
+leg output against the three independent F/K/B programs.
+See [ENGINE_INTEGRATION.md](ENGINE_INTEGRATION.md). This remains a partial
+state-machine research port, not a production implementation.
+
 ## Reproduce (Python 3.10+)
 
 With trusted, pinned Rootbit source available separately:
@@ -154,6 +166,8 @@ python3 tools/gen_risk.py --check
 python3 tools/gen_compact128.py --check
 python3 tools/gen_state.py --check
 python3 tools/gen_credit.py --check
+python3 tools/gen_engine.py --check
+python3 tools/gen_reservation.py --check
 python3 tests/replay.py --compiler /path/to/rootbit-dev
 python3 tests/replay_wide.py --compiler /path/to/rootbit-dev --samples 150 --composition-samples 2
 python3 tests/replay_full.py --compiler /path/to/rootbit-dev --samples 80 --digit-samples 500
@@ -167,6 +181,9 @@ python3 tests/replay_k_leg.py --compiler /path/to/rootbit-dev --samples 100 --se
 python3 proofs/check_state.py
 python3 tests/replay_credit.py --compiler /path/to/rootbit-dev
 python3 proofs/check_credit.py
+python3 tests/replay_engine.py --compiler /path/to/rootbit-dev
+python3 tests/replay_reservation.py --compiler /path/to/rootbit-dev
+python3 proofs/check_reservation.py
 python3 tests/replay_composed.py --compiler /path/to/rootbit-dev --scenarios 3 --ticks 4
 python3 tools/build_all.py --compiler /path/to/rootbit-dev --output /tmp/percolator-elfs
 ```

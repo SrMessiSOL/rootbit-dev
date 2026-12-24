@@ -1,0 +1,132 @@
+{
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "seed": 20270106,
+  "requested_samples": 64,
+  "measurement": "local simulator instruction count",
+  "layouts": {
+    "index_snapshot": {
+      "bytes": 120,
+      "offsets": {
+        "version": 0,
+        "instance": 8,
+        "asset_index": 16,
+        "side": 24,
+        "sequence": 32,
+        "price": 40,
+        "a_current": 48,
+        "maint_bps": 56,
+        "initial_bps": 64,
+        "f_target0": 72,
+        "f_target1": 80,
+        "k_target0": 88,
+        "k_target1": 96,
+        "b_target0": 104,
+        "b_target1": 112
+      }
+    },
+    "leg_state": {
+      "bytes": 248,
+      "offsets": {
+        "version": 0,
+        "instance": 8,
+        "asset_index": 16,
+        "side": 24,
+        "sequence": 32,
+        "basis": 40,
+        "a_basis": 48,
+        "weight0": 56,
+        "weight1": 64,
+        "f_snap0": 72,
+        "f_snap1": 80,
+        "f_cumulative0": 88,
+        "f_cumulative1": 96,
+        "k_snap0": 104,
+        "k_snap1": 112,
+        "k_cumulative0": 120,
+        "k_cumulative1": 128,
+        "b_snap0": 136,
+        "b_snap1": 144,
+        "b_rem0": 152,
+        "b_rem1": 160,
+        "b_cumulative0": 168,
+        "b_cumulative1": 176,
+        "quantity0": 184,
+        "quantity1": 192,
+        "notional0": 200,
+        "notional1": 208,
+        "maintenance0": 216,
+        "maintenance1": 224,
+        "initial0": 232,
+        "initial1": 240
+      }
+    },
+    "portfolio_state": {
+      "bytes": 144,
+      "offsets": {
+        "version": 0,
+        "instance": 8,
+        "sequence": 16,
+        "notional0": 24,
+        "notional1": 32,
+        "maintenance0": 40,
+        "maintenance1": 48,
+        "initial0": 56,
+        "initial1": 64,
+        "f_cumulative0": 72,
+        "f_cumulative1": 80,
+        "f_cumulative2": 88,
+        "k_cumulative0": 96,
+        "k_cumulative1": 104,
+        "k_cumulative2": 112,
+        "b_cumulative0": 120,
+        "b_cumulative1": 128,
+        "b_cumulative2": 136
+      }
+    }
+  },
+  "kernels": {
+    "state_integrated_leg_refresh": {
+      "passed": 88,
+      "accepted": 65,
+      "expected_rejections": {
+        "103": 1,
+        "108": 1,
+        "110": 4,
+        "120": 1,
+        "121": 1,
+        "122": 2,
+        "123": 2,
+        "130": 2,
+        "131": 1,
+        "132": 1,
+        "150": 2,
+        "151": 3,
+        "152": 2
+      },
+      "elf_bytes": 167024,
+      "elf_sha256": "47941549217f07e80c1c0682f04ac983e298df6a5e97013a83533160c399f2fd",
+      "accepted_local_steps_min": 19418,
+      "accepted_local_steps_mean": 19973.477,
+      "accepted_local_steps_max": 20461
+    },
+    "state_integrated_portfolio4": {
+      "passed": 75,
+      "accepted": 65,
+      "expected_rejections": {
+        "103": 1,
+        "120": 2,
+        "130": 1,
+        "141": 1,
+        "150": 1,
+        "151": 1,
+        "152": 3
+      },
+      "elf_bytes": 34984,
+      "elf_sha256": "5fb37ec1a1d93bda22d536b172a2c888e583e7ae53e487520bbd280b10c8be0a",
+      "accepted_local_steps_min": 3879,
+      "accepted_local_steps_mean": 3879,
+      "accepted_local_steps_max": 3879
+    }
+  }
+}
