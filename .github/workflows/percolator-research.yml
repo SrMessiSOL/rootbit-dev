@@ -1,0 +1,57 @@
+name: Percolator Rootbit isolated research
+on:
+  push:
+    branches: ['research/percolator-rootbit']
+    paths:
+      - 'research/percolator-rootbit/**'
+      - '.github/workflows/percolator-research.yml'
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: aeyakovenko/percolator
+          ref: afdadecaf807ff6f39a7f752e35d0cc5b2042ae1
+          path: percolator-pinned
+          sparse-checkout: src/wide_math.rs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Reproduce compiler artifacts and compare pinned Rust math
+        working-directory: research/percolator-rootbit
+        run: |
+          set -eu
+          rustc --version
+          python3 --version
+          node --version
+          python3 tools/build_all.py --compiler ../.. --output "${RUNNER_TEMP}/percolator-elfs"
+          python3 tests/replay_upstream.py --compiler ../.. --percolator-wide-math ../../percolator-pinned/src/wide_math.rs
+          python3 tests/replay_upstream_extra.py --compiler ../.. --percolator-wide-math ../../percolator-pinned/src/wide_math.rs --svm-dir ../../docs --elfs "${RUNNER_TEMP}/percolator-elfs"
+  runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify generated source, rebuild and replay actual LiteSVM
+        working-directory: research/percolator-rootbit
+        run: |
+          set -eu
+          python3 tools/gen_limbs.py --check
+          python3 tools/gen_signed.py --check
+          python3 tools/gen_risk.py --check
+          python3 tools/gen_compact128.py --check
+          python3 tools/gen_state.py --check
+          python3 tools/build_all.py --compiler ../.. --output "${RUNNER_TEMP}/percolator-elfs"
+          python3 tests/export_litesvm.py --compiler ../.. --elfs "${RUNNER_TEMP}/percolator-elfs" --output "${RUNNER_TEMP}/percolator-all.jsonl"
+          node tests/run_litesvm.cjs ../../docs "${RUNNER_TEMP}/percolator-elfs" "${RUNNER_TEMP}/percolator-elfs/manifest.json" "${RUNNER_TEMP}/percolator-all.jsonl" > "${RUNNER_TEMP}/percolator-runtime.json"
+          diff -u results-litesvm.json "${RUNNER_TEMP}/percolator-runtime.json"
+          python3 tests/replay_composed.py --compiler ../.. --scenarios 3 --ticks 4 --svm-dir ../../docs --elfs "${RUNNER_TEMP}/percolator-elfs" > "${RUNNER_TEMP}/percolator-composed.json"
+          diff -u results-composed-litesvm.json "${RUNNER_TEMP}/percolator-composed.json"
