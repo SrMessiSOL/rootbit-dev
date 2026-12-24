@@ -1,0 +1,507 @@
+{
+  "schema": 1,
+  "port_version": "0.2.0",
+  "scope": "top-level free functions; same-file and explicitly imported direct calls; value records; pinned wide-math adapters; no Cargo or macro expansion",
+  "files": [
+    {
+      "path": "lib.rs",
+      "sha256": "cd7e36c8eda9e15cd463d89972bc3ceb072074252c79097331ff7cb5693bb3d3",
+      "git_blob_sha1": "ea47f8a39bc6af70ad501908354175c492e2ae77",
+      "bytes": 4758,
+      "top_level_functions": 0,
+      "nested_fn_tokens_not_analyzed": 0,
+      "unclassified_top_level_tokens": 174,
+      "record_candidates": 0,
+      "enum_candidates": 0,
+      "pinned_production_profile": false,
+      "module_imports": {},
+      "constant_imports": {},
+      "wide_adapter_bound": false
+    },
+    {
+      "path": "v16.rs",
+      "sha256": "cf1daaff388f52e009e9a4a816f6c50912671493312c8eb4bde1c32c366b4536",
+      "git_blob_sha1": "8c68252807eb98828d5bbcda755c85b973cca20f",
+      "bytes": 1143172,
+      "top_level_functions": 85,
+      "nested_fn_tokens_not_analyzed": 719,
+      "unclassified_top_level_tokens": 1003,
+      "record_candidates": 41,
+      "enum_candidates": 14,
+      "pinned_production_profile": true,
+      "module_imports": {
+        "checked_mul_div_ceil_u256": "wide_math",
+        "floor_div_signed_conservative_i128": "wide_math",
+        "mul_div_floor_u256_with_rem": "wide_math",
+        "wide_mul_div_floor_u128": "wide_math",
+        "wide_signed_mul_div_floor_from_k_pair": "wide_math"
+      },
+      "constant_imports": {
+        "ADL_ONE": "root",
+        "BOUND_SCALE": "root",
+        "CREDIT_RATE_SCALE": "root",
+        "FUNDING_DEN": "root",
+        "MAX_ACCOUNT_NOTIONAL": "root",
+        "MAX_MARGIN_BPS": "root",
+        "MAX_ORACLE_PRICE": "root",
+        "MAX_POSITION_ABS_Q": "root",
+        "MAX_PROTOCOL_FEE_ABS": "root",
+        "MAX_RECOVERY_FALLBACK_DEVIATION_BPS": "root",
+        "MAX_TRADE_SIZE_Q": "root",
+        "MAX_VAULT_TVL": "root",
+        "MIN_A_SIDE": "root",
+        "POS_SCALE": "root",
+        "PUBLIC_B_CHUNK_ATOMS": "root",
+        "SOCIAL_LOSS_DEN": "root",
+        "SOCIAL_WEIGHT_SCALE": "root"
+      },
+      "wide_adapter_bound": true
+    },
+    {
+      "path": "v16_kani_api.rs",
+      "sha256": "1a9463f58956fc6eb6e273784ffb997f4d31226866f51be7e6cad60d001e76ed",
+      "git_blob_sha1": "dc2bab8c6c567da438800f3c7673352e78c08dc4",
+      "bytes": 101521,
+      "top_level_functions": 93,
+      "nested_fn_tokens_not_analyzed": 114,
+      "unclassified_top_level_tokens": 102,
+      "record_candidates": 0,
+      "enum_candidates": 0,
+      "pinned_production_profile": false,
+      "module_imports": {},
+      "constant_imports": {},
+      "wide_adapter_bound": false
+    },
+    {
+      "path": "v16_proofs.rs",
+      "sha256": "99566e9e249759d46735759388856f2c0c0a4cf0af9082db9300ccef808bd173",
+      "git_blob_sha1": "96c089a923bea16bbbceac3a0db86c71ac228acd",
+      "bytes": 372737,
+      "top_level_functions": 427,
+      "nested_fn_tokens_not_analyzed": 11,
+      "unclassified_top_level_tokens": 541,
+      "record_candidates": 0,
+      "enum_candidates": 0,
+      "pinned_production_profile": false,
+      "module_imports": {},
+      "constant_imports": {},
+      "wide_adapter_bound": false
+    },
+    {
+      "path": "wide_math.rs",
+      "sha256": "5c3c47f5d99cb0dd986d8abb59fa16e2a2f03c0a26b80bca5c27242ef0281872",
+      "git_blob_sha1": "e57bba6bbb9695ff90cd113ab1838f2a89238bed",
+      "bytes": 67378,
+      "top_level_functions": 21,
+      "nested_fn_tokens_not_analyzed": 155,
+      "unclassified_top_level_tokens": 221,
+      "record_candidates": 0,
+      "enum_candidates": 0,
+      "pinned_production_profile": false,
+      "module_imports": {},
+      "constant_imports": {},
+      "wide_adapter_bound": true
+    }
+  ],
+  "nested_fn_tokens_not_analyzed": 999,
+  "unclassified_top_level_tokens": 2041,
+  "translated": 5,
+  "blocked": 0,
+  "complete": false,
+  "selected": [
+    "apply_backing_utilization_fee_charge",
+    "liquidation_risk_notional_ceil",
+    "trade_preflight_risk_gate",
+    "signed_position",
+    "social_loss_book_split"
+  ],
+  "full_manifest_sha256": "d7d8fc340dbee5c0f48d0151493c5d7ba753c0da1eee71dc99137798e98f7f06",
+  "translated_functions": [
+    {
+      "path": "v16.rs",
+      "function": "apply_backing_utilization_fee_charge",
+      "line": 95,
+      "source_slice_sha256": "489c05eb76ea979642e19a3d2c48e6e191db9dfa695140a2c63af4d935b73e80",
+      "status": "translated",
+      "artifact": "apply_backing_utilization_fee_charge_71f108ba",
+      "params": [
+        [
+          "account_capital",
+          "u128"
+        ],
+        [
+          "group_c_tot",
+          "u128"
+        ],
+        [
+          "bucket_earnings",
+          "u128"
+        ],
+        [
+          "account_pnl",
+          "i128"
+        ],
+        [
+          "requested_fee",
+          "u128"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "tuple",
+              "name": "tuple",
+              "fields": [
+                {
+                  "name": "0",
+                  "type": "u128"
+                },
+                {
+                  "name": "1",
+                  "type": "u128"
+                },
+                {
+                  "name": "2",
+                  "type": "u128"
+                },
+                {
+                  "name": "3",
+                  "type": "u128"
+                }
+              ]
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "87b8811401b936b1375aecd63cfc06500c664ed62e5bafed77e75c56dce1bd98",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "liquidation_risk_notional_ceil",
+      "line": 343,
+      "source_slice_sha256": "703ddee3f18860934a2043cd03ad260134bb27b234f977a83af2784b22b0642c",
+      "status": "translated",
+      "artifact": "liquidation_risk_notional_ceil_3bfc7a2a",
+      "params": [
+        [
+          "abs_pos_q",
+          "u128"
+        ],
+        [
+          "price",
+          "u64"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": "u128"
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "dfb6f030bbbe801bb9a739037880f4ffeb02b2085d531c440cb97cf8a1747fdc",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "trade_preflight_risk_gate",
+      "line": 26116,
+      "source_slice_sha256": "1f7bf55204f403f096f627a72352eace80b9c9827cc2f470abd6941ac5fbf541",
+      "status": "translated",
+      "artifact": "trade_preflight_risk_gate_9b0c2004",
+      "params": [
+        [
+          "risk_increasing",
+          "bool"
+        ],
+        [
+          "asset_loss_stale",
+          "bool"
+        ],
+        [
+          "target_effective_lag",
+          "bool"
+        ],
+        [
+          "touches_pending_domain_barrier",
+          "bool"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "tuple",
+              "name": "tuple",
+              "fields": []
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "d09cf63095488df04359621dbd7673c06b0e4391eb93853938a591aeb4b16b3d",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "signed_position",
+      "line": 26409,
+      "source_slice_sha256": "695ed52e03f0bc64f7553109555706bba1ecb085dec8e8b2c226ca9ba3fa4fcf",
+      "status": "translated",
+      "artifact": "signed_position_13ef74d2",
+      "params": [
+        [
+          "leg",
+          {
+            "kind": "struct",
+            "name": "PortfolioLegV16",
+            "fields": [
+              {
+                "name": "active",
+                "type": "bool"
+              },
+              {
+                "name": "asset_index",
+                "type": "u32"
+              },
+              {
+                "name": "market_id",
+                "type": "u64"
+              },
+              {
+                "name": "side",
+                "type": {
+                  "kind": "enum",
+                  "name": "SideV16",
+                  "variants": [
+                    "Long",
+                    "Short"
+                  ]
+                }
+              },
+              {
+                "name": "basis_pos_q",
+                "type": "i128"
+              },
+              {
+                "name": "a_basis",
+                "type": "u128"
+              },
+              {
+                "name": "k_snap",
+                "type": "i128"
+              },
+              {
+                "name": "f_snap",
+                "type": "i128"
+              },
+              {
+                "name": "kf_epoch_snap",
+                "type": "u64"
+              },
+              {
+                "name": "epoch_snap",
+                "type": "u64"
+              },
+              {
+                "name": "loss_weight",
+                "type": "u128"
+              },
+              {
+                "name": "b_snap",
+                "type": "u128"
+              },
+              {
+                "name": "b_rem",
+                "type": "u128"
+              },
+              {
+                "name": "b_epoch_snap",
+                "type": "u64"
+              },
+              {
+                "name": "b_stale",
+                "type": "bool"
+              },
+              {
+                "name": "stale",
+                "type": "bool"
+              }
+            ]
+          }
+        ]
+      ],
+      "return_type": "i128",
+      "rootbit_sha256": "40522972d3621f16e2736ae77b6638f0cbae715acf7475a8b0d526bdd93775fd",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "social_loss_book_split",
+      "line": 26523,
+      "source_slice_sha256": "afeafe65301f370c929b6d186fa36e739ce07030e8d9fe21227e0cb5290961fc",
+      "status": "translated",
+      "artifact": "social_loss_book_split_ad4cb0d8",
+      "params": [
+        [
+          "engine_chunk",
+          "u128"
+        ],
+        [
+          "carried_rem",
+          "u128"
+        ],
+        [
+          "weight_sum",
+          "u128"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "tuple",
+              "name": "tuple",
+              "fields": [
+                {
+                  "name": "0",
+                  "type": "u128"
+                },
+                {
+                  "name": "1",
+                  "type": "u128"
+                }
+              ]
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "6dbe1b4b82e05a4dc7c0e694b6b7ceb333d16366f65b0c9c1858583cbad21f17",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    }
+  ],
+  "blocked_diagnostics": {}
+}

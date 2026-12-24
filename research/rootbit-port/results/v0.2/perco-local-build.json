@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "port_manifest_sha256": "d7d8fc340dbee5c0f48d0151493c5d7ba753c0da1eee71dc99137798e98f7f06",
+  "kernels": {
+    "apply_backing_utilization_fee_charge_71f108ba": {
+      "bytes": 13104,
+      "sha256": "1e66e2d3cda2505426348a8e4e49c04b06c7d522b9395016f44e7e257f90672d",
+      "rootbit_sha256": "87b8811401b936b1375aecd63cfc06500c664ed62e5bafed77e75c56dce1bd98"
+    },
+    "liquidation_risk_notional_ceil_3bfc7a2a": {
+      "bytes": 8840,
+      "sha256": "f999feb2fbf77f1fe99c60939ede343670154ad50e8a2993b116624cd0937837",
+      "rootbit_sha256": "dfb6f030bbbe801bb9a739037880f4ffeb02b2085d531c440cb97cf8a1747fdc"
+    },
+    "trade_preflight_risk_gate_9b0c2004": {
+      "bytes": 952,
+      "sha256": "af181654c7479703ef53e9cb342b0b19e592ceb151dc788d77d5f3646b0abe99",
+      "rootbit_sha256": "d09cf63095488df04359621dbd7673c06b0e4391eb93853938a591aeb4b16b3d"
+    },
+    "signed_position_13ef74d2": {
+      "bytes": 6016,
+      "sha256": "87cb1351585e3f2647458f4c01636801bea055afb9b55da3fff8fbb2ad659de2",
+      "rootbit_sha256": "40522972d3621f16e2736ae77b6638f0cbae715acf7475a8b0d526bdd93775fd"
+    },
+    "social_loss_book_split_ad4cb0d8": {
+      "bytes": 43056,
+      "sha256": "59a24f33c84e5a03591ebdc4619d46896b156ddc6944b41bfe140dae2785bb13",
+      "rootbit_sha256": "6dbe1b4b82e05a4dc7c0e694b6b7ceb333d16366f65b0c9c1858583cbad21f17"
+    }
+  }
+}

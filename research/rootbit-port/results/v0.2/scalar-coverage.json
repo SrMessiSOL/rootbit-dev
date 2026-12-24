@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "port_version": "0.2.0",
+  "scope": "top-level free functions; same-file and explicitly imported direct calls; value records; pinned wide-math adapters; no Cargo or macro expansion",
+  "files": [
+    {
+      "path": "scalars.rs",
+      "sha256": "7e338764a1864289ae26cc04aa14cd90fc682d4c4a66d0b74d11ae4cc0f06174",
+      "git_blob_sha1": "934929ded503344cb141206a611de86e47e75409",
+      "bytes": 805,
+      "top_level_functions": 9,
+      "nested_fn_tokens_not_analyzed": 0,
+      "unclassified_top_level_tokens": 0,
+      "record_candidates": 0,
+      "enum_candidates": 0,
+      "pinned_production_profile": false,
+      "module_imports": {},
+      "constant_imports": {},
+      "wide_adapter_bound": false
+    }
+  ],
+  "nested_fn_tokens_not_analyzed": 0,
+  "unclassified_top_level_tokens": 0,
+  "translated": 9,
+  "blocked": 0,
+  "complete": true,
+  "selected": [],
+  "full_manifest_sha256": "640890b1679bf7038733bea5c3f364ec4fadc07b835c895973579f1fffb1a80e",
+  "translated_functions": [
+    {
+      "path": "scalars.rs",
+      "function": "accumulated_balance",
+      "line": 2,
+      "source_slice_sha256": "6547a686dac885963da0c0a17811a9972b58b88cbf6caacdd38899a1d3c278cd",
+      "status": "translated",
+      "artifact": "accumulated_balance_ba057671",
+      "params": [
+        [
+          "a",
+          "u128"
+        ],
+        [
+          "b",
+          "u128"
+        ]
+      ],
+      "return_type": "u128",
+      "rootbit_sha256": "b65c27b1df7e310d2700f3b99bed0e5d9c693eae53daee06e439a2a7b0d49cc0",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "scalars.rs",
+      "function": "checked_difference",
+      "line": 5,
+      "source_slice_sha256": "461b1483490e0de4b94751dc58ab94a912d974400e4827088b77bc06a483ef85",
+      "status": "translated",
+      "artifact": "checked_difference_f67be515",
+      "params": [
+        [
+          "a",
+          "u64"
+        ],
+        [
+          "b",
+          "u64"
+        ]
+      ],
+      "return_type": "u64",
+      "rootbit_sha256": "8c9e80bd5f23c4c07e1afd165d74545c005a4b0115816818549decfceb0c3b81",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "scalars.rs",
+      "function": "conservative_ratio",
+      "line": 8,
+      "source_slice_sha256": "9150521954c15640a49a48a0cc6d75e6dc7899687e61b3731c5cae50c29e3cc9",
+      "status": "translated",
+      "artifact": "conservative_ratio_91ed7613",
+      "params": [
+        [
+          "a",
+          "u128"
+        ],
+        [
+          "b",
+          "u128"
+        ]
+      ],
+      "return_type": "u128",
+      "rootbit_sha256": "2a8be514076885d3721de9ef9f14605739422a81bee7f50f81064adcd59e5050",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "scalars.rs",
+      "function": "safe_short_circuit",
+      "line": 13,
+      "source_slice_sha256": "bf6fb8329eb32f772d202f93ea6dbe6b07a567a869f2698bdb940b9922c2155d",
+      "status": "translated",
+      "artifact": "safe_short_circuit_d70f5119",
+      "params": [
+        [
+          "a",
+          "u128"
+        ],
+        [
+          "b",
+          "u128"
+        ]
+      ],
+      "return_type": "bool",
+      "rootbit_sha256": "ca6ad1a8209cbe1c69f0ae8916a8ec22396215d91086fdc0f5575b44350ff6ea",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "scalars.rs",
+      "function": "generic_fallback",
+      "line": 16,
+      "source_slice_sha256": "7d96a157a6a2868e49c619f1ad64ebf8af5e854cf9626aed7a9faec21b7e538a",
+      "status": "translated",
+      "artifact": "generic_fallback_20787a34",
+      "params": [
+        [
+          "a",
+          "u64"
+        ],
+        [
+          "b",
+          "u64"
+        ]
+      ],
+      "return_type": "u64",
+      "rootbit_sha256": "636bc66c10117189af7e7d1e758888b5d3373d7cf1a3cd6ed8f963138ba98a90",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "scalars.rs",
+      "function": "signed_magnitude",
+      "line": 19,
+      "source_slice_sha256": "750efdb72b2bac8be1e31bf5fc577b1b64235d423a9a5e272f3ea1c3a0ff7d94",
+      "status": "translated",
+      "artifact": "signed_magnitude_37cfb904",
+      "params": [
+        [
+          "a",
+          "i128"
+        ]
+      ],
+      "return_type": "u128",
+      "rootbit_sha256": "e25e7de8705727721a716901a647e2cbe498521de272ecc0aa24233cf8bc3caa",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "scalars.rs",
+      "function": "signed_negation",
+      "line": 22,
+      "source_slice_sha256": "d9492c055a7f95950a343cf5d71ed8f7998c20eca08f02364dfe2cf32ab3e640",
+      "status": "translated",
+      "artifact": "signed_negation_fbbe297c",
+      "params": [
+        [
+          "a",
+          "i128"
+        ]
+      ],
+      "return_type": "i128",
+      "rootbit_sha256": "7897957adfb37d9cb1abef840a34e4b0c315f199e49ed4046c779dda89d88cec",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "scalars.rs",
+      "function": "narrowed",
+      "line": 25,
+      "source_slice_sha256": "fd5d982c555f511531aac122d04a3d675cf7eb7537604c94f249dda47eab0ea8",
+      "status": "translated",
+      "artifact": "narrowed_9ec2d0bc",
+      "params": [
+        [
+          "a",
+          "u128"
+        ]
+      ],
+      "return_type": "u64",
+      "rootbit_sha256": "b10d2f27cbffeb85e456fbd347672f29f4e3e3173d15e6bfb5a5428584b9b97f",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "scalars.rs",
+      "function": "conditional_return",
+      "line": 28,
+      "source_slice_sha256": "8372d4eb6a85a0c721fe706a5dcc9333174636b4da8cc42b3fd44f781ee42f0d",
+      "status": "translated",
+      "artifact": "conditional_return_16470697",
+      "params": [
+        [
+          "a",
+          "u64"
+        ],
+        [
+          "b",
+          "bool"
+        ]
+      ],
+      "return_type": "u64",
+      "rootbit_sha256": "9494eb7606e3ca680d40bfdcda5d988ba67d9f0f27d7d601ab54cc6106bd9ec2",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    }
+  ],
+  "blocked_diagnostics": {}
+}

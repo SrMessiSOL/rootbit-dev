@@ -6,7 +6,8 @@ Unrecognized grammar must produce a diagnostic, never a guessed translation.
 from dataclasses import dataclass
 import re
 
-TYPES={"u64","u128","i128","bool"}
+from .types import PRIMITIVE
+TYPES=PRIMITIVE
 RAW=re.compile(r'(?:br|r)(#+)?"')
 CHAR=re.compile(r"(?:b)?'(?:\\.|[^'\n\\])'")
 LIFETIME=re.compile(r"'[A-Za-z_][A-Za-z_0-9]*")
@@ -153,8 +154,8 @@ class Parsed:
     body:list
 
 class Parser:
-    def __init__(self,tokens):
-        self.ts=tokens;self.i=0
+    def __init__(self,tokens,types=()):
+        self.ts=tokens;self.i=0;self.types=set(types)
     def peek(self):return self.ts[self.i].text if self.i<len(self.ts) else "<eof>"
     def pop(self):
         if self.i>=len(self.ts):raise Unsupported("unexpected end")
@@ -171,7 +172,23 @@ class Parser:
         return x
     def typ(self):
         t=self.pop()
-        if t not in TYPES:raise Unsupported(f"unsupported type {t}")
+        if t in ("Result","V16Result"):
+            if t=="V16Result" and t not in self.types:raise Unsupported("unbound result alias")
+            self.need("<");ok=self.typ()
+            if t=="Result":self.need(",");err=self.typ()
+            else:err="V16Error"
+            self.need(">");return ("result",ok,err)
+        if t=="Option":
+            self.need("<");value=self.typ();self.need(">");return ("option",value)
+        if t=="(":
+            if self.eat(")"):return ("tuple",())
+            fields=[self.typ()];self.need(",")
+            while self.peek()!=")":
+                fields.append(self.typ())
+                if not self.eat(","):break
+            self.need(")")
+            return ("tuple",tuple(fields))
+        if t not in TYPES and t not in self.types:raise Unsupported(f"unsupported type {t}")
         return t
     def eof(self):
         if self.peek()!="<eof>":raise Unsupported(f"trailing syntax {self.peek()}")
@@ -192,8 +209,16 @@ class Parser:
             tok=self.peek()
             if tok=="<eof>":raise Unsupported("unterminated block")
             if tok=="let":
-                self.pop();name=self.name();typ=self.typ() if self.eat(":") else None
-                self.need("=");e=self.expr();self.need(";");stm.append(("let",name,typ,e))
+                self.pop()
+                if self.eat("("):
+                    names=[self.name()];self.need(",")
+                    while self.peek()!=")":
+                        names.append(self.name())
+                        if not self.eat(","):break
+                    self.need(")");self.need("=");e=self.expr();self.need(";");stm.append(("destructure",tuple(names),e))
+                else:
+                    name=self.name();typ=self.typ() if self.eat(":") else None
+                    self.need("=");e=self.expr();self.need(";");stm.append(("let",name,typ,e))
             elif tok=="assert":
                 self.pop();self.need("!");self.need("(");e=self.expr()
                 if self.eat(","):
@@ -207,11 +232,12 @@ class Parser:
             else:
                 e=self.expr()
                 if self.eat(";"):
-                    if e[0]!="if":raise Unsupported("unsupported expression statement")
-                    stm.append(("statement",e))
+                    if e[0]=="try":stm.append(("try_stmt",e[1]))
+                    elif e[0] in ("if","iflet"):stm.append(("statement",e))
+                    else:raise Unsupported("unsupported expression statement")
                 elif self.peek()==closing:
                     stm.append(("tail",e))
-                elif e[0]=="if":
+                elif e[0] in ("if","iflet"):
                     stm.append(("statement",e))
                 else:raise Unsupported(f"expected semicolon or block end, got {self.peek()}")
         return stm
@@ -221,37 +247,85 @@ class Parser:
     # intentionally excluded rather than silently lowered.
     PREC={"||":1,"&&":2,"==":3,"!=":3,"<":3,">":3,"<=":3,">=":3,
           "+":4,"-":4,"*":5,"/":5,"%":5}
+    def arguments(self):
+        self.need("(");args=[]
+        while self.peek()!=")":
+            if self.peek().startswith('"'):args.append(("message",self.pop()))
+            elif self.eat("|"):
+                name=self.name();self.need("|");args.append(("closure",name,self.expr()))
+            else:args.append(self.expr())
+            if not self.eat(","):break
+        self.need(")")
+        return tuple(args)
     def expr(self,minimum=0):
         t=self.pop()
-        if t=="if":
-            cond=self.expr();a=self.block();b=None
-            if self.eat("else"):b=self.block()
-            v=("if",cond,a,b)
+        if t=="match":
+            value=self.expr();self.need("{");arms=[]
+            while self.peek()!="}":
+                k=self.pop()
+                if k=="_":pattern=("wildcard",)
+                elif k in ("true","false"):pattern=("bool",k=="true")
+                elif re.fullmatch(r"[0-9]+",k):pattern=("literal",int(k),None)
+                elif self.eat("::"):pattern=("variant",k,self.pop())
+                else:raise Unsupported("unsupported match pattern")
+                self.need("=>");arms.append((pattern,self.expr()))
+                if not self.eat(","):break
+            self.need("}");v=("match",value,tuple(arms))
+        elif t=="if":
+            if self.eat("let"):
+                self.need("Some");self.need("(");name=self.name();self.need(")");self.need("=")
+                option=self.expr();yes=self.block();v=("iflet",name,option,yes)
+            else:
+                cond=self.expr();a=self.block();b=None
+                if self.eat("else"):b=self.block()
+                v=("if",cond,a,b)
         elif t in ("-","!"):v=("unary",t,self.expr(7))
-        elif t=="(":v=self.expr();self.need(")")
+        elif t=="(":
+            if self.eat(")"):return ("tuple",())
+            v=self.expr()
+            if self.eat(","):
+                xs=[v]
+                while self.peek()!=")":
+                    xs.append(self.expr())
+                    if not self.eat(","):break
+                v=("tuple",tuple(xs))
+            self.need(")")
         elif t in ("true","false"):v=("bool",t=="true")
         elif re.fullmatch(r"(?:0[xX][0-9A-Fa-f_]+|0[bB][01_]+|0[oO][0-7_]+|[0-9][0-9_]*)(?:[iu](?:8|16|32|64|128|size))?",t):
-            m=re.fullmatch(r"(.+?)(u64|u128|i128)?",t);n=m.group(1).replace("_","");typ=m.group(2)
+            m=re.fullmatch(r"(.+?)(u8|u16|u32|u64|u128|i128|usize)?",t);n=m.group(1).replace("_","");typ=m.group(2)
             try:value=int(n,0) if n.lower().startswith(("0x","0b","0o")) else int(n)
             except ValueError:raise Unsupported(f"unsupported integer literal {t}")
             v=("literal",value,typ)
         elif re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*",t):
             if self.eat("::"):
                 field=self.pop()
-                if t not in TYPES or field not in ("MAX","MIN"):raise Unsupported(f"unsupported path {t}::{field}")
-                v=("constant",t,field)
+                if self.peek()=="(":v=("path",t,field)
+                elif t in TYPES or t in self.types:
+                    v=("constant",t,field) if field in ("MAX","MIN","ZERO","ONE") else ("variant",t,field)
+                else:raise Unsupported(f"unsupported path {t}::{field}")
+            elif t in self.types and self.peek()=="{":
+                self.pop();fields=[]
+                while self.peek()!="}":
+                    name=self.name()
+                    e=self.expr() if self.eat(":") else ("name",name)
+                    fields.append((name,e))
+                    if not self.eat(","):break
+                self.need("}");v=("struct",t,tuple(fields))
             else:v=("name",t)
         else:raise Unsupported(f"unsupported expression token {t}")
         while True:
             t=self.peek()
+            if t=="(" and minimum<=8:
+                if v[0] not in ("name","path"):raise Unsupported("only direct calls supported")
+                v=("call",v,self.arguments());continue
             if t=="." and minimum<=8:
-                self.pop();name=self.name();self.need("(");args=[]
-                if self.peek()!=")":
-                    while True:
-                        if self.peek().startswith('"'):args.append(("message",self.pop()))
-                        else:args.append(self.expr())
-                        if not self.eat(",") or self.peek()==")":break
-                self.need(")");v=("method",v,name,args);continue
+                self.pop();name=self.pop()
+                if not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*|[0-9]+",name):raise Unsupported("invalid field")
+                if self.peek()=="(":v=("method",v,name,self.arguments())
+                else:v=("field",v,name)
+                continue
+            if t=="?" and minimum<=8:
+                self.pop();v=("try",v);continue
             if t=="as" and minimum<=6:
                 self.pop();v=("cast",v,self.typ());continue
             prec=self.PREC.get(t,-1)
@@ -259,11 +333,64 @@ class Parser:
             self.pop();v=("binary",t,v,self.expr(prec+1))
         return v
 
-def parse(function):
+def parse(function,types=()):
     for attr in function.attributes:
         if attr in ("pub","const") or re.fullmatch(r"(?:inline|allow|doc)(?: |$).*",attr):continue
         raise Unsupported(f"unsupported attribute or qualifier {attr}")
-    params,ret=Parser(function.head).signature()
-    p=Parser(function.body);body=p.statements();p.eof()
+    params,ret=Parser(function.head,types).signature()
+    p=Parser(function.body,types);body=p.statements();p.eof()
     if not body:raise Unsupported("empty body")
     return Parsed(function.name,params,ret,body)
+
+def safe_record_attr(attr,production=False):
+    return bool(re.fullmatch(r"(?:repr \( C \)|derive \( (?:Clone|Copy|Debug|Default|PartialEq|Eq)(?: , (?:Clone|Copy|Debug|Default|PartialEq|Eq))* \)|doc(?: |$).*)",attr)) or (production and attr=='cfg_attr ( all ( kani , any ( feature = "contracts" , feature = "closure" ) ) , derive ( kani :: Arbitrary ) )')
+
+def struct_inventory(source,production=False):
+    """Only unconditional named-field value records, no generics/tuple structs.
+    All duplicate names and conditional records are blocked by the resolver."""
+    ts=lex(source);depth=0;i=0;attrs=[];raw={};blocked=set()
+    while i<len(ts):
+        t=ts[i].text
+        if depth==0 and t=="#" and i+1<len(ts) and ts[i+1].text=="[":
+            j=balanced(ts,i+1,"[","]");attrs.append(" ".join(x.text for x in ts[i+2:j]));i=j+1;continue
+        if depth==0 and t=="struct" and i+2<len(ts):
+            name=ts[i+1].text
+            if name in raw or name in blocked:blocked.add(name);raw.pop(name,None)
+            elif ts[i+2].text=="{" and all(safe_record_attr(a,production) for a in attrs):
+                end=balanced(ts,i+2,"{","}");raw[name]=ts[i+3:end];i=end+1;attrs=[];continue
+            else:blocked.add(name)
+        if t=="{":depth+=1;attrs=[]
+        elif t=="}":depth-=1
+        elif depth==0 and t==";":attrs=[]
+        i+=1
+    return raw,blocked
+
+def enum_inventory(source,production=False):
+    """Unconditional unit-only enum with implicit discriminants."""
+    ts=lex(source);depth=0;i=0;attrs=[];enums={};blocked=set()
+    while i<len(ts):
+        t=ts[i].text
+        if depth==0 and t=="#" and i+1<len(ts) and ts[i+1].text=="[":
+            j=balanced(ts,i+1,"[","]");attrs.append(" ".join(x.text for x in ts[i+2:j]));i=j+1;continue
+        if depth==0 and t=="enum" and i+2<len(ts):
+            name=ts[i+1].text
+            if name in enums or name in blocked:blocked.add(name);enums.pop(name,None)
+            elif ts[i+2].text=="{" and all(safe_record_attr(a,production) for a in attrs):
+                end=balanced(ts,i+2,"{","}");p=Parser(ts[i+3:end]);variants=[]
+                try:
+                    while p.peek()!="<eof>":
+                        n=p.name()
+                        if n in variants:raise Unsupported("duplicate enum variant")
+                        variants.append(n)
+                        if not p.eat(","):break
+                    p.eof()
+                    if not variants or len(variants)>256:raise Unsupported("unsupported enum cardinality")
+                    enums[name]=tuple(variants)
+                except Unsupported:blocked.add(name)
+                i=end+1;attrs=[];continue
+            else:blocked.add(name)
+        if t=="{":depth+=1;attrs=[]
+        elif t=="}":depth-=1
+        elif depth==0 and t==";":attrs=[]
+        i+=1
+    return enums,blocked

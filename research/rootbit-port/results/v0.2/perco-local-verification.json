@@ -1,0 +1,62 @@
+{
+  "port_version": "0.2.0",
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "source_manifest_sha256": "d7d8fc340dbee5c0f48d0151493c5d7ba753c0da1eee71dc99137798e98f7f06",
+  "functions": {
+    "apply_backing_utilization_fee_charge": {
+      "cases": 153,
+      "accepted": 153,
+      "expected_rejections": {},
+      "artifact": "apply_backing_utilization_fee_charge_71f108ba"
+    },
+    "liquidation_risk_notional_ceil": {
+      "cases": 87,
+      "accepted": 87,
+      "expected_rejections": {},
+      "artifact": "liquidation_risk_notional_ceil_3bfc7a2a"
+    },
+    "trade_preflight_risk_gate": {
+      "cases": 16,
+      "accepted": 16,
+      "expected_rejections": {},
+      "artifact": "trade_preflight_risk_gate_9b0c2004"
+    },
+    "signed_position": {
+      "cases": 59,
+      "accepted": 57,
+      "expected_rejections": {
+        "201": 2
+      },
+      "artifact": "signed_position_13ef74d2"
+    },
+    "social_loss_book_split": {
+      "cases": 113,
+      "accepted": 113,
+      "expected_rejections": {},
+      "artifact": "social_loss_book_split_ad4cb0d8"
+    }
+  },
+  "cases": 428,
+  "lite_svm_passed": 428,
+  "local_simulator": true,
+  "oracle": "typed IR and independent Percolator mathematical contracts",
+  "rust_reference": {
+    "status": "not_run",
+    "reason": "rustc unavailable",
+    "cases": 0,
+    "planned_functions": [
+      "apply_backing_utilization_fee_charge",
+      "liquidation_risk_notional_ceil",
+      "signed_position",
+      "social_loss_book_split",
+      "trade_preflight_risk_gate"
+    ]
+  },
+  "complete_input_subset": false,
+  "full_repository_translation": false,
+  "blocked_functions": 0,
+  "nested_fn_tokens_not_analyzed": 999,
+  "unclassified_top_level_tokens": 2041,
+  "scope": "pure value functions; inlined call graph and hash-pinned wide adapters; accepted output bytes and expected custom errors; no runtime rejection state"
+}

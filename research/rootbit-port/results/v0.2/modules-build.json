@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "port_manifest_sha256": "33af3c775cb4148c3434a3f404136d92097df2c0926fd960ebc5a763e4827799",
+  "kernels": {
+    "bounded_units_451418f6": {
+      "bytes": 2320,
+      "sha256": "f4d8004b7cebe1dd366a63b5fccfb6bc8dc02f538d742075a9d503d68e083f35",
+      "rootbit_sha256": "6220640e107db5873db3c428a4483eafa716147a1575f144bcc1b7ebde65d57d"
+    },
+    "scaled_units_730ff5e8": {
+      "bytes": 7616,
+      "sha256": "71abefbb1761b2e542bc3e8375e1e7f5e89d161786df925532c33a650426cd96",
+      "rootbit_sha256": "b893ba9cf5f1d2ba87b4a559e0e2c49a8f6bd3ab79162fa479ee182aea8a1586"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "port_manifest_sha256": "640890b1679bf7038733bea5c3f364ec4fadc07b835c895973579f1fffb1a80e",
+  "kernels": {
+    "accumulated_balance_ba057671": {
+      "bytes": 1944,
+      "sha256": "91178ab444002115e0ef817ac3a950cc590f0f2853aa8c2a8b054adef84ab9c3",
+      "rootbit_sha256": "b65c27b1df7e310d2700f3b99bed0e5d9c693eae53daee06e439a2a7b0d49cc0"
+    },
+    "checked_difference_f67be515": {
+      "bytes": 1360,
+      "sha256": "70e9d53ec426bf326fadfc19c2418c0be0755316a75d5e25c1feb6e5bf00cc07",
+      "rootbit_sha256": "8c9e80bd5f23c4c07e1afd165d74545c005a4b0115816818549decfceb0c3b81"
+    },
+    "conservative_ratio_91ed7613": {
+      "bytes": 37232,
+      "sha256": "17e05e0e91541ee961aebc7ec40641f626df1cfed932cdc3c22a7c9fb61b8ad0",
+      "rootbit_sha256": "2a8be514076885d3721de9ef9f14605739422a81bee7f50f81064adcd59e5050"
+    },
+    "safe_short_circuit_d70f5119": {
+      "bytes": 36008,
+      "sha256": "6c9441b35376d8e7fe86656773825fa02530e2a48d54855e2deb6aed8001fe5a",
+      "rootbit_sha256": "ca6ad1a8209cbe1c69f0ae8916a8ec22396215d91086fdc0f5575b44350ff6ea"
+    },
+    "generic_fallback_20787a34": {
+      "bytes": 1888,
+      "sha256": "292dff9d197ca2604ef51f1a4298fc46bc50669806bd3fea43d91b109827226a",
+      "rootbit_sha256": "636bc66c10117189af7e7d1e758888b5d3373d7cf1a3cd6ed8f963138ba98a90"
+    },
+    "signed_magnitude_37cfb904": {
+      "bytes": 1984,
+      "sha256": "d20cc9c427bbb5a6272e086cc5d372ee9c354a47030faa364065fad4652370b5",
+      "rootbit_sha256": "e25e7de8705727721a716901a647e2cbe498521de272ecc0aa24233cf8bc3caa"
+    },
+    "signed_negation_fbbe297c": {
+      "bytes": 1840,
+      "sha256": "3602e2249a828758bb8de30bf7bfd425bbd3d099c7cf9d46b3585a1c51fa7090",
+      "rootbit_sha256": "7897957adfb37d9cb1abef840a34e4b0c315f199e49ed4046c779dda89d88cec"
+    },
+    "narrowed_9ec2d0bc": {
+      "bytes": 816,
+      "sha256": "fdbafa0748a3b680f4c554c59263594532abda8b07bcdc7db6fd7f4d2d8f47d1",
+      "rootbit_sha256": "b10d2f27cbffeb85e456fbd347672f29f4e3e3173d15e6bfb5a5428584b9b97f"
+    },
+    "conditional_return_16470697": {
+      "bytes": 1176,
+      "sha256": "12b66ffc270a25047da3d449bd195a3f56d92ed124033852a1da42d2036e68f6",
+      "rootbit_sha256": "9494eb7606e3ca680d40bfdcda5d988ba67d9f0f27d7d601ab54cc6106bd9ec2"
+    }
+  }
+}

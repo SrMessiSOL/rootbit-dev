@@ -1,0 +1,429 @@
+{
+  "port_version": "0.2.0",
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "source_manifest_sha256": "d8587fe108b146bf06a456990b4f25d5d486401d7f2136bad57c29e0b53fa407",
+  "functions": {
+    "backing_domain_fee_split_for_lien_delta_num": {
+      "cases": 170,
+      "accepted": 170,
+      "expected_rejections": {},
+      "artifact": "backing_domain_fee_split_for_lien_delta_num_e6d5c5ee"
+    },
+    "apply_backing_utilization_fee_charge": {
+      "cases": 203,
+      "accepted": 203,
+      "expected_rejections": {},
+      "artifact": "apply_backing_utilization_fee_charge_71f108ba"
+    },
+    "v16_domain_count_for_market_slots": {
+      "cases": 59,
+      "accepted": 59,
+      "expected_rejections": {},
+      "artifact": "v16_domain_count_for_market_slots_06fe799f"
+    },
+    "v16_domain_pair_for_asset_index": {
+      "cases": 61,
+      "accepted": 61,
+      "expected_rejections": {},
+      "artifact": "v16_domain_pair_for_asset_index_dde9a940"
+    },
+    "liquidation_uncovered_loss_after_principal": {
+      "cases": 135,
+      "accepted": 135,
+      "expected_rejections": {},
+      "artifact": "liquidation_uncovered_loss_after_principal_dbf551f2"
+    },
+    "liquidation_risk_notional_ceil": {
+      "cases": 121,
+      "accepted": 121,
+      "expected_rejections": {},
+      "artifact": "liquidation_risk_notional_ceil_3bfc7a2a"
+    },
+    "risk_notional_ceil": {
+      "cases": 121,
+      "accepted": 121,
+      "expected_rejections": {},
+      "artifact": "risk_notional_ceil_8a376bbc"
+    },
+    "trade_account_requires_initial_margin": {
+      "cases": 135,
+      "accepted": 135,
+      "expected_rejections": {},
+      "artifact": "trade_account_requires_initial_margin_e5dda539"
+    },
+    "trade_preflight_risk_gate": {
+      "cases": 16,
+      "accepted": 16,
+      "expected_rejections": {},
+      "artifact": "trade_preflight_risk_gate_9b0c2004"
+    },
+    "asset_risk_increase_gate": {
+      "cases": 54,
+      "accepted": 54,
+      "expected_rejections": {},
+      "artifact": "asset_risk_increase_gate_f7e9f4c3"
+    },
+    "trade_notional_floor": {
+      "cases": 121,
+      "accepted": 121,
+      "expected_rejections": {},
+      "artifact": "trade_notional_floor_f266e19b"
+    },
+    "trade_fee_notional_ceil": {
+      "cases": 121,
+      "accepted": 121,
+      "expected_rejections": {},
+      "artifact": "trade_fee_notional_ceil_0e283ff6"
+    },
+    "checked_fee_bps": {
+      "cases": 120,
+      "accepted": 120,
+      "expected_rejections": {},
+      "artifact": "checked_fee_bps_b691a654"
+    },
+    "liquidation_fee_for_close": {
+      "cases": 185,
+      "accepted": 185,
+      "expected_rejections": {},
+      "artifact": "liquidation_fee_for_close_3875be0b"
+    },
+    "liquidation_fee_from_raw_fee": {
+      "cases": 169,
+      "accepted": 169,
+      "expected_rejections": {},
+      "artifact": "liquidation_fee_from_raw_fee_d6f45d74"
+    },
+    "adjust_u128": {
+      "cases": 156,
+      "accepted": 156,
+      "expected_rejections": {},
+      "artifact": "adjust_u128_bea1daf8"
+    },
+    "encode_bool": {
+      "cases": 2,
+      "accepted": 2,
+      "expected_rejections": {},
+      "artifact": "encode_bool_eea04d06"
+    },
+    "decode_bool": {
+      "cases": 256,
+      "accepted": 256,
+      "expected_rejections": {},
+      "artifact": "decode_bool_47b46316"
+    },
+    "encode_side": {
+      "cases": 2,
+      "accepted": 2,
+      "expected_rejections": {},
+      "artifact": "encode_side_eaef9c46"
+    },
+    "decode_side": {
+      "cases": 256,
+      "accepted": 256,
+      "expected_rejections": {},
+      "artifact": "decode_side_9ef116e2"
+    },
+    "encode_side_mode": {
+      "cases": 3,
+      "accepted": 3,
+      "expected_rejections": {},
+      "artifact": "encode_side_mode_3c46b31e"
+    },
+    "decode_side_mode": {
+      "cases": 256,
+      "accepted": 256,
+      "expected_rejections": {},
+      "artifact": "decode_side_mode_29ad922b"
+    },
+    "encode_asset_lifecycle": {
+      "cases": 6,
+      "accepted": 6,
+      "expected_rejections": {},
+      "artifact": "encode_asset_lifecycle_48dd097b"
+    },
+    "decode_asset_lifecycle": {
+      "cases": 256,
+      "accepted": 256,
+      "expected_rejections": {},
+      "artifact": "decode_asset_lifecycle_5841032e"
+    },
+    "encode_market_mode": {
+      "cases": 3,
+      "accepted": 3,
+      "expected_rejections": {},
+      "artifact": "encode_market_mode_a1f336bf"
+    },
+    "decode_market_mode": {
+      "cases": 256,
+      "accepted": 256,
+      "expected_rejections": {},
+      "artifact": "decode_market_mode_cc44e441"
+    },
+    "encode_backing_bucket_status": {
+      "cases": 4,
+      "accepted": 4,
+      "expected_rejections": {},
+      "artifact": "encode_backing_bucket_status_d1c725f8"
+    },
+    "decode_backing_bucket_status": {
+      "cases": 256,
+      "accepted": 256,
+      "expected_rejections": {},
+      "artifact": "decode_backing_bucket_status_51f80a8d"
+    },
+    "encode_recovery_reason": {
+      "cases": 8,
+      "accepted": 8,
+      "expected_rejections": {},
+      "artifact": "encode_recovery_reason_175b4376"
+    },
+    "decode_recovery_reason": {
+      "cases": 256,
+      "accepted": 256,
+      "expected_rejections": {},
+      "artifact": "decode_recovery_reason_4988b592"
+    },
+    "validate_basis_or_zero": {
+      "cases": 67,
+      "accepted": 67,
+      "expected_rejections": {},
+      "artifact": "validate_basis_or_zero_22e8a58c"
+    },
+    "signed_position": {
+      "cases": 109,
+      "accepted": 107,
+      "expected_rejections": {
+        "201": 2
+      },
+      "artifact": "signed_position_13ef74d2"
+    },
+    "opposite_side": {
+      "cases": 2,
+      "accepted": 2,
+      "expected_rejections": {},
+      "artifact": "opposite_side_97abe446"
+    },
+    "fraction_ge": {
+      "cases": 182,
+      "accepted": 182,
+      "expected_rejections": {},
+      "artifact": "fraction_ge_6a90ad3b"
+    },
+    "validate_non_min_i128": {
+      "cases": 63,
+      "accepted": 63,
+      "expected_rejections": {},
+      "artifact": "validate_non_min_i128_d84c0cdc"
+    },
+    "validate_fee_credits": {
+      "cases": 63,
+      "accepted": 63,
+      "expected_rejections": {},
+      "artifact": "validate_fee_credits_9529a3df"
+    },
+    "validate_basis": {
+      "cases": 67,
+      "accepted": 67,
+      "expected_rejections": {},
+      "artifact": "validate_basis_c6fddbd2"
+    },
+    "same_side_risk_reduction_or_flat_obligation": {
+      "cases": 135,
+      "accepted": 135,
+      "expected_rejections": {},
+      "artifact": "same_side_risk_reduction_or_flat_obligation_c0a99fc1"
+    },
+    "pending_domain_loss_barrier_blocks_position_change": {
+      "cases": 133,
+      "accepted": 133,
+      "expected_rejections": {},
+      "artifact": "pending_domain_loss_barrier_blocks_position_change_fb047ae3"
+    },
+    "social_loss_book_split": {
+      "cases": 160,
+      "accepted": 160,
+      "expected_rejections": {},
+      "artifact": "social_loss_book_split_ad4cb0d8"
+    },
+    "loss_weight_for_basis": {
+      "cases": 137,
+      "accepted": 137,
+      "expected_rejections": {},
+      "artifact": "loss_weight_for_basis_aea68f5e"
+    },
+    "div_rem_u256": {
+      "cases": 146,
+      "accepted": 133,
+      "expected_rejections": {
+        "100": 13
+      },
+      "artifact": "div_rem_u256_56ef1c06"
+    },
+    "floor_div_signed_conservative_i128": {
+      "cases": 135,
+      "accepted": 125,
+      "expected_rejections": {
+        "200": 10
+      },
+      "artifact": "floor_div_signed_conservative_i128_a4b357e6"
+    },
+    "ceil_div_positive_checked": {
+      "cases": 146,
+      "accepted": 133,
+      "expected_rejections": {
+        "200": 13
+      },
+      "artifact": "ceil_div_positive_checked_0535af06"
+    },
+    "mul_div_floor_u256": {
+      "cases": 192,
+      "accepted": 151,
+      "expected_rejections": {
+        "200": 28,
+        "201": 13
+      },
+      "artifact": "mul_div_floor_u256_19f43739"
+    },
+    "mul_div_floor_u256_with_rem": {
+      "cases": 192,
+      "accepted": 151,
+      "expected_rejections": {
+        "200": 28,
+        "201": 13
+      },
+      "artifact": "mul_div_floor_u256_with_rem_2490ff15"
+    },
+    "mul_div_ceil_u256": {
+      "cases": 192,
+      "accepted": 151,
+      "expected_rejections": {
+        "200": 28,
+        "201": 13
+      },
+      "artifact": "mul_div_ceil_u256_42e21cd1"
+    },
+    "checked_mul_div_ceil_u256": {
+      "cases": 192,
+      "accepted": 192,
+      "expected_rejections": {},
+      "artifact": "checked_mul_div_ceil_u256_294d4538"
+    },
+    "saturating_mul_u256_u64": {
+      "cases": 145,
+      "accepted": 145,
+      "expected_rejections": {},
+      "artifact": "saturating_mul_u256_u64_bef04aab"
+    },
+    "fee_debt_u128_checked": {
+      "cases": 63,
+      "accepted": 63,
+      "expected_rejections": {},
+      "artifact": "fee_debt_u128_checked_d357b7f3"
+    },
+    "mul_div_floor_u128": {
+      "cases": 156,
+      "accepted": 89,
+      "expected_rejections": {
+        "200": 23,
+        "201": 44
+      },
+      "artifact": "mul_div_floor_u128_ab938ec3"
+    },
+    "mul_div_ceil_u128": {
+      "cases": 156,
+      "accepted": 89,
+      "expected_rejections": {
+        "200": 23,
+        "201": 44
+      },
+      "artifact": "mul_div_ceil_u128_5d1d63fa"
+    },
+    "wide_mul_div_floor_u128": {
+      "cases": 156,
+      "accepted": 120,
+      "expected_rejections": {
+        "200": 23,
+        "201": 13
+      },
+      "artifact": "wide_mul_div_floor_u128_28d37133"
+    },
+    "saturating_mul_u128_u64": {
+      "cases": 117,
+      "accepted": 117,
+      "expected_rejections": {},
+      "artifact": "saturating_mul_u128_u64_3c82c666"
+    }
+  },
+  "cases": 6873,
+  "lite_svm_passed": 6873,
+  "local_simulator": false,
+  "oracle": "typed IR and independent Percolator mathematical contracts",
+  "rust_reference": {
+    "status": "not_run",
+    "reason": "rustc unavailable",
+    "cases": 0,
+    "planned_functions": [
+      "adjust_u128",
+      "apply_backing_utilization_fee_charge",
+      "asset_risk_increase_gate",
+      "backing_domain_fee_split_for_lien_delta_num",
+      "ceil_div_positive_checked",
+      "checked_fee_bps",
+      "checked_mul_div_ceil_u256",
+      "decode_asset_lifecycle",
+      "decode_backing_bucket_status",
+      "decode_bool",
+      "decode_market_mode",
+      "decode_recovery_reason",
+      "decode_side",
+      "decode_side_mode",
+      "div_rem_u256",
+      "encode_asset_lifecycle",
+      "encode_backing_bucket_status",
+      "encode_bool",
+      "encode_market_mode",
+      "encode_recovery_reason",
+      "encode_side",
+      "encode_side_mode",
+      "fee_debt_u128_checked",
+      "floor_div_signed_conservative_i128",
+      "fraction_ge",
+      "liquidation_fee_for_close",
+      "liquidation_fee_from_raw_fee",
+      "liquidation_risk_notional_ceil",
+      "liquidation_uncovered_loss_after_principal",
+      "loss_weight_for_basis",
+      "mul_div_ceil_u128",
+      "mul_div_ceil_u256",
+      "mul_div_floor_u128",
+      "mul_div_floor_u256",
+      "mul_div_floor_u256_with_rem",
+      "opposite_side",
+      "pending_domain_loss_barrier_blocks_position_change",
+      "risk_notional_ceil",
+      "same_side_risk_reduction_or_flat_obligation",
+      "saturating_mul_u128_u64",
+      "saturating_mul_u256_u64",
+      "signed_position",
+      "social_loss_book_split",
+      "trade_account_requires_initial_margin",
+      "trade_fee_notional_ceil",
+      "trade_notional_floor",
+      "trade_preflight_risk_gate",
+      "v16_domain_count_for_market_slots",
+      "v16_domain_pair_for_asset_index",
+      "validate_basis",
+      "validate_basis_or_zero",
+      "validate_fee_credits",
+      "validate_non_min_i128",
+      "wide_mul_div_floor_u128"
+    ]
+  },
+  "complete_input_subset": false,
+  "full_repository_translation": false,
+  "blocked_functions": 572,
+  "nested_fn_tokens_not_analyzed": 999,
+  "unclassified_top_level_tokens": 2041,
+  "scope": "pure value functions; inlined call graph and hash-pinned wide adapters; accepted output bytes and expected custom errors; no runtime rejection state"
+}

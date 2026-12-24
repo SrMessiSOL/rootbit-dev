@@ -1,0 +1,892 @@
+{
+  "schema": 1,
+  "port_version": "0.2.0",
+  "scope": "top-level free functions; same-file and explicitly imported direct calls; value records; pinned wide-math adapters; no Cargo or macro expansion",
+  "files": [
+    {
+      "path": "composed.rs",
+      "sha256": "b545bf8d7b7ef6209cd6ffec971c2aa4a187eae635764d57857446fe90874236",
+      "git_blob_sha1": "6082b202ef1fd2a50f83924064f36f0c4b8fa462",
+      "bytes": 2841,
+      "top_level_functions": 20,
+      "nested_fn_tokens_not_analyzed": 0,
+      "unclassified_top_level_tokens": 12,
+      "record_candidates": 2,
+      "enum_candidates": 2,
+      "pinned_production_profile": false,
+      "module_imports": {},
+      "constant_imports": {},
+      "wide_adapter_bound": false
+    }
+  ],
+  "nested_fn_tokens_not_analyzed": 0,
+  "unclassified_top_level_tokens": 12,
+  "translated": 20,
+  "blocked": 0,
+  "complete": false,
+  "selected": [],
+  "full_manifest_sha256": "6fed4a1942bb4c27a1c034a5740f6c9f1975b39bd5598c28b11f7680798fccfb",
+  "translated_functions": [
+    {
+      "path": "composed.rs",
+      "function": "checked_total",
+      "line": 15,
+      "source_slice_sha256": "9cf82bd567f2ed545847068ee73f0379da4b87068fe91bc584ad31f785adebb7",
+      "status": "translated",
+      "artifact": "checked_total_cb4c3890",
+      "params": [
+        [
+          "a",
+          "u128"
+        ],
+        [
+          "b",
+          "u64"
+        ]
+      ],
+      "return_type": "u128",
+      "rootbit_sha256": "6c48d08e69a0f8a58695cf2bbf56807a5751f189d15ba58a4bc7efad80969ba5",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "composed.rs",
+      "function": "pair_total",
+      "line": 18,
+      "source_slice_sha256": "d378e65ecd87149801e1341fcda5e9dffe0b22292025294ee5067f49718594ee",
+      "status": "translated",
+      "artifact": "pair_total_8ba1b291",
+      "params": [
+        [
+          "p",
+          {
+            "kind": "struct",
+            "name": "Pair",
+            "fields": [
+              {
+                "name": "left",
+                "type": "u128"
+              },
+              {
+                "name": "right",
+                "type": "u64"
+              }
+            ]
+          }
+        ]
+      ],
+      "return_type": "u128",
+      "rootbit_sha256": "eb38e4ee337db696203a15a09bb160d72c6f59cb02ea770c1231b435d048e1d7",
+      "calls": [
+        "checked_total"
+      ],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "composed.rs",
+      "function": "guarded_total",
+      "line": 21,
+      "source_slice_sha256": "21a1627a9041b54fdd0205c7dd6fce2a52efc8e44fe6093f1efb4a4e86e7c2c4",
+      "status": "translated",
+      "artifact": "guarded_total_1adaba1d",
+      "params": [
+        [
+          "p",
+          {
+            "kind": "struct",
+            "name": "Snapshot",
+            "fields": [
+              {
+                "name": "pair",
+                "type": {
+                  "kind": "struct",
+                  "name": "Pair",
+                  "fields": [
+                    {
+                      "name": "left",
+                      "type": "u128"
+                    },
+                    {
+                      "name": "right",
+                      "type": "u64"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "active",
+                "type": "bool"
+              },
+              {
+                "name": "epoch",
+                "type": "u16"
+              }
+            ]
+          }
+        ],
+        [
+          "limit",
+          "u128"
+        ]
+      ],
+      "return_type": "bool",
+      "rootbit_sha256": "0d87148fb6bf43abee60abbb3131299716db214462119c05f4385b9f3d88d03b",
+      "calls": [
+        "checked_total",
+        "pair_total"
+      ],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "composed.rs",
+      "function": "update_pair",
+      "line": 24,
+      "source_slice_sha256": "0190153c22c3e80d3ca66d95b95e9534a36f55ad82d3baf3e588c6ae1df01d0d",
+      "status": "translated",
+      "artifact": "update_pair_c38a8ab2",
+      "params": [
+        [
+          "p",
+          {
+            "kind": "struct",
+            "name": "Pair",
+            "fields": [
+              {
+                "name": "left",
+                "type": "u128"
+              },
+              {
+                "name": "right",
+                "type": "u64"
+              }
+            ]
+          }
+        ],
+        [
+          "x",
+          "u64"
+        ]
+      ],
+      "return_type": {
+        "kind": "struct",
+        "name": "Pair",
+        "fields": [
+          {
+            "name": "left",
+            "type": "u128"
+          },
+          {
+            "name": "right",
+            "type": "u64"
+          }
+        ]
+      },
+      "rootbit_sha256": "7243c30aa6fda72bf5a76b27001b6a925d65d034e453964b28019cb12563ed6f",
+      "calls": [
+        "checked_total"
+      ],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "composed.rs",
+      "function": "snapshot_with_epoch",
+      "line": 27,
+      "source_slice_sha256": "5aac7b2528578c157f90bbbdfe77bd9583b483bf931ff34ab5abdc0f5c37d934",
+      "status": "translated",
+      "artifact": "snapshot_with_epoch_cb46b4af",
+      "params": [
+        [
+          "s",
+          {
+            "kind": "struct",
+            "name": "Snapshot",
+            "fields": [
+              {
+                "name": "pair",
+                "type": {
+                  "kind": "struct",
+                  "name": "Pair",
+                  "fields": [
+                    {
+                      "name": "left",
+                      "type": "u128"
+                    },
+                    {
+                      "name": "right",
+                      "type": "u64"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "active",
+                "type": "bool"
+              },
+              {
+                "name": "epoch",
+                "type": "u16"
+              }
+            ]
+          }
+        ],
+        [
+          "step",
+          "u16"
+        ]
+      ],
+      "return_type": {
+        "kind": "struct",
+        "name": "Snapshot",
+        "fields": [
+          {
+            "name": "pair",
+            "type": {
+              "kind": "struct",
+              "name": "Pair",
+              "fields": [
+                {
+                  "name": "left",
+                  "type": "u128"
+                },
+                {
+                  "name": "right",
+                  "type": "u64"
+                }
+              ]
+            }
+          },
+          {
+            "name": "active",
+            "type": "bool"
+          },
+          {
+            "name": "epoch",
+            "type": "u16"
+          }
+        ]
+      },
+      "rootbit_sha256": "4d563ac84cb87cad943d288cfcf4d4b95d45ed0bbaac73c9d2cc385ebe00233c",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "composed.rs",
+      "function": "split_value",
+      "line": 34,
+      "source_slice_sha256": "1eec7f04d36a56900479d80e8b9fd899852f098af04bdc37b88a29376e81828d",
+      "status": "translated",
+      "artifact": "split_value_701f149c",
+      "params": [
+        [
+          "a",
+          "u128"
+        ],
+        [
+          "b",
+          "u128"
+        ]
+      ],
+      "return_type": {
+        "kind": "tuple",
+        "name": "tuple",
+        "fields": [
+          {
+            "name": "0",
+            "type": "u128"
+          },
+          {
+            "name": "1",
+            "type": "u128"
+          }
+        ]
+      },
+      "rootbit_sha256": "3613821ee1a90b712736abbcc52b02a1784dde01c8bb3c97775fc0bbf4c886b1",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "composed.rs",
+      "function": "combine_split",
+      "line": 38,
+      "source_slice_sha256": "343edcb775f1226189e937f9e1c929ae9275e6ad5741f0fef292b06440af1e9c",
+      "status": "translated",
+      "artifact": "combine_split_2db61dc1",
+      "params": [
+        [
+          "a",
+          "u128"
+        ],
+        [
+          "b",
+          "u128"
+        ]
+      ],
+      "return_type": "u128",
+      "rootbit_sha256": "a2173919d1c5373efdcbcd6b05b4abd5573a94f5378622c310d8e6b3cddab37d",
+      "calls": [
+        "split_value"
+      ],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "composed.rs",
+      "function": "eager_call",
+      "line": 42,
+      "source_slice_sha256": "f306a8494cb258de3a7f097da88a683a4d8cd9ca58bc143a6702618e1a56f5ce",
+      "status": "translated",
+      "artifact": "eager_call_106157fb",
+      "params": [
+        [
+          "a",
+          "u64"
+        ],
+        [
+          "b",
+          "u64"
+        ]
+      ],
+      "return_type": "bool",
+      "rootbit_sha256": "d961a351fd236cbbbe87e48f9dbc5c6c97814e28ebb117c6cdb6bc4ad5cd4fb9",
+      "calls": [
+        "accept_second"
+      ],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "composed.rs",
+      "function": "accept_second",
+      "line": 45,
+      "source_slice_sha256": "6e39852ba5c3fd7790d96cedcfe105425bf326c9c3315023ff848683f2e26329",
+      "status": "translated",
+      "artifact": "accept_second_7f6c728a",
+      "params": [
+        [
+          "_a",
+          "u64"
+        ],
+        [
+          "flag",
+          "bool"
+        ]
+      ],
+      "return_type": "bool",
+      "rootbit_sha256": "62964f679268762fe31a806f5704ca20653a367731a020e3efb5237dc19429b4",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "composed.rs",
+      "function": "small_product",
+      "line": 48,
+      "source_slice_sha256": "67d80f6595d07d7d3f00a4162f7a83a5e90533483905ae244f42efd52b9c144a",
+      "status": "translated",
+      "artifact": "small_product_a7053cb3",
+      "params": [
+        [
+          "a",
+          "u8"
+        ],
+        [
+          "b",
+          "u8"
+        ]
+      ],
+      "return_type": "u8",
+      "rootbit_sha256": "636f1f6858b2ef9fca3c29cd75072be7991e9f278083b25daed74933d0b06a6d",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "composed.rs",
+      "function": "bool_code",
+      "line": 51,
+      "source_slice_sha256": "6c7e33e23da204ef918b89cce1bf73d5c4575ad0330bcf55b4cdc2d09fda7409",
+      "status": "translated",
+      "artifact": "bool_code_fe227acc",
+      "params": [
+        [
+          "flag",
+          "bool"
+        ]
+      ],
+      "return_type": "u16",
+      "rootbit_sha256": "51e8ecfa2507f46d65a79238c02242afffa8888ef2f0a201c9aad390d267ba74",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "composed.rs",
+      "function": "low_byte",
+      "line": 52,
+      "source_slice_sha256": "d6ddba70712935737bc1355c4cdf55051df00a82166f55bb408333c22743b838",
+      "status": "translated",
+      "artifact": "low_byte_387009fb",
+      "params": [
+        [
+          "value",
+          "u128"
+        ]
+      ],
+      "return_type": "u8",
+      "rootbit_sha256": "2520f8f1f74ab8cda60551b1ddf3bc702bb4a662e3fc4814a8ff0e24bf69f039",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "composed.rs",
+      "function": "choose_record",
+      "line": 53,
+      "source_slice_sha256": "8da778f4396e35788e9b03e7f9d9738d787bda87b732b9dd885599ac429f9452",
+      "status": "translated",
+      "artifact": "choose_record_655f4f7d",
+      "params": [
+        [
+          "a",
+          {
+            "kind": "struct",
+            "name": "Pair",
+            "fields": [
+              {
+                "name": "left",
+                "type": "u128"
+              },
+              {
+                "name": "right",
+                "type": "u64"
+              }
+            ]
+          }
+        ],
+        [
+          "b",
+          {
+            "kind": "struct",
+            "name": "Pair",
+            "fields": [
+              {
+                "name": "left",
+                "type": "u128"
+              },
+              {
+                "name": "right",
+                "type": "u64"
+              }
+            ]
+          }
+        ],
+        [
+          "take_a",
+          "bool"
+        ]
+      ],
+      "return_type": {
+        "kind": "struct",
+        "name": "Pair",
+        "fields": [
+          {
+            "name": "left",
+            "type": "u128"
+          },
+          {
+            "name": "right",
+            "type": "u64"
+          }
+        ]
+      },
+      "rootbit_sha256": "646201166d4e6e21173f83bc03b781153e2f1cacc2e7173541fc0b30eaf7f44c",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "composed.rs",
+      "function": "checked_record_total",
+      "line": 57,
+      "source_slice_sha256": "4872905bec0cf5df7c8aaca6f607cf6bcafa900df563cfafa0bfccecca39d746",
+      "status": "translated",
+      "artifact": "checked_record_total_f5d93bff",
+      "params": [
+        [
+          "p",
+          {
+            "kind": "struct",
+            "name": "Pair",
+            "fields": [
+              {
+                "name": "left",
+                "type": "u128"
+              },
+              {
+                "name": "right",
+                "type": "u64"
+              }
+            ]
+          }
+        ]
+      ],
+      "return_type": {
+        "kind": "option",
+        "name": "$option",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": "u128"
+          }
+        ]
+      },
+      "rootbit_sha256": "c0ce177e50b709a03028301e1b6d44f25c4c231313329cbb08150dc67669c33b",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "composed.rs",
+      "function": "optional_increment",
+      "line": 60,
+      "source_slice_sha256": "157841e9a10162ed88c7479626c188d3e4a846aad12fcbe37fb9e64943ae9871",
+      "status": "translated",
+      "artifact": "optional_increment_3f1c1607",
+      "params": [
+        [
+          "p",
+          {
+            "kind": "struct",
+            "name": "Pair",
+            "fields": [
+              {
+                "name": "left",
+                "type": "u128"
+              },
+              {
+                "name": "right",
+                "type": "u64"
+              }
+            ]
+          }
+        ],
+        [
+          "extra",
+          "u128"
+        ]
+      ],
+      "return_type": {
+        "kind": "option",
+        "name": "$option",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": "u128"
+          }
+        ]
+      },
+      "rootbit_sha256": "36604b2b9f55fcba1c5be9f4b727bc3fba6468cc4711286369e9d8b3d772e844",
+      "calls": [
+        "checked_record_total"
+      ],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "composed.rs",
+      "function": "optional_tuple",
+      "line": 64,
+      "source_slice_sha256": "dfafdbde21e67bb0d70d680a44daad67ee25c05105e0c39e309c4f143524be8f",
+      "status": "translated",
+      "artifact": "optional_tuple_998d3f2a",
+      "params": [
+        [
+          "a",
+          "u128"
+        ],
+        [
+          "b",
+          "u128"
+        ]
+      ],
+      "return_type": {
+        "kind": "option",
+        "name": "$option",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "tuple",
+              "name": "tuple",
+              "fields": [
+                {
+                  "name": "0",
+                  "type": "u128"
+                },
+                {
+                  "name": "1",
+                  "type": "u128"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "8268cbbede8a6f5044796bb95223124ccbd2e88e0aa5d76f67e18ba5950fd215",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "composed.rs",
+      "function": "unpack_optional",
+      "line": 68,
+      "source_slice_sha256": "93a1f766cb96af4964e12c81ed280106c4e48205f502aaca2933bdb6e883f632",
+      "status": "translated",
+      "artifact": "unpack_optional_df3212d5",
+      "params": [
+        [
+          "a",
+          "u128"
+        ],
+        [
+          "b",
+          "u128"
+        ]
+      ],
+      "return_type": {
+        "kind": "option",
+        "name": "$option",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": "u128"
+          }
+        ]
+      },
+      "rootbit_sha256": "2c219612e8c82b926c2924c998fb3177690098428d8b8db0d47f1c00c316d51f",
+      "calls": [
+        "optional_tuple"
+      ],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "composed.rs",
+      "function": "transition_direction",
+      "line": 79,
+      "source_slice_sha256": "a3b0e6bf87b6fc5127db1412ab3f33cf8724c7114cf0ece68e933decd7b6f95c",
+      "status": "translated",
+      "artifact": "transition_direction_0a82303c",
+      "params": [
+        [
+          "d",
+          {
+            "kind": "enum",
+            "name": "Direction",
+            "variants": [
+              "Forward",
+              "Reverse",
+              "Stop"
+            ]
+          }
+        ]
+      ],
+      "return_type": {
+        "kind": "enum",
+        "name": "Direction",
+        "variants": [
+          "Forward",
+          "Reverse",
+          "Stop"
+        ]
+      },
+      "rootbit_sha256": "1d88d1564a88c994f88c0a297de804331584195901e0daa902bd9f263764f5d0",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "composed.rs",
+      "function": "require_active",
+      "line": 86,
+      "source_slice_sha256": "62b1c861b4a40bb01d35d13b3cdfebcce6a877efa840c374a27528a8acba2ed8",
+      "status": "translated",
+      "artifact": "require_active_8ba4aabd",
+      "params": [
+        [
+          "d",
+          {
+            "kind": "enum",
+            "name": "Direction",
+            "variants": [
+              "Forward",
+              "Reverse",
+              "Stop"
+            ]
+          }
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "tuple",
+              "name": "tuple",
+              "fields": []
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "FixtureError",
+              "variants": [
+                "Overflow",
+                "NotActive"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "3fdae53b22990405a862839280765fa45012e6ef236d7798190e51dd56000397",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "composed.rs",
+      "function": "adjusted_snapshot",
+      "line": 90,
+      "source_slice_sha256": "96e38f5a1468cab8f74337e501d4799777c25488e28def6d88569b5113738612",
+      "status": "translated",
+      "artifact": "adjusted_snapshot_67674ed7",
+      "params": [
+        [
+          "s",
+          {
+            "kind": "struct",
+            "name": "Snapshot",
+            "fields": [
+              {
+                "name": "pair",
+                "type": {
+                  "kind": "struct",
+                  "name": "Pair",
+                  "fields": [
+                    {
+                      "name": "left",
+                      "type": "u128"
+                    },
+                    {
+                      "name": "right",
+                      "type": "u64"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "active",
+                "type": "bool"
+              },
+              {
+                "name": "epoch",
+                "type": "u16"
+              }
+            ]
+          }
+        ],
+        [
+          "d",
+          {
+            "kind": "enum",
+            "name": "Direction",
+            "variants": [
+              "Forward",
+              "Reverse",
+              "Stop"
+            ]
+          }
+        ],
+        [
+          "extra",
+          "u128"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "struct",
+              "name": "Pair",
+              "fields": [
+                {
+                  "name": "left",
+                  "type": "u128"
+                },
+                {
+                  "name": "right",
+                  "type": "u64"
+                }
+              ]
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "FixtureError",
+              "variants": [
+                "Overflow",
+                "NotActive"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "778ff3e2dcf7ee533e7920c447d38394e07da0bd6b3aa1cd0fc3c6b0a539ec7b",
+      "calls": [
+        "require_active"
+      ],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    }
+  ],
+  "blocked_diagnostics": {}
+}

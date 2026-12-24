@@ -1,0 +1,42 @@
+{
+  "runtime": "LiteSVM 0.18.1 (pinned Rootbit Playground WASM)",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "wasm_sha256": "b3a9c3a8c4afa499d354e66941b73e50e96960ecfea9bbcc204cc688d9b76e78",
+  "js_sha256": "f89c11b0c1f4513a5ecc2758683e77e2bb1c45e6c4a3a2955f9d47f383a86211",
+  "fixture_sha256": "f53b859c1ed53e673de3e8dbc9564a4d5c7724e9dd962592d400098ef57b2bf2",
+  "scope": "fresh local unsigned transaction per fixture; exact writable output bytes or custom rejection; rejection post-state not exposed",
+  "total": 126,
+  "passed": 126,
+  "failed": 0,
+  "suites": {
+    "rootbit-port": {
+      "passed": 126,
+      "failed": 0
+    }
+  },
+  "kernels": {
+    "bounded_units_451418f6": {
+      "passed": 63,
+      "accepted": 63,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 2320,
+      "elf_sha256": "f4d8004b7cebe1dd366a63b5fccfb6bc8dc02f538d742075a9d503d68e083f35",
+      "cu_min": 222,
+      "cu_max": 228,
+      "cu_mean": 225.825
+    },
+    "scaled_units_730ff5e8": {
+      "passed": 63,
+      "accepted": 63,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 7616,
+      "elf_sha256": "71abefbb1761b2e542bc3e8375e1e7f5e89d161786df925532c33a650426cd96",
+      "cu_min": 784,
+      "cu_max": 790,
+      "cu_mean": 787.825
+    }
+  },
+  "failures": []
+}

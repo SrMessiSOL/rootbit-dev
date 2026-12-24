@@ -10,7 +10,7 @@ permissions:
 jobs:
   port:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -30,7 +30,10 @@ jobs:
           node --version
           rustc --version
           python3 -m unittest discover -s tests -v
-          ./rootbit-port port fixtures/generic/scalars.rs --compiler ../.. --svm-dir ../../docs --out "${RUNNER_TEMP}/rootbit-port-generic" --samples 40 --require-complete
-          ./rootbit-port port ../../percolator-pinned/src --compiler ../.. --svm-dir ../../docs --out "${RUNNER_TEMP}/rootbit-port-percolator" --percolator --require-rust
-          diff -u results/generic-runtime.json "${RUNNER_TEMP}/rootbit-port-generic/verify/runtime.json"
-          diff -u results/percolator-runtime.json "${RUNNER_TEMP}/rootbit-port-percolator/verify/runtime.json"
+          ./rootbit-port port fixtures/generic/scalars.rs --compiler ../.. --svm-dir ../../docs --out "${RUNNER_TEMP}/rootbit-port-scalar" --samples 40 --require-complete
+          ./rootbit-port port fixtures/generic/composed.rs --compiler ../.. --svm-dir ../../docs --out "${RUNNER_TEMP}/rootbit-port-composed" --samples 60
+          ./rootbit-port port fixtures/generic/modules --compiler ../.. --svm-dir ../../docs --out "${RUNNER_TEMP}/rootbit-port-modules"
+          ./rootbit-port port ../../percolator-pinned/src --compiler ../.. --svm-dir ../../docs --out "${RUNNER_TEMP}/rootbit-port-percolator" --percolator --runtime-only --require-rust
+          for name in scalar composed modules percolator; do
+            diff -u "results/v0.2/${name}-runtime.json" "${RUNNER_TEMP}/rootbit-port-${name}/verify/runtime.json"
+          done

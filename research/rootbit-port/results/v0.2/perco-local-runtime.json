@@ -1,0 +1,77 @@
+{
+  "runtime": "LiteSVM 0.18.1 (pinned Rootbit Playground WASM)",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "wasm_sha256": "b3a9c3a8c4afa499d354e66941b73e50e96960ecfea9bbcc204cc688d9b76e78",
+  "js_sha256": "f89c11b0c1f4513a5ecc2758683e77e2bb1c45e6c4a3a2955f9d47f383a86211",
+  "fixture_sha256": "b803bd9d90610d252bb93681128eb9afe1bc937753fb12bbf6157e9cfd837857",
+  "scope": "fresh local unsigned transaction per fixture; exact writable output bytes or custom rejection; rejection post-state not exposed",
+  "total": 428,
+  "passed": 428,
+  "failed": 0,
+  "suites": {
+    "rootbit-port": {
+      "passed": 428,
+      "failed": 0
+    }
+  },
+  "kernels": {
+    "apply_backing_utilization_fee_charge_71f108ba": {
+      "passed": 153,
+      "accepted": 153,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 13104,
+      "elf_sha256": "1e66e2d3cda2505426348a8e4e49c04b06c7d522b9395016f44e7e257f90672d",
+      "cu_min": 443,
+      "cu_max": 972,
+      "cu_mean": 684.085
+    },
+    "liquidation_risk_notional_ceil_3bfc7a2a": {
+      "passed": 87,
+      "accepted": 87,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 8840,
+      "elf_sha256": "f999feb2fbf77f1fe99c60939ede343670154ad50e8a2993b116624cd0937837",
+      "cu_min": 158,
+      "cu_max": 842,
+      "cu_mean": 348.379
+    },
+    "trade_preflight_risk_gate_9b0c2004": {
+      "passed": 16,
+      "accepted": 16,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 952,
+      "elf_sha256": "af181654c7479703ef53e9cb342b0b19e592ceb151dc788d77d5f3646b0abe99",
+      "cu_min": 61,
+      "cu_max": 80,
+      "cu_mean": 66.938
+    },
+    "signed_position_13ef74d2": {
+      "passed": 59,
+      "accepted": 57,
+      "expected_rejections": {
+        "201": 2
+      },
+      "failed": 0,
+      "elf_bytes": 6016,
+      "elf_sha256": "87cb1351585e3f2647458f4c01636801bea055afb9b55da3fff8fbb2ad659de2",
+      "cu_min": 292,
+      "cu_max": 506,
+      "cu_mean": 346.912
+    },
+    "social_loss_book_split_ad4cb0d8": {
+      "passed": 113,
+      "accepted": 113,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 43056,
+      "elf_sha256": "59a24f33c84e5a03591ebdc4619d46896b156ddc6944b41bfe140dae2785bb13",
+      "cu_min": 243,
+      "cu_max": 2898,
+      "cu_mean": 1465.673
+    }
+  },
+  "failures": []
+}

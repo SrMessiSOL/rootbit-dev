@@ -1,0 +1,86 @@
+{
+  "port_version": "0.2.0",
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "source_manifest_sha256": "640890b1679bf7038733bea5c3f364ec4fadc07b835c895973579f1fffb1a80e",
+  "functions": {
+    "accumulated_balance": {
+      "cases": 108,
+      "accepted": 77,
+      "expected_rejections": {
+        "201": 31
+      },
+      "artifact": "accumulated_balance_ba057671"
+    },
+    "checked_difference": {
+      "cases": 76,
+      "accepted": 38,
+      "expected_rejections": {
+        "202": 38
+      },
+      "artifact": "checked_difference_f67be515"
+    },
+    "conservative_ratio": {
+      "cases": 108,
+      "accepted": 99,
+      "expected_rejections": {
+        "200": 9
+      },
+      "artifact": "conservative_ratio_91ed7613"
+    },
+    "safe_short_circuit": {
+      "cases": 108,
+      "accepted": 108,
+      "expected_rejections": {},
+      "artifact": "safe_short_circuit_d70f5119"
+    },
+    "generic_fallback": {
+      "cases": 76,
+      "accepted": 76,
+      "expected_rejections": {},
+      "artifact": "generic_fallback_20787a34"
+    },
+    "signed_magnitude": {
+      "cases": 36,
+      "accepted": 36,
+      "expected_rejections": {},
+      "artifact": "signed_magnitude_37cfb904"
+    },
+    "signed_negation": {
+      "cases": 36,
+      "accepted": 35,
+      "expected_rejections": {
+        "201": 1
+      },
+      "artifact": "signed_negation_fbbe297c"
+    },
+    "narrowed": {
+      "cases": 36,
+      "accepted": 36,
+      "expected_rejections": {},
+      "artifact": "narrowed_9ec2d0bc"
+    },
+    "conditional_return": {
+      "cases": 41,
+      "accepted": 40,
+      "expected_rejections": {
+        "201": 1
+      },
+      "artifact": "conditional_return_16470697"
+    }
+  },
+  "cases": 625,
+  "lite_svm_passed": 625,
+  "local_simulator": true,
+  "oracle": "typed IR interpreter",
+  "rust_reference": {
+    "status": "not_requested",
+    "cases": 0
+  },
+  "complete_input_subset": true,
+  "full_repository_translation": false,
+  "blocked_functions": 0,
+  "nested_fn_tokens_not_analyzed": 0,
+  "unclassified_top_level_tokens": 0,
+  "scope": "pure value functions; inlined call graph and hash-pinned wide adapters; accepted output bytes and expected custom errors; no runtime rejection state"
+}

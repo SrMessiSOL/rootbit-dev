@@ -11,15 +11,18 @@ import sys
 import tempfile
 
 from . import __version__
-from .parser import inventory,parse,Unsupported
-from .typed_ir import type_function
+from .parser import inventory,parse,Unsupported,lex,balanced
+from .typed_ir import Resolver,dependencies
+from .linker import bind_modules,module_items
 from .lower import lower,nwords
-from .reference import run,cases,percolator_math,PERCO_NAMES
+from .types import encode,describe,Aggregate,EnumType,is_option,is_result,zero
+from .reference import run,cases,percolator_math,percolator_cases,PERCO_NAMES
 
 DATA=Path(__file__).resolve().parent
 MAX_FILE=2_000_000
 MAX_TOTAL=12_000_000
 UPSTREAM_BLOB="e57bba6bbb9695ff90cd113ab1838f2a89238bed"
+V16_BLOB="8c68252807eb98828d5bbcda755c85b973cca20f"
 UPSTREAM_COMMIT="afdadecaf807ff6f39a7f752e35d0cc5b2042ae1"
 MASK=(1<<64)-1
 
@@ -49,17 +52,35 @@ def source_files(source):
         b=p.read_bytes();yield rel,p,b,b.decode("utf-8")
 
 def inspect(source,selected=None):
-    report={"schema":1,"port_version":__version__,"scope":"top-level free functions only; no Cargo, macro expansion or module/type resolution",
+    report={"schema":1,"port_version":__version__,"scope":"top-level free functions; same-file and explicitly imported direct calls; value records; pinned wide-math adapters; no Cargo or macro expansion",
             "files":[],"functions":[],"nested_fn_tokens_not_analyzed":0,"unclassified_top_level_tokens":0}
     translated={};requested=set(selected or ());found=set()
-    for rel,p,b,s in source_files(source):
-        fileinfo={"path":rel,"sha256":sha(b),"git_blob_sha1":blob(b),"bytes":len(b)}
+    files=list(source_files(source))
+    pinned_wide=any(p.name=="wide_math.rs" and blob(b)==UPSTREAM_BLOB for _,p,b,_ in files)
+    contexts={};inventories={}
+    for rel,p,b,s in files:
         try:fs,nested,unclassified=inventory(s)
-        except Unsupported as e:
-            fileinfo["diagnostic"]=str(e);fileinfo["status"]="blocked";report["files"].append(fileinfo);continue
+        except Unsupported as e:inventories[rel]=e;continue
+        inventories[rel]=(fs,nested,unclassified)
+        production=p.name=="v16.rs" and blob(b)==V16_BLOB
+        contexts[rel]=(Resolver(fs,s,wide=(p.name=="wide_math.rs" and blob(b)==UPSTREAM_BLOB) or (production and pinned_wide),production=production),s)
+    bind_modules(contexts,pinned_root=any(rel=="lib.rs" and blob(b)=="ea47f8a39bc6af70ad501908354175c492e2ae77" for rel,p,b,s in files))
+    for rel,p,b,s in files:
+        fileinfo={"path":rel,"sha256":sha(b),"git_blob_sha1":blob(b),"bytes":len(b)}
+        value=inventories[rel]
+        if isinstance(value,Unsupported):
+            fileinfo["diagnostic"]=str(value);fileinfo["status"]="blocked";report["files"].append(fileinfo);continue
+        fs,nested,unclassified=value
         fileinfo["top_level_functions"]=len(fs);fileinfo["nested_fn_tokens_not_analyzed"]=nested
         fileinfo["unclassified_top_level_tokens"]=unclassified
         report["nested_fn_tokens_not_analyzed"]+=nested;report["unclassified_top_level_tokens"]+=unclassified;report["files"].append(fileinfo)
+        resolver=contexts[rel][0];production=resolver.production
+        fileinfo["record_candidates"]=len(resolver.raw)
+        fileinfo["enum_candidates"]=len(resolver.enums)
+        fileinfo["pinned_production_profile"]=production
+        fileinfo["module_imports"]={n:mod for n,(_,mod) in sorted(resolver.imports.items())}
+        fileinfo["constant_imports"]={n:mod for n,(_,mod) in sorted(resolver.const_imports.items())}
+        fileinfo["wide_adapter_bound"]=resolver.wide
         for f in fs:
             key=rel+"::"+f.name
             if selected and f.name not in requested and key not in requested:continue
@@ -67,10 +88,14 @@ def inspect(source,selected=None):
             item={"path":rel,"function":f.name,"line":f.line,"source_slice_sha256":sha(s[f.start:f.end].encode())}
             artifact=f.name.lower()+"_"+sha(key.encode())[:8]
             try:
-                parsed=parse(f);params,ret,ir=type_function(parsed)
-                text=lower(parsed.name,params,ret,ir)
-                item|={"status":"translated","artifact":artifact,"params":[list(x) for x in params],
-                        "return_type":ret,"rootbit_sha256":sha(text.encode())}
+                params,ret,ir=resolver.resolve(f.name)
+                text=lower(f.name,params,ret,ir)
+                calls,adapters=dependencies(ir)
+                item|={"status":"translated","artifact":artifact,"params":[[n,describe(t)] for n,t in params],
+                        "return_type":describe(ret),"rootbit_sha256":sha(text.encode()),"calls":calls,
+                        "wide_adapter_ops":adapters,
+                        "translation_kind":"pinned_library_adapter" if resolver.wide and f.name=="div_rem_u256" else "source_with_pinned_adapters" if adapters else "source"}
+                if resolver.wide and adapters:item["adapter_source_blob"]=UPSTREAM_BLOB
                 if artifact in translated:raise Unsupported("ambiguous duplicate function")
                 translated[artifact]=(item,params,ret,ir,text,p)
             except Unsupported as e:item|={"status":"blocked","diagnostic":str(e)}
@@ -133,7 +158,7 @@ def build(port,compiler,out):
     write_json(out/"manifest.json",manifest);return manifest
 
 def encode_value(t,v):
-    return [(v>>(64*i))&MASK for i in range(nwords(t))]
+    return encode(t,v)
 
 def fixture(params,ret,values,status,expected):
     inp={f"arg{i}_{j}":w for i,((_,t),v) in enumerate(zip(params,values)) for j,w in enumerate(encode_value(t,v))}
@@ -153,13 +178,75 @@ def wire(program,case,sizes):
     post=enc(a.fields,{k:case["expect"]["result."+k] for k in a.fields},a.size,88)
     return {"data":data.hex(),"accounts":(bytes([3])+len(raw).to_bytes(2,"little")+raw).hex(),"writes":[post.hex()],"status":case["status"]}
 
+def rust_tokens(t,v):
+    if isinstance(t,Aggregate):
+        return [p for (_,ft),x in zip(t.fields,v) for p in rust_tokens(ft,x)]
+    if t=="U256":return [str(v&((1<<128)-1)),str(v>>128)]
+    return [("true" if v else "false") if t=="bool" else str(v)]
+
+def rust_arg(t,i):
+    if isinstance(t,EnumType):
+        arms=", ".join(f"{k} => {t.name}::{v}" for k,v in enumerate(t.variants))
+        return f'match p[{i}].parse::<usize>().unwrap() {{ {arms}, _ => panic!("bad enum input") }}',i+1
+    if t=="U256":return f"wide_math::U256::new(p[{i}].parse::<u128>().unwrap(),p[{i+1}].parse::<u128>().unwrap())",i+2
+    if isinstance(t,Aggregate):
+        if is_option(t) or is_result(t):raise ValueError("variant input unsupported")
+        xs=[]
+        for name,ft in t.fields:
+            v,i=rust_arg(ft,i);xs.append((name,v))
+        if t.name=="tuple":return "("+", ".join(v for _,v in xs)+("," if xs else "")+")",i
+        return t.name+" { "+", ".join(k+": "+v for k,v in xs)+" }",i
+    return f"p[{i}].parse::<{t}>().unwrap()",i+1
+
+def rust_result(t,expr):
+    if isinstance(t,EnumType):
+        arms=", ".join(f'{t.name}::{v} => "{k}".to_string()' for k,v in enumerate(t.variants))
+        return [f"match {expr} {{ {arms} }}"]
+    if isinstance(t,Aggregate):
+        if is_option(t) or is_result(t):raise ValueError("variant nested result unsupported")
+        return [p for i,(name,ft) in enumerate(t.fields) for p in rust_result(ft,f"{expr}.{i if t.name=='tuple' else name}")]
+    if t=="U256":return [f"{expr}.lo().to_string()",f"{expr}.hi().to_string()"]
+    return [f"{expr}.to_string()"]
+
+def rust_join(parts):return "vec!["+", ".join(parts)+"].join(\" \")"
+def rust_output(t):
+    def literals(t):return [json.dumps(x)+".to_string()" for x in rust_tokens(t,zero(t))]
+    if is_option(t):
+        v=t.fields[1][1]
+        return "match value { Some(v) => "+rust_join(['"true".to_string()']+rust_result(v,"v"))+", None => "+rust_join(['"false".to_string()']+literals(v))+" }"
+    if is_result(t):
+        v,e=t.fields[1][1],t.fields[2][1]
+        return "match value { Ok(v) => "+rust_join(['"true".to_string()']+rust_result(v,"v")+literals(e))+", Err(e) => "+rust_join(['"false".to_string()']+literals(v)+rust_result(e,"e"))+" }"
+    return rust_join(rust_result(t,"value"))
+
+def rust_value_decls(t,source,seen):
+    """Extract exact pinned value declarations, not impls or dependencies."""
+    result=[]
+    if isinstance(t,Aggregate):
+        for _,ft in t.fields:result+=rust_value_decls(ft,source,seen)
+        if t.name=="tuple" or is_option(t) or is_result(t):return result
+        kind="struct"
+    elif isinstance(t,EnumType):kind="enum"
+    else:return result
+    if t.name in seen:return result
+    ts=lex(source);depth=0
+    for i,token in enumerate(ts):
+        if depth==0 and token.text==kind and i+2<len(ts) and ts[i+1].text==t.name and ts[i+2].text=="{":
+            end=balanced(ts,i+2,"{","}");seen.add(t.name)
+            # These exact pinned declarations have the corresponding standard
+            # Copy/Clone/Debug/PartialEq/Eq derive (no procedural dependencies).
+            result.append("#[derive(Clone, Copy, Debug, PartialEq, Eq)]\n"+source[token.start:ts[end].end]);return result
+        if token.text=="{":depth+=1
+        elif token.text=="}":depth-=1
+    raise ValueError("pinned declaration missing: "+t.name)
+
 def rust_reference(joblist,translated,rustc):
     # Only exact pinned upstream code is permitted. No Cargo build scripts.
     pins=json.loads((DATA/"percolator-source-pins.json").read_text())["files"]
     names=sorted({item[0] for item in joblist})
     if not shutil.which(rustc):
         return {"status":"not_run","reason":"rustc unavailable","cases":0,"planned_functions":names}
-    arms=[];prefix=[];wide_added=False
+    arms=[];prefix=[];wide_added=False;private_added=set();declared=set();v16_alias=False;wide_import=False;root_constants=False;wide_fn_imports=set()
     for name in names:
         item,params,ret,_,_,path=translated[name]
         if name not in PERCO_NAMES or path.name not in pins or blob(path.read_bytes())!=pins[path.name]:
@@ -169,15 +256,41 @@ def rust_reference(joblist,translated,rustc):
                 prefix.append("#[path = "+json.dumps(str(path.resolve()),ensure_ascii=False)+"] mod wide_math;")
                 wide_added=True
             target="wide_math::"+name
-        elif path.name=="v16.rs" and name=="trade_account_requires_initial_margin":
-            source=path.read_text()
-            f=next(f for f in inventory(source)[0] if f.name==name)
-            fragment=source[f.start:f.end]
-            if sha(fragment.encode())!=item["source_slice_sha256"]:raise ValueError("reference slice mismatch")
-            prefix.append(fragment);target=name
+        elif path.name=="v16.rs":
+            source=path.read_text();fs={f.name:f for f in inventory(source)[0]}
+            for _,t in params:prefix+=rust_value_decls(t,source,declared)
+            prefix+=rust_value_decls(ret,source,declared)
+            if is_result(ret) and not v16_alias:
+                prefix.append("type V16Result<T> = core::result::Result<T, V16Error>;");v16_alias=True
+            if not root_constants and path.with_name("lib.rs").is_file():
+                lib=path.with_name("lib.rs")
+                if blob(lib.read_bytes())!=pins["lib.rs"]:raise ValueError("Rust reference root pin mismatch")
+                root_text=lib.read_text()
+                _,_,raw,_=module_items(root_text)
+                for _,(tokens,_) in raw.items():prefix.append("const "+root_text[tokens[0].start:tokens[-1].end]+";")
+                root_constants=True
+            if item.get("adapter_source_blob") or any(x.startswith("crate::wide_math::") for x in item["calls"]):
+                w=path.with_name("wide_math.rs")
+                if blob(w.read_bytes())!=UPSTREAM_BLOB:raise ValueError("wide adapter source pin mismatch")
+                if not wide_added:prefix.append("#[path = "+json.dumps(str(w.resolve()))+"] mod wide_math;");wide_added=True
+                if not wide_import:prefix.append("use wide_math::U256;");wide_import=True
+            for dep in item["calls"]+[name]:
+                if dep.startswith("crate::wide_math::"):
+                    fn=dep.rsplit("::",1)[1]
+                    if fn not in wide_fn_imports:prefix.append("use wide_math::"+fn+";");wide_fn_imports.add(fn)
+                    continue
+                if dep in private_added:continue
+                if dep not in PERCO_NAMES or dep not in fs:raise ValueError("unmapped v16 reference dependency")
+                f=fs[dep];fragment=source[f.start:f.end]
+                if dep in translated and sha(fragment.encode())!=translated[dep][0]["source_slice_sha256"]:raise ValueError("reference slice mismatch")
+                prefix.append(fragment);private_added.add(dep)
+            target=name
         else:raise ValueError("unsupported reference module")
-        expr=", ".join(f'p[{i+1}].parse::<{t}>().unwrap()' for i,(_,t) in enumerate(params))
-        arms.append(f'"{name}" => std::panic::catch_unwind(|| {target}({expr})).map(|x| x.to_string()),')
+        expr=[];i=1
+        for _,t in params:
+            a,i=rust_arg(t,i);expr.append(a)
+        output=rust_output(ret)
+        arms.append(f'\"{name}\" => std::panic::catch_unwind(|| {{let value={target}({", ".join(expr)}); {output}}}),')
     harness="\n".join(prefix)+'\nuse std::io::{self, BufRead};\nfn main(){std::panic::set_hook(Box::new(|_| {}));for l in io::stdin().lock().lines(){let l=l.unwrap();let p:Vec<&str>=l.split_whitespace().collect();let r=match p[0]{\n'+"\n".join(arms)+'\n_=>panic!("unknown operation"),};match r {Ok(x)=>println!("ok {}",x),Err(_)=>println!("panic")}}}'
     with tempfile.TemporaryDirectory() as temp:
         src=Path(temp)/"oracle.rs";exe=Path(temp)/"oracle";src.write_text(harness)
@@ -185,15 +298,15 @@ def rust_reference(joblist,translated,rustc):
         rows=[]
         for name,vals,_,_ in joblist:
             _,params,_,_,_,_=translated[name]
-            rows.append(name+" "+" ".join(("true" if v else "false") if t=="bool" else str(v) for (_,t),v in zip(params,vals)))
+            rows.append(name+" "+" ".join(p for (_,t),v in zip(params,vals) for p in rust_tokens(t,v)))
         got=subprocess.run([str(exe)],input="\n".join(rows)+"\n",text=True,check=True,capture_output=True,timeout=180).stdout.splitlines()
     if len(got)!=len(joblist):raise ValueError("Rust oracle result count mismatch")
     for (name,vals,status,v),actual in zip(joblist,got):
         _,_,ret,_,_,_=translated[name]
-        expected="panic" if status else "ok "+(("true" if v else "false") if ret=="bool" else str(v))
+        expected="panic" if status else "ok "+" ".join(rust_tokens(ret,v))
         if actual!=expected:raise ValueError("Rust differential mismatch: "+name)
     return {"status":"passed","cases":len(joblist),"commit":UPSTREAM_COMMIT,
-            "scope":"original wide_math.rs module and exact extracted pure v16 predicate; not whole crate"}
+            "scope":"original wide_math.rs module and exact extracted pure v16 predicates; not whole crate"}
 
 def verify(source,port,elfdir,compiler,svm,out,samples,seed,local,perco,require_rust):
     m=port_manifest(port);fresh,translated=inspect(source,m["selected"])
@@ -215,7 +328,8 @@ def verify(source,port,elfdir,compiler,svm,out,samples,seed,local,perco,require_
             raise ValueError("compiled ELF mismatch: "+artifact)
         name=item["function"];rustmap[name]=(item,params,ret,stmts,text,path)
         n=0;accepted=0;errors={}
-        for vals in cases(params,samples,seed):
+        vectors=cases(params,samples,seed)+(percolator_cases(name) if perco else [])
+        for vals in dict.fromkeys(vectors):
             st,v=run(params,ret,stmts,vals)
             if perco and name in PERCO_NAMES:
                 expected=percolator_math(name,vals)
@@ -249,7 +363,7 @@ def verify(source,port,elfdir,compiler,svm,out,samples,seed,local,perco,require_
              "oracle":"typed IR and independent Percolator mathematical contracts" if perco else "typed IR interpreter",
              "rust_reference":rust,"complete_input_subset":m["complete"],"full_repository_translation":False,"blocked_functions":m["blocked"],
              "nested_fn_tokens_not_analyzed":m["nested_fn_tokens_not_analyzed"],"unclassified_top_level_tokens":m["unclassified_top_level_tokens"],
-             "scope":"checked scalar pure functions only; accepted output bytes and expected custom errors; no runtime rejection state"}
+             "scope":"pure value functions; inlined call graph and hash-pinned wide adapters; accepted output bytes and expected custom errors; no runtime rejection state"}
     write_json(out/"verification.json",receipt)
     print(dump(receipt),end="")
     if require_rust and rust["status"]!="passed":return 2
@@ -267,7 +381,7 @@ def main(argv=None):
     q.add_argument("--compiler",type=Path,required=True);q.add_argument("--svm-dir",type=Path,required=True)
     q.add_argument("--samples",type=int,default=80);q.add_argument("--seed",type=int,default=20270111)
     q.add_argument("--function",action="append");q.add_argument("--require-complete",action="store_true")
-    q.add_argument("--percolator",action="store_true");q.add_argument("--require-rust",action="store_true")
+    q.add_argument("--percolator",action="store_true");q.add_argument("--require-rust",action="store_true");q.add_argument("--runtime-only",action="store_true",help="skip the slow local interpreter; still execute every case in actual LiteSVM")
     q=sub.add_parser("benchmark",help="render verified local CU and ELF bytes");q.add_argument("verification",type=Path)
     a=p.parse_args(argv)
     try:
@@ -289,7 +403,7 @@ def main(argv=None):
                 a.out.mkdir(parents=True,exist_ok=False)
                 emit(report,translated,a.out/"port")
                 build(a.out/"port",a.compiler,a.out/"elfs")
-                return verify(a.source,a.out/"port",a.out/"elfs",a.compiler,a.svm_dir,a.out/"verify",a.samples,a.seed,True,a.percolator,a.require_rust)
+                return verify(a.source,a.out/"port",a.out/"elfs",a.compiler,a.svm_dir,a.out/"verify",a.samples,a.seed,not a.runtime_only,a.percolator,a.require_rust)
             return verify(a.source,a.port,a.elfs,a.compiler,a.svm_dir,a.out,a.samples,a.seed,a.local,a.percolator,a.require_rust)
         if a.cmd=="benchmark":
             r=json.loads((a.verification/"verification.json").read_text());runtime=json.loads((a.verification/"runtime.json").read_text())

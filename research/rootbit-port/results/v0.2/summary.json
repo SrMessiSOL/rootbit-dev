@@ -1,0 +1,62 @@
+{
+  "scalar": {
+    "translated": 9,
+    "blocked": 0,
+    "cases": 625,
+    "lite_svm_passed": 625,
+    "local_simulator": true,
+    "rust_reference": "not_requested",
+    "translation_kinds": {
+      "source": 9
+    }
+  },
+  "composed": {
+    "translated": 20,
+    "blocked": 0,
+    "cases": 3033,
+    "lite_svm_passed": 3033,
+    "local_simulator": true,
+    "rust_reference": "not_requested",
+    "translation_kinds": {
+      "source": 20
+    }
+  },
+  "modules": {
+    "translated": 2,
+    "blocked": 0,
+    "cases": 126,
+    "lite_svm_passed": 126,
+    "local_simulator": true,
+    "rust_reference": "not_requested",
+    "translation_kinds": {
+      "source": 2
+    }
+  },
+  "percolator": {
+    "translated": 54,
+    "blocked": 572,
+    "cases": 6873,
+    "lite_svm_passed": 6873,
+    "local_simulator": false,
+    "rust_reference": "not_run",
+    "translation_kinds": {
+      "source_with_pinned_adapters": 14,
+      "source": 39,
+      "pinned_library_adapter": 1
+    }
+  },
+  "perco-local": {
+    "translated": 5,
+    "blocked": 0,
+    "cases": 428,
+    "lite_svm_passed": 428,
+    "local_simulator": true,
+    "rust_reference": "not_run",
+    "translation_kinds": {
+      "source": 5
+    }
+  },
+  "installed_package_version": "0.2.0",
+  "unit_tests_passed": 13,
+  "strict_rust_gate_exit_code": 2
+}

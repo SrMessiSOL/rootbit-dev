@@ -1,58 +1,66 @@
-# Rootbit Port CLI (research v0.1.0)
+# Rootbit Port CLI (research v0.2.0)
 
-Conservative source-to-source migration from a **small, checked scalar Rust subset** to Rootbit. The first real input is Percolator, pinned to upstream commit `afdadecaf807ff6f39a7f752e35d0cc5b2042ae1`. The translator is syntax- and type-driven, not a library of function-name templates. Unsupported constructs are reported instead of silently approximated.
+Conservative source-to-source migration from a checked Rust **value-function subset** to Rootbit. Percolator is the first real case, pinned to upstream commit `afdadecaf807ff6f39a7f752e35d0cc5b2042ae1`. The translator uses syntax, types, and direct call graphs, not function-name templates. A separately visible, hash-bound adapter implements the wide math library's primitive operations. Unknown syntax and unproved bindings remain blocked.
 
 ## Quick start
 
-Python 3.10+, Node.js, the hash-pinned Rootbit 3.7.0 compiler and the hash-pinned Rootbit Playground LiteSVM JS/WASM are required for the complete local pipeline. Rust is additionally required for the independent upstream Rust execution gate. No network or wallet is used by the pipeline. From this directory in the experimental Rootbit checkout:
+Python 3.10+, Node.js, the hash-pinned Rootbit 3.7.0 compiler and Playground LiteSVM JS/WASM are required. Rust (64-bit, overflow checks enabled) is additionally required for the direct upstream expectation gate. The pipeline uses no network or wallet. From this directory in the experimental Rootbit checkout:
 
 ```sh
 ./rootbit-port --help
-# Generic standalone scalar fixture, without upstream source
 ./rootbit-port port fixtures/generic/scalars.rs --compiler ../.. \
-    --svm-dir ../../docs --out /tmp/rootbit-port-generic --samples 40 --require-complete
+  --svm-dir ../../docs --out /tmp/rootbit-port-scalars --samples 40 --require-complete
+./rootbit-port port fixtures/generic/composed.rs --compiler ../.. \
+  --svm-dir ../../docs --out /tmp/rootbit-port-composed --samples 60
+./rootbit-port port fixtures/generic/modules --compiler ../.. \
+  --svm-dir ../../docs --out /tmp/rootbit-port-modules
 
-# Percolator: supply a local checkout of the pinned upstream commit.
-# This intentionally allows an explicitly reported partial translation.
+# Supply a local checkout of the pinned upstream commit. This intentionally
+# permits an explicitly reported partial translation, but requires Rust.
 ./rootbit-port port /path/to/percolator/src --compiler ../.. \
-    --svm-dir ../../docs --out /tmp/rootbit-port-percolator --percolator --require-rust
+  --svm-dir ../../docs --out /tmp/rootbit-port-percolator --percolator \
+  --runtime-only --require-rust
 ./rootbit-port benchmark /tmp/rootbit-port-percolator/verify
 ```
 
-Alternatively, `python3 -m portcli` needs no installation. Build/install the Python package locally with `python3 -m pip install --no-build-isolation --no-deps .` (requires setuptools >=68 already available). Do not reuse an existing output directory. The upstream sources are **not** vendored; see `portcli/percolator-source-pins.json` for exact Git blob identities. The compiler and runtime must match the pinned bytes, not just the version string.
+Use the wrapper directly, `python3 -m portcli`, or install locally using `python3 -m pip install --no-build-isolation --no-deps .` (requires setuptools >=68). Fresh output directories only. Upstream source is not vendored: exact Git blob pins are in `portcli/percolator-source-pins.json`. Compiler, JS and WASM must match pinned bytes.
 
 ## Commands
 
 | Command | Purpose |
 | --- | --- |
-| `scan SOURCE` | Inventory top-level free functions; report unsupported syntax and source hashes. Does not execute Rust or Cargo. |
-| `translate SOURCE --out DIR` | Generate standalone Rootbit scalar programs and provenance manifest. |
-| `build PORT --compiler ROOT --out DIR` | Compile the generated Rootbit into individual sBPF ELF programs. |
-| `verify SOURCE --port PORT --elfs ELFS --compiler ROOT --svm-dir DIR --out DIR --local` | Regenerate source and ELF, compare typed reference and actual local execution. |
-| `port SOURCE --compiler ROOT --svm-dir DIR --out DIR` | Run all of the above with both local simulators in one command; inspect the resulting verification receipt. |
-| `benchmark VERIFY_DIR` | Report accepted-case actual LiteSVM CU and ELF sizes; not a Rust-vs-Rootbit comparison. |
+| `scan SOURCE` | Inventory and supported lowering; reports unsupported functions and source hashes. |
+| `translate SOURCE --out DIR` | Generate standalone Rootbit programs and provenance manifest. |
+| `build PORT --compiler ROOT --out DIR` | Compile individual programs into sBPF ELF. |
+| `verify SOURCE --port PORT --elfs ELFS --compiler ROOT --svm-dir DIR --out DIR --local` | Regenerate sources and ELF, compare typed reference and local execution. |
+| `port SOURCE --compiler ROOT --svm-dir DIR --out DIR` | One command for all stages; both runtime paths by default. |
+| `benchmark VERIFY_DIR` | Actual accepted-case LiteSVM CU and ELF sizes, **not** a Rust-vs-Rootbit benchmark. |
 
-`--function NAME` (repeatable, or `relative.rs::NAME`) selects functions. `--require-complete` rejects partial input before generating anything; currently only a single clean standalone Rust file can satisfy this flag, never a whole directory. `--percolator` additionally checks the explicitly pinned upstream source against independent mathematical contracts; `--require-rust` fails if direct upstream Rust differential execution has not passed. Exit 0 without these gates means the supported subset passed, **not** whole-repository compatibility. Exit 2 denotes an unmet completeness/reference gate; exit 1 denotes operational/verification errors.
+Repeat `--function NAME` (or `relative.rs::NAME`) to select roots; callees are resolved without being separately selected. `--runtime-only` skips the slow Python sBPF interpreter but still executes every fixture in actual LiteSVM. `--require-complete` fails before generating code on partial inputs. At this stage only a clean standalone scalar file can satisfy that flag; whole directories, and inputs containing unanalyzed item kinds, cannot. `--percolator` adds independent contracts for every admitted pinned upstream function. `--require-rust` fails if the original Rust comparison has not passed. Exit 0 without gates is **not** whole-repository compatibility; exit 2 is an unmet completeness/reference gate, exit 1 operational/verification failure.
 
-## Language contract and limits
+## Translation contract
 
-Pipeline: lexical inventory -> parser -> typed IR -> checked arithmetic lowering -> Rootbit compiler -> ELF -> local execution. Supported types: `u64`, `u128`, `i128`, `bool`; immutable locals, selected integer arithmetic (checked-overflow semantics), comparisons, boolean short-circuit, integer casts, signed magnitude and negation, selected checked integer methods, literal assertions, simple returns and if expressions. Each function has a test-only ABI: arguments are one or two little-endian u64 words; the result account contains corresponding words. This is **not** the original program account/instruction ABI.
+- Rust lexer -> conservative parser -> typed value IR -> scoped, argument-once inlining -> Rootbit compiler -> ELF -> local execution. Direct same-file calls and explicit unconditional `use crate::sibling::name` / grouped imports of public functions from declared sibling modules; root constants and local side-effect-free scalar constants. No generic Cargo/name resolution, wildcard imports, reexports, dynamic calls, recursion or arbitrary cfg expansion.
+- `u8`, `u16`, `u32`, `u64`, `u128`, `i128`, `bool`; immutable named records and tuples, field projections and construction, exhaustive simple unit-enum/integer matches; `Option<T>`, `Result<T,E>` with unit-enum E, selected checked arithmetic, min/max, short-circuit bool, casts, signed magnitude/negation/signum, simple `if let Some` returning branches, try bindings/destructuring/statements and single-parameter immutable `Option.and_then` closures. Variant inputs are not supported. `usize` is 64-bit only under the exact pinned production v16 profile.
+- `U256` and internal `U512` are **not guessed Rust types**. The exact pinned wide_math source enables explicitly bound constructors/accessors, checked unsigned operations, widening schoolbook products, quotient/remainder and checked narrowing. The original loop-based `div_rem_u256` is a declared library-body adapter, not a source-lowered loop. Wrapper bodies are otherwise translated by the normal parser. The manifest distinguishes `source`, `source_with_pinned_adapters`, and `pinned_library_adapter`, and lists transitive calls, adapter operations and source identities.
+- Wide arithmetic uses radix-2^32 digits, normalized checked multi-limb division (128- and 256-bit denominators, quotient bound respectively) and generic constant-denominator/known-zero-limb optimization. No protocol-name special casing in arithmetic lowering.
+- Wire layout is **research-only**, not Rust memory representation nor the original on-chain account ABI: scalar little-endian u64 words, named-record fields in declaration order, tuple order, enum ordinal (validated), and Option/Result tag plus canonical zeroed inactive payload/error. Returned Rust Err/None are regular result data; Rust panics map to checked custom rejection classes. The output account is a local test fixture, not protocol state.
 
-The scanner is not a full Rust parser or type checker; it does not resolve Cargo dependencies, modules, names, user-defined traits/macros, custom types, cfg, generic types, lifetimes, references, mutable state, loops, nested items, or arbitrary calls. It assumes valid upstream Rust and ordinary primitive semantics. It does not measure complete Rust item coverage; the nested/unclassified counts are diagnostic token signals. Generated programs must not be integrated into production or used with real assets on the basis of this research. Local testing is finite, not a formal equivalence proof. Expected Rust panics are mapped to custom checked rejection classes; LiteSVM exposes the error (not rejection post-state). No RPC, signatures, deployment, authority modifications, or account access.
+## Verification and observed results
 
-## Observed local results
+See `results/v0.2/` for exact coverage, compiler/ELF hashes and runtime receipts. Prior v0.1 receipts remain in `results/`.
 
-- Rootbit 3.7.0 compiler commit `4238011c7e32a4922df309674d36c92acb06b314`; pinned LiteSVM 0.18.1 Playground WASM.
-- Percolator: 5 pinned src files; 626 detected top-level free functions across production/proof sources, 6 translated, 620 blocked; 999 nested fn tokens not analyzed, 2,041 unclassified top-level tokens. No whole-crate translation.
-- 762 cases passed on actual LiteSVM and the Rootbit local simulator, with separate mathematical contracts; six different original functions, including one pure v16 predicate. The available environment had no Rust compiler, so direct upstream Rust comparison is **not run**. Branch CI requires that comparison, but no CI result is asserted here.
-- Nine independently authored generic fixture functions: 625 cases passed on both local execution paths; typed IR interpreter as reference. Six Python unit tests passed.
-- Reproducible receipts under `results/` record provenance, coverage, verification and runtime metrics; generate the full per-function blocker manifest using scan. Prior hand-translated Percolator research is separate and not counted in these results.
+- Compiler Rootbit 3.7.0 commit `4238011c7e32a4922df309674d36c92acb06b314`; pinned LiteSVM 0.18.1 Playground WASM.
+- Five pinned Percolator source files: 626 detected top-level free functions (including proof sources), 54 translated/bound, 572 blocked; 999 nested fn tokens not analyzed and 2,041 unclassified top-level tokens. 41 v16 functions, 13 wide_math functions; 39 source-only, 14 source with pinned wide adapters, one explicit library-body binding. No whole-crate translation.
+- **6,873 / 6,873** Percolator cases matched independent mathematical/value contracts in actual LiteSVM. Covers original wrappers, wide product/division, fee calculations, source-credit fee split, risk/position predicates, enum round-trip domain, Result error codes, and boundary-sized values. A full direct upstream rustc run is not observed here: rustc was unavailable and strict `--require-rust` returned code 2 as intended after local runtime verification.
+- `composed.rs` and `modules/` are independently authored generic Rust fixtures, not copied protocol material. Unit tests cover recursion, ambiguous/unresolved calls, unpinned adapter rejection, match exhaustiveness, strict gates, result/option propagation and exact typed behavior. Generic runtime receipts use the typed interpreter as their oracle, not an independent Rust compiler. The installed package replayed 625 scalar, 3,033 composed and 126 cross-module cases (3,784 total); 13 Python unit tests passed. Five selected final v16 kernels also passed 428 cases on both runtime paths. The full 6,873-case receipt used actual LiteSVM with the slow Python simulator skipped.
+- Finite testing is not formal equivalence, and LiteSVM does not report rejection post-state. Source parser does not substitute for rustc; assumes valid Rust with standard primitive/Option/Result semantics, simple direct binding and the declared pinned production profile. No Cargo or user script execution during scan. No deployment, signatures, RPC or real assets.
 
-## Remaining milestones
+## Remaining migration work
 
-1. Add real Rust semantic/module analysis and direct upstream reference execution.
-2. Add pure call graph, structured types, tuple/Option/Result, arrays, signed and wide math, and bounded loops with exact tests.
-3. Add mutable state, account layout/instruction ABI and native Solana runtime adapters; compare complete state transitions, including rollback.
-4. Run full pinned Rust crate and Rootbit differential scenarios and invariant/formal verification. Review all blocked/unclassified code. Only then evaluate a separate Percolator Rootbit repository and release.
+1. Direct upstream rustc differential gate; broader syntax/semantic analysis including cfg, methods/impls, signed wide integers (I256), arrays, bounded loops, mutability and reference/borrow semantics.
+2. Full data layouts and original Solana instruction/account ABI, composed stateful transitions, exact errors/rollback, and cross-module/type/dependency resolution.
+3. Full pinned Rust crate versus complete Rootbit execution; proofs/invariants, stateful scenario replay, independent review and reproducibility. Scan the method/proof inventory separately. Do not interpret the 54/626 top-level function count as full protocol coverage.
+4. Only then consider a new `percolator-rootbit` repository and deployment/release.
 
-Experimental only; no changes to the default branch or the existing handcrafted research translation.
+The CLI is on an experimental branch only. The existing manually translated research implementation and default branch were not changed.
