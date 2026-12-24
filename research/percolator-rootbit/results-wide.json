@@ -1,0 +1,120 @@
+{
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "seed": 20261224,
+  "requested_random_samples": 150,
+  "measurement": "local simulator instruction count, not actual SVM CU",
+  "kernels": {
+    "u256_add": {
+      "passed": 934,
+      "accepted": 831,
+      "expected_rejections": {
+        "101": 103
+      },
+      "elf_bytes": 3136,
+      "elf_sha256": "b9c4b54596052d8d4fe8177c2e20e490d15425899983d460a89ddf245cc7bf13",
+      "accepted_local_steps_min": 325,
+      "accepted_local_steps_mean": 325,
+      "accepted_local_steps_max": 325
+    },
+    "u256_sub": {
+      "passed": 934,
+      "accepted": 481,
+      "expected_rejections": {
+        "102": 453
+      },
+      "elf_bytes": 3808,
+      "elf_sha256": "1eb3b740d60547895956da14d64c08751062502f5e89c266891b4c69cec8fddc",
+      "accepted_local_steps_min": 337,
+      "accepted_local_steps_mean": 340.717,
+      "accepted_local_steps_max": 351
+    },
+    "u256_cmp": {
+      "passed": 934,
+      "accepted": 934,
+      "expected_rejections": {},
+      "elf_bytes": 768,
+      "elf_sha256": "424d22263fd271b4b300e28c13e72956144b904a2b76925498e167a125716f59",
+      "accepted_local_steps_min": 48,
+      "accepted_local_steps_mean": 53.319,
+      "accepted_local_steps_max": 57
+    },
+    "u256_widening_mul": {
+      "passed": 934,
+      "accepted": 934,
+      "expected_rejections": {},
+      "elf_bytes": 17216,
+      "elf_sha256": "c92cb8354abe42bb969e258b921ae4201c75a39077792b7c77bbf81d70647853",
+      "accepted_local_steps_min": 1651,
+      "accepted_local_steps_mean": 1772.113,
+      "accepted_local_steps_max": 1971
+    },
+    "widening_mul": {
+      "passed": 406,
+      "accepted": 406,
+      "expected_rejections": {},
+      "elf_bytes": 19648,
+      "elf_sha256": "eacece630a196cf50a74d569777e6cc35548da79c936a02023014a1b0073ed64",
+      "accepted_local_steps_min": 10517,
+      "accepted_local_steps_mean": 11471.429,
+      "accepted_local_steps_max": 16156
+    },
+    "widening_mul_radix32": {
+      "passed": 406,
+      "accepted": 406,
+      "expected_rejections": {},
+      "elf_bytes": 5256,
+      "elf_sha256": "d39115d39fba887d232c4ec4cfc887b64c87c503f8a0a7905dc69415dc276bd9",
+      "accepted_local_steps_min": 504,
+      "accepted_local_steps_mean": 546.167,
+      "accepted_local_steps_max": 584
+    },
+    "u256_div_u64": {
+      "passed": 430,
+      "accepted": 402,
+      "expected_rejections": {
+        "100": 28
+      },
+      "elf_bytes": 11800,
+      "elf_sha256": "1a94cd36f00b286c39e6db06258f41aee24a490b5f37b9283c4edd88e591fd3e",
+      "accepted_local_steps_min": 874,
+      "accepted_local_steps_mean": 3177.483,
+      "accepted_local_steps_max": 6682
+    },
+    "u512_div_u64": {
+      "passed": 670,
+      "accepted": 618,
+      "expected_rejections": {
+        "100": 52
+      },
+      "elf_bytes": 23152,
+      "elf_sha256": "8537bbbc0e62570d2c79c7c8678f0b1d3b72bd74803208a889cd7480af7ece1e",
+      "accepted_local_steps_min": 1717,
+      "accepted_local_steps_mean": 5792.456,
+      "accepted_local_steps_max": 15269
+    },
+    "u256_div_step": {
+      "passed": 653,
+      "accepted": 355,
+      "expected_rejections": {
+        "100": 6,
+        "103": 156,
+        "104": 136
+      },
+      "elf_bytes": 6616,
+      "elf_sha256": "93199f9b4fc979fdbb350b0633db5f77688ebd969a31a2ee7801a98eb1904cbd",
+      "accepted_local_steps_min": 455,
+      "accepted_local_steps_mean": 554.38,
+      "accepted_local_steps_max": 628
+    }
+  },
+  "composition": {
+    "passed": 8,
+    "division_round_invocations": 4096,
+    "wide_product_invocations": 8,
+    "division_round_simulator_steps": 2049055,
+    "floor_quotient_exceeds_u256": 3,
+    "ceil_quotient_exceeds_u256": 3,
+    "scope": "host composition of separately compiled arithmetic kernels; not a single SBF program"
+  }
+}

@@ -1,0 +1,8 @@
+# Research-only projection of Percolator spec section 4.6.
+program percolator_mul_div_floor
+input a:u64 b:u64 d:u64
+account result signer mut owned quotient:u128
+require d > 0 else 100
+let product:u128 = a * b
+result.quotient = product / d
+accept

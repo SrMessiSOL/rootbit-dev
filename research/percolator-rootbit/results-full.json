@@ -1,0 +1,129 @@
+{
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "seed": 20261225,
+  "requested_random_samples": 80,
+  "requested_digit_samples": 500,
+  "measurement": "local simulator instruction count, not actual SVM CU",
+  "kernels": {
+    "u256_div_digit_normalized": {
+      "passed": 616,
+      "accepted": 536,
+      "expected_rejections": {
+        "100": 8,
+        "103": 19,
+        "104": 21,
+        "107": 32
+      },
+      "corrections_histogram": {
+        "0": 370,
+        "1": 161,
+        "2": 5
+      },
+      "elf_bytes": 15072,
+      "elf_sha256": "1da81b820da265524c013b7793724420abc7f940511145f443d41f8d68075dff",
+      "accepted_local_steps_min": 787,
+      "accepted_local_steps_mean": 918.828,
+      "accepted_local_steps_max": 1398
+    },
+    "u512_div_u256_normalized": {
+      "passed": 95,
+      "accepted": 89,
+      "expected_rejections": {
+        "100": 1,
+        "107": 2,
+        "108": 3
+      },
+      "corrections_histogram": {
+        "0": 24,
+        "1": 16,
+        "2": 10,
+        "3": 14,
+        "4": 5,
+        "5": 7,
+        "6": 6,
+        "7": 5,
+        "8": 2
+      },
+      "elf_bytes": 102136,
+      "elf_sha256": "103b94a3a07e54ea1612f1bec5985cd7092b2764956f6827138b3eceb182cbcb",
+      "accepted_local_steps_min": 4546,
+      "accepted_local_steps_mean": 5570.663,
+      "accepted_local_steps_max": 7073
+    },
+    "u512_div_u256": {
+      "passed": 126,
+      "accepted": 115,
+      "expected_rejections": {
+        "100": 1,
+        "108": 10
+      },
+      "corrections_histogram": {
+        "0": 73,
+        "1": 9,
+        "2": 7,
+        "3": 5,
+        "4": 10,
+        "5": 6,
+        "6": 1,
+        "7": 4
+      },
+      "elf_bytes": 114840,
+      "elf_sha256": "e1efb5e03e34401687766680e5ecd78eddd04f0928102de185b7ecbda2baa14c",
+      "accepted_local_steps_min": 5679,
+      "accepted_local_steps_mean": 6286.913,
+      "accepted_local_steps_max": 7973
+    },
+    "u256_mul_div_floor_rem": {
+      "passed": 115,
+      "accepted": 106,
+      "expected_rejections": {
+        "100": 1,
+        "108": 8
+      },
+      "corrections_histogram": {
+        "0": 53,
+        "1": 12,
+        "2": 7,
+        "3": 10,
+        "4": 9,
+        "5": 5,
+        "6": 6,
+        "7": 2,
+        "8": 1,
+        "10": 1
+      },
+      "elf_bytes": 129720,
+      "elf_sha256": "281401682ab64613309f1fc6040425645eab5f4edd8684279bc44d022e765fec",
+      "accepted_local_steps_min": 7263,
+      "accepted_local_steps_mean": 8151.679,
+      "accepted_local_steps_max": 10437
+    },
+    "u256_mul_div_ceil": {
+      "passed": 115,
+      "accepted": 105,
+      "expected_rejections": {
+        "100": 1,
+        "108": 8,
+        "109": 1
+      },
+      "corrections_histogram": {
+        "0": 52,
+        "1": 12,
+        "2": 7,
+        "3": 10,
+        "4": 9,
+        "5": 5,
+        "6": 6,
+        "7": 2,
+        "8": 1,
+        "10": 1
+      },
+      "elf_bytes": 130880,
+      "elf_sha256": "26f13891ab7c52396543befedac39b7923d1123d767f9edda5969cded425ac5d",
+      "accepted_local_steps_min": 7266,
+      "accepted_local_steps_mean": 8261.886,
+      "accepted_local_steps_max": 10564
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "compiler": "3.7.0",
+  "seed": 20261223,
+  "random_samples": 300,
+  "measurement": "local simulator instruction count, not actual SVM CU",
+  "kernels": {
+    "mul_div_floor": {
+      "passed": 1320,
+      "accepted": 1200,
+      "zero_denominator_rejections": 120,
+      "elf_bytes": 2552,
+      "elf_sha256": "2d80495ecb7f4b68584246f5e905e0082098984140d632ff7b165c7cfd1bac69",
+      "accepted_local_steps_min": 202,
+      "accepted_local_steps_mean": 496.292,
+      "accepted_local_steps_max": 1181
+    },
+    "mul_div_ceil": {
+      "passed": 1320,
+      "accepted": 1200,
+      "zero_denominator_rejections": 120,
+      "elf_bytes": 3144,
+      "elf_sha256": "15127fc4e5ea3417539f9f247b5ffd52c85d3306b674ad854f7ebcbacc36e2c1",
+      "accepted_local_steps_min": 233,
+      "accepted_local_steps_mean": 562.221,
+      "accepted_local_steps_max": 1285
+    },
+    "mul_div_floor_rem": {
+      "passed": 1320,
+      "accepted": 1200,
+      "zero_denominator_rejections": 120,
+      "elf_bytes": 3192,
+      "elf_sha256": "4174303224bce4babd789daba0be7f3e42340841f1148d238a6d78a38c854d69",
+      "accepted_local_steps_min": 237,
+      "accepted_local_steps_mean": 815.73,
+      "accepted_local_steps_max": 2182
+    },
+    "widening_mul": {
+      "passed": 400,
+      "accepted": 400,
+      "zero_denominator_rejections": 0,
+      "elf_bytes": 19648,
+      "elf_sha256": "eacece630a196cf50a74d569777e6cc35548da79c936a02023014a1b0073ed64",
+      "accepted_local_steps_min": 10517,
+      "accepted_local_steps_mean": 13341.628,
+      "accepted_local_steps_max": 16156
+    }
+  }
+}

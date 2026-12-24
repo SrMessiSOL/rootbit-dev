@@ -1,0 +1,26 @@
+# Research-only unsigned 128 x 128 -> 256 multiplication.
+# Four 64-bit limbs in little-endian word order.
+program percolator_widening_mul
+input a_lo:u64 a_hi:u64 b_lo:u64 b_hi:u64
+account result signer mut owned limb0:u64 limb1:u64 limb2:u64 limb3:u64
+let p00:u128 = a_lo * b_lo
+let p01:u128 = a_lo * b_hi
+let p10:u128 = a_hi * b_lo
+let p11:u128 = a_hi * b_hi
+let p00_lo = narrow(p00 % 18446744073709551616)
+let p00_hi = narrow(p00 / 18446744073709551616)
+let p01_lo = narrow(p01 % 18446744073709551616)
+let p01_hi = narrow(p01 / 18446744073709551616)
+let p10_lo = narrow(p10 % 18446744073709551616)
+let p10_hi = narrow(p10 / 18446744073709551616)
+let p11_lo = narrow(p11 % 18446744073709551616)
+let p11_hi = narrow(p11 / 18446744073709551616)
+let t1:u128 = p00_hi + p01_lo + p10_lo
+let c1 = narrow(t1 / 18446744073709551616)
+let t2:u128 = p01_hi + p10_hi + p11_lo + c1
+let c2 = narrow(t2 / 18446744073709551616)
+result.limb0 = p00_lo
+result.limb1 = narrow(t1 % 18446744073709551616)
+result.limb2 = narrow(t2 % 18446744073709551616)
+result.limb3 = p11_hi + c2
+accept

@@ -1,0 +1,9 @@
+# Research-only division with remainder, u64 operands and u128 quotient.
+program percolator_mul_div_floor_rem
+input a:u64 b:u64 d:u64
+account result signer mut owned quotient:u128 remainder:u64
+require d > 0 else 100
+let product:u128 = a * b
+result.quotient = product / d
+result.remainder = narrow(product % d)
+accept

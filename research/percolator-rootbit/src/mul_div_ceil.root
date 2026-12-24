@@ -1,0 +1,9 @@
+# Research-only projection of Percolator spec section 4.6.
+program percolator_mul_div_ceil
+input a:u64 b:u64 d:u64
+account result signer mut owned quotient:u128
+require d > 0 else 100
+let product:u128 = a * b
+let rounded:u128 = product + (d - 1)
+result.quotient = rounded / d
+accept

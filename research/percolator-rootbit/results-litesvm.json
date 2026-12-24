@@ -1,0 +1,558 @@
+{
+  "runtime": "LiteSVM 0.18.1 (pinned Rootbit Playground WASM)",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "wasm_sha256": "b3a9c3a8c4afa499d354e66941b73e50e96960ecfea9bbcc204cc688d9b76e78",
+  "js_sha256": "f89c11b0c1f4513a5ecc2758683e77e2bb1c45e6c4a3a2955f9d47f383a86211",
+  "fixture_sha256": "9bca693abc90abead6478aad1dc480146c1e58dca122a5c24d6d95fe4ed23ed4",
+  "scope": "fresh local unsigned transaction per fixture; exact writable output bytes or custom rejection; rejection post-state not exposed",
+  "total": 25313,
+  "passed": 25313,
+  "failed": 0,
+  "suites": {
+    "narrow": {
+      "passed": 4360,
+      "failed": 0
+    },
+    "wide": {
+      "passed": 6301,
+      "failed": 0
+    },
+    "full": {
+      "passed": 1067,
+      "failed": 0
+    },
+    "signed": {
+      "passed": 9917,
+      "failed": 0
+    },
+    "risk": {
+      "passed": 2054,
+      "failed": 0
+    },
+    "compact": {
+      "passed": 800,
+      "failed": 0
+    },
+    "state": {
+      "passed": 638,
+      "failed": 0
+    },
+    "funding_leg": {
+      "passed": 176,
+      "failed": 0
+    }
+  },
+  "kernels": {
+    "mul_div_floor": {
+      "passed": 1320,
+      "accepted": 1200,
+      "expected_rejections": {
+        "100": 120
+      },
+      "failed": 0,
+      "elf_bytes": 2552,
+      "elf_sha256": "2d80495ecb7f4b68584246f5e905e0082098984140d632ff7b165c7cfd1bac69",
+      "cu_min": 202,
+      "cu_max": 1181,
+      "cu_mean": 496.292
+    },
+    "mul_div_ceil": {
+      "passed": 1320,
+      "accepted": 1200,
+      "expected_rejections": {
+        "100": 120
+      },
+      "failed": 0,
+      "elf_bytes": 3144,
+      "elf_sha256": "15127fc4e5ea3417539f9f247b5ffd52c85d3306b674ad854f7ebcbacc36e2c1",
+      "cu_min": 233,
+      "cu_max": 1285,
+      "cu_mean": 562.221
+    },
+    "mul_div_floor_rem": {
+      "passed": 1320,
+      "accepted": 1200,
+      "expected_rejections": {
+        "100": 120
+      },
+      "failed": 0,
+      "elf_bytes": 3192,
+      "elf_sha256": "4174303224bce4babd789daba0be7f3e42340841f1148d238a6d78a38c854d69",
+      "cu_min": 237,
+      "cu_max": 2182,
+      "cu_mean": 815.73
+    },
+    "widening_mul": {
+      "passed": 806,
+      "accepted": 806,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 19648,
+      "elf_sha256": "eacece630a196cf50a74d569777e6cc35548da79c936a02023014a1b0073ed64",
+      "cu_min": 10517,
+      "cu_max": 16156,
+      "cu_mean": 12399.567
+    },
+    "u256_add": {
+      "passed": 934,
+      "accepted": 831,
+      "expected_rejections": {
+        "101": 103
+      },
+      "failed": 0,
+      "elf_bytes": 3136,
+      "elf_sha256": "b9c4b54596052d8d4fe8177c2e20e490d15425899983d460a89ddf245cc7bf13",
+      "cu_min": 325,
+      "cu_max": 325,
+      "cu_mean": 325
+    },
+    "u256_sub": {
+      "passed": 934,
+      "accepted": 481,
+      "expected_rejections": {
+        "102": 453
+      },
+      "failed": 0,
+      "elf_bytes": 3808,
+      "elf_sha256": "1eb3b740d60547895956da14d64c08751062502f5e89c266891b4c69cec8fddc",
+      "cu_min": 337,
+      "cu_max": 351,
+      "cu_mean": 340.717
+    },
+    "u256_cmp": {
+      "passed": 934,
+      "accepted": 934,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 768,
+      "elf_sha256": "424d22263fd271b4b300e28c13e72956144b904a2b76925498e167a125716f59",
+      "cu_min": 48,
+      "cu_max": 57,
+      "cu_mean": 53.319
+    },
+    "u256_widening_mul": {
+      "passed": 934,
+      "accepted": 934,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 17216,
+      "elf_sha256": "c92cb8354abe42bb969e258b921ae4201c75a39077792b7c77bbf81d70647853",
+      "cu_min": 1651,
+      "cu_max": 1971,
+      "cu_mean": 1772.113
+    },
+    "widening_mul_radix32": {
+      "passed": 406,
+      "accepted": 406,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 5256,
+      "elf_sha256": "d39115d39fba887d232c4ec4cfc887b64c87c503f8a0a7905dc69415dc276bd9",
+      "cu_min": 504,
+      "cu_max": 584,
+      "cu_mean": 546.167
+    },
+    "u256_div_u64": {
+      "passed": 430,
+      "accepted": 402,
+      "expected_rejections": {
+        "100": 28
+      },
+      "failed": 0,
+      "elf_bytes": 11800,
+      "elf_sha256": "1a94cd36f00b286c39e6db06258f41aee24a490b5f37b9283c4edd88e591fd3e",
+      "cu_min": 874,
+      "cu_max": 6682,
+      "cu_mean": 3177.483
+    },
+    "u512_div_u64": {
+      "passed": 670,
+      "accepted": 618,
+      "expected_rejections": {
+        "100": 52
+      },
+      "failed": 0,
+      "elf_bytes": 23152,
+      "elf_sha256": "8537bbbc0e62570d2c79c7c8678f0b1d3b72bd74803208a889cd7480af7ece1e",
+      "cu_min": 1717,
+      "cu_max": 15269,
+      "cu_mean": 5792.456
+    },
+    "u256_div_step": {
+      "passed": 653,
+      "accepted": 355,
+      "expected_rejections": {
+        "100": 6,
+        "103": 156,
+        "104": 136
+      },
+      "failed": 0,
+      "elf_bytes": 6616,
+      "elf_sha256": "93199f9b4fc979fdbb350b0633db5f77688ebd969a31a2ee7801a98eb1904cbd",
+      "cu_min": 455,
+      "cu_max": 628,
+      "cu_mean": 554.38
+    },
+    "u256_div_digit_normalized": {
+      "passed": 616,
+      "accepted": 536,
+      "expected_rejections": {
+        "100": 8,
+        "103": 19,
+        "104": 21,
+        "107": 32
+      },
+      "failed": 0,
+      "elf_bytes": 15072,
+      "elf_sha256": "1da81b820da265524c013b7793724420abc7f940511145f443d41f8d68075dff",
+      "cu_min": 787,
+      "cu_max": 1398,
+      "cu_mean": 918.828
+    },
+    "u512_div_u256_normalized": {
+      "passed": 95,
+      "accepted": 89,
+      "expected_rejections": {
+        "100": 1,
+        "107": 2,
+        "108": 3
+      },
+      "failed": 0,
+      "elf_bytes": 102136,
+      "elf_sha256": "103b94a3a07e54ea1612f1bec5985cd7092b2764956f6827138b3eceb182cbcb",
+      "cu_min": 4546,
+      "cu_max": 7073,
+      "cu_mean": 5570.663
+    },
+    "u512_div_u256": {
+      "passed": 126,
+      "accepted": 115,
+      "expected_rejections": {
+        "100": 1,
+        "108": 10
+      },
+      "failed": 0,
+      "elf_bytes": 114840,
+      "elf_sha256": "e1efb5e03e34401687766680e5ecd78eddd04f0928102de185b7ecbda2baa14c",
+      "cu_min": 5679,
+      "cu_max": 7973,
+      "cu_mean": 6286.913
+    },
+    "u256_mul_div_floor_rem": {
+      "passed": 115,
+      "accepted": 106,
+      "expected_rejections": {
+        "100": 1,
+        "108": 8
+      },
+      "failed": 0,
+      "elf_bytes": 129720,
+      "elf_sha256": "281401682ab64613309f1fc6040425645eab5f4edd8684279bc44d022e765fec",
+      "cu_min": 7263,
+      "cu_max": 10437,
+      "cu_mean": 8151.679
+    },
+    "u256_mul_div_ceil": {
+      "passed": 115,
+      "accepted": 105,
+      "expected_rejections": {
+        "100": 1,
+        "108": 8,
+        "109": 1
+      },
+      "failed": 0,
+      "elf_bytes": 130880,
+      "elf_sha256": "26f13891ab7c52396543befedac39b7923d1123d767f9edda5969cded425ac5d",
+      "cu_min": 7266,
+      "cu_max": 10564,
+      "cu_mean": 8261.886
+    },
+    "i256_add": {
+      "passed": 2969,
+      "accepted": 2687,
+      "expected_rejections": {
+        "110": 282
+      },
+      "failed": 0,
+      "elf_bytes": 3288,
+      "elf_sha256": "2f34c102988eda361158b364d5ce91d36ffc8dfa5342045901f3bf19c9029e34",
+      "cu_min": 339,
+      "cu_max": 341,
+      "cu_mean": 339.897
+    },
+    "i256_sub": {
+      "passed": 2969,
+      "accepted": 2686,
+      "expected_rejections": {
+        "110": 283
+      },
+      "failed": 0,
+      "elf_bytes": 3984,
+      "elf_sha256": "2ed92f6d09a102b90c579065dc649e0c34dd47c1ca462c61f228de22f60e88a8",
+      "cu_min": 355,
+      "cu_max": 372,
+      "cu_mean": 362.507
+    },
+    "i256_cmp": {
+      "passed": 2969,
+      "accepted": 2969,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 936,
+      "elf_sha256": "4036e19025db8bfc8c2c7b537436222e1bb172aa8a6dece058eb9be265931c4e",
+      "cu_min": 59,
+      "cu_max": 72,
+      "cu_mean": 66.45
+    },
+    "i256_abs_u256": {
+      "passed": 212,
+      "accepted": 212,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 2768,
+      "elf_sha256": "722c391fe0f838f4928db1799c544790ecf2840535e834a49077197e1091e8c1",
+      "cu_min": 134,
+      "cu_max": 280,
+      "cu_mean": 204.934
+    },
+    "i256_neg": {
+      "passed": 212,
+      "accepted": 211,
+      "expected_rejections": {
+        "110": 1
+      },
+      "failed": 0,
+      "elf_bytes": 2816,
+      "elf_sha256": "8767c70d3a10310de3236b1a92a0e88988f5afa80b33ea965af8aa244bea9731",
+      "cu_min": 278,
+      "cu_max": 284,
+      "cu_mean": 278.057
+    },
+    "floor_div_signed_conservative": {
+      "passed": 299,
+      "accepted": 281,
+      "expected_rejections": {
+        "100": 18
+      },
+      "failed": 0,
+      "elf_bytes": 118808,
+      "elf_sha256": "6a0008e8e877c90dd46e71e68f938a80f17d09b02ddb1b8062d841ec077ace26",
+      "cu_min": 5650,
+      "cu_max": 7173,
+      "cu_mean": 6111.577
+    },
+    "wide_signed_mul_div_floor": {
+      "passed": 287,
+      "accepted": 242,
+      "expected_rejections": {
+        "100": 20,
+        "110": 25
+      },
+      "failed": 0,
+      "elf_bytes": 133944,
+      "elf_sha256": "4545cce375dee01ffd5ae5f92b87fc79e251d3ea3d58a3209e1c5b989a003808",
+      "cu_min": 7306,
+      "cu_max": 9898,
+      "cu_mean": 7870.355
+    },
+    "trade_notional": {
+      "passed": 252,
+      "accepted": 228,
+      "expected_rejections": {
+        "120": 8,
+        "121": 16
+      },
+      "failed": 0,
+      "elf_bytes": 4088,
+      "elf_sha256": "6689295dbcd6cc40b215b9e9e95b6d0586c00c71bd9eb07f073646dad6754786",
+      "cu_min": 1794,
+      "cu_max": 1982,
+      "cu_mean": 1905.912
+    },
+    "risk_notional": {
+      "passed": 252,
+      "accepted": 228,
+      "expected_rejections": {
+        "120": 8,
+        "121": 16
+      },
+      "failed": 0,
+      "elf_bytes": 4104,
+      "elf_sha256": "54e2d4f1ebf45eac2a41312ef78841c5fa5de80b398ddcc52a9151145e43c89b",
+      "cu_min": 1796,
+      "cu_max": 1984,
+      "cu_mean": 1907.596
+    },
+    "effective_quantity": {
+      "passed": 621,
+      "accepted": 308,
+      "expected_rejections": {
+        "120": 49,
+        "122": 264
+      },
+      "failed": 0,
+      "elf_bytes": 4664,
+      "elf_sha256": "79ab8cf0196b32d64911a657e2c57f12f800d0a887a7cf10e158a8e8bdbb4167",
+      "cu_min": 1836,
+      "cu_max": 2766,
+      "cu_mean": 2257.591
+    },
+    "notional_margin": {
+      "passed": 320,
+      "accepted": 240,
+      "expected_rejections": {
+        "120": 28,
+        "121": 28,
+        "123": 24
+      },
+      "failed": 0,
+      "elf_bytes": 12816,
+      "elf_sha256": "d4c6f1a61acd41042b8d6be337692963fbc49a935b500656439b9fa3cfa5ea24",
+      "cu_min": 5465,
+      "cu_max": 5970,
+      "cu_mean": 5792.167
+    },
+    "funding_index_delta": {
+      "passed": 425,
+      "accepted": 374,
+      "expected_rejections": {
+        "103": 1,
+        "121": 1,
+        "122": 1,
+        "124": 48
+      },
+      "failed": 0,
+      "elf_bytes": 21952,
+      "elf_sha256": "9d89de871fc2726aed3b03a479aba7a0e1058c458a3e4b8e95847ae29c3e1ddf",
+      "cu_min": 3573,
+      "cu_max": 4271,
+      "cu_mean": 3915.703
+    },
+    "portfolio_valuation4": {
+      "passed": 184,
+      "accepted": 183,
+      "expected_rejections": {
+        "120": 1
+      },
+      "failed": 0,
+      "elf_bytes": 40296,
+      "elf_sha256": "331d65c43f812a6897320e50b6f601d72312df9f913a3eac7d5cfff818a4a4ed",
+      "cu_min": 9080,
+      "cu_max": 10416,
+      "cu_mean": 10068.563
+    },
+    "u128_mul_div_floor_rem": {
+      "passed": 265,
+      "accepted": 208,
+      "expected_rejections": {
+        "100": 1,
+        "108": 56
+      },
+      "failed": 0,
+      "elf_bytes": 39016,
+      "elf_sha256": "c2d54c60aba7f251bda0649a73c8fdbc2b8f5a59271f4cb244ca2a332891083c",
+      "cu_min": 2326,
+      "cu_max": 3199,
+      "cu_mean": 2536.505
+    },
+    "u128_mul_div_ceil": {
+      "passed": 265,
+      "accepted": 207,
+      "expected_rejections": {
+        "100": 1,
+        "108": 56,
+        "109": 1
+      },
+      "failed": 0,
+      "elf_bytes": 39624,
+      "elf_sha256": "97634a368e0ba49602c3cbf18c73469b922b7905cf09824b6679353651a4fb9f",
+      "cu_min": 2328,
+      "cu_max": 3265,
+      "cu_mean": 2585.3
+    },
+    "u128_i128_mul_div_floor": {
+      "passed": 270,
+      "accepted": 214,
+      "expected_rejections": {
+        "100": 1,
+        "110": 55
+      },
+      "failed": 0,
+      "elf_bytes": 41280,
+      "elf_sha256": "a25d7272907a98963506af42b78eed9e88b6d4c0ff5765cd03cdccdd0f9632f4",
+      "cu_min": 2340,
+      "cu_max": 3372,
+      "cu_mean": 2668.963
+    },
+    "state_funding_accrual": {
+      "passed": 220,
+      "accepted": 160,
+      "expected_rejections": {
+        "103": 1,
+        "110": 52,
+        "121": 2,
+        "122": 2,
+        "124": 1,
+        "130": 1,
+        "131": 1
+      },
+      "failed": 0,
+      "elf_bytes": 23408,
+      "elf_sha256": "000926fe789954f5254117b8e90cddfc54ff3cd9d9cec25f36053a75cd9bf9ce",
+      "cu_min": 2976,
+      "cu_max": 3434,
+      "cu_mean": 3186.019
+    },
+    "state_loss_carry": {
+      "passed": 248,
+      "accepted": 212,
+      "expected_rejections": {
+        "108": 33,
+        "130": 1,
+        "131": 1,
+        "132": 1
+      },
+      "failed": 0,
+      "elf_bytes": 42712,
+      "elf_sha256": "c4e41131352e6f39ba6b567eeb028d8f7cdbf9099339de0f74d5376a358228db",
+      "cu_min": 2755,
+      "cu_max": 3121,
+      "cu_mean": 2852.689
+    },
+    "state_portfolio_revalue4": {
+      "passed": 170,
+      "accepted": 161,
+      "expected_rejections": {
+        "103": 1,
+        "120": 2,
+        "121": 1,
+        "122": 2,
+        "123": 1,
+        "130": 2
+      },
+      "failed": 0,
+      "elf_bytes": 53472,
+      "elf_sha256": "fa1e567285eb605af3d3f4ffcf85cce84e50e88861b4fc446bb4204f41924ba1",
+      "cu_min": 12677,
+      "cu_max": 12939,
+      "cu_mean": 12816.845
+    },
+    "state_funding_leg_carry": {
+      "passed": 176,
+      "accepted": 161,
+      "expected_rejections": {
+        "110": 11,
+        "120": 2,
+        "122": 1,
+        "130": 1
+      },
+      "failed": 0,
+      "elf_bytes": 88056,
+      "elf_sha256": "447bf7e4e006e3af5fb6cb810dc1a22155c47db26311a3f461a0507d97d5b61c",
+      "cu_min": 7079,
+      "cu_max": 8463,
+      "cu_mean": 7493.963
+    }
+  },
+  "failures": []
+}

@@ -1,0 +1,90 @@
+{
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "seed": 20261226,
+  "requested_random_samples": 160,
+  "measurement": "local simulator instruction count, not actual SVM CU",
+  "kernels": {
+    "i256_add": {
+      "passed": 2969,
+      "accepted": 2687,
+      "expected_rejections": {
+        "110": 282
+      },
+      "elf_bytes": 3288,
+      "elf_sha256": "2f34c102988eda361158b364d5ce91d36ffc8dfa5342045901f3bf19c9029e34",
+      "accepted_local_steps_min": 339,
+      "accepted_local_steps_mean": 339.897,
+      "accepted_local_steps_max": 341
+    },
+    "i256_sub": {
+      "passed": 2969,
+      "accepted": 2686,
+      "expected_rejections": {
+        "110": 283
+      },
+      "elf_bytes": 3984,
+      "elf_sha256": "2ed92f6d09a102b90c579065dc649e0c34dd47c1ca462c61f228de22f60e88a8",
+      "accepted_local_steps_min": 355,
+      "accepted_local_steps_mean": 362.507,
+      "accepted_local_steps_max": 372
+    },
+    "i256_cmp": {
+      "passed": 2969,
+      "accepted": 2969,
+      "expected_rejections": {},
+      "elf_bytes": 936,
+      "elf_sha256": "4036e19025db8bfc8c2c7b537436222e1bb172aa8a6dece058eb9be265931c4e",
+      "accepted_local_steps_min": 59,
+      "accepted_local_steps_mean": 66.45,
+      "accepted_local_steps_max": 72
+    },
+    "i256_abs_u256": {
+      "passed": 212,
+      "accepted": 212,
+      "expected_rejections": {},
+      "elf_bytes": 2768,
+      "elf_sha256": "722c391fe0f838f4928db1799c544790ecf2840535e834a49077197e1091e8c1",
+      "accepted_local_steps_min": 134,
+      "accepted_local_steps_mean": 204.934,
+      "accepted_local_steps_max": 280
+    },
+    "i256_neg": {
+      "passed": 212,
+      "accepted": 211,
+      "expected_rejections": {
+        "110": 1
+      },
+      "elf_bytes": 2816,
+      "elf_sha256": "8767c70d3a10310de3236b1a92a0e88988f5afa80b33ea965af8aa244bea9731",
+      "accepted_local_steps_min": 278,
+      "accepted_local_steps_mean": 278.057,
+      "accepted_local_steps_max": 284
+    },
+    "floor_div_signed_conservative": {
+      "passed": 299,
+      "accepted": 281,
+      "expected_rejections": {
+        "100": 18
+      },
+      "elf_bytes": 118808,
+      "elf_sha256": "6a0008e8e877c90dd46e71e68f938a80f17d09b02ddb1b8062d841ec077ace26",
+      "accepted_local_steps_min": 5650,
+      "accepted_local_steps_mean": 6111.577,
+      "accepted_local_steps_max": 7173
+    },
+    "wide_signed_mul_div_floor": {
+      "passed": 287,
+      "accepted": 242,
+      "expected_rejections": {
+        "100": 20,
+        "110": 25
+      },
+      "elf_bytes": 133944,
+      "elf_sha256": "4545cce375dee01ffd5ae5f92b87fc79e251d3ea3d58a3209e1c5b989a003808",
+      "accepted_local_steps_min": 7306,
+      "accepted_local_steps_mean": 7870.355,
+      "accepted_local_steps_max": 9898
+    }
+  }
+}

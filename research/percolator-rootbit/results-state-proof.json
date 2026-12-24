@@ -1,0 +1,60 @@
+{
+  "z3_version": "4.13.3.0",
+  "scope": "mathematical state-carry lemmas; not IR/ELF/state-machine proof",
+  "lemmas": {
+    "sign_extension_128_to_192": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "dae610f0d91a85cc8678a05a6191d93557d9c5b6d6c96d3bc72e679d221aec28",
+      "proved": true
+    },
+    "sign_extension_final_width": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "baa80ceaa8eefcc260e7a8603580832f69e8e7efceb376e23496a0d51eeb8a2a",
+      "proved": true
+    },
+    "funding_base_fits_u128": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "a7dca69df2c522b962d6b69d02f7430b9bb1979a41d8acb159454e6a9ae7cb46",
+      "proved": true
+    },
+    "funding_update_fits_signed192": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "e21f22e92c529008ff176b743e372af7e2d66479cdfd86d8dc8986ffcecc216a",
+      "proved": true
+    },
+    "loss_numerator_fits_u256": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "16fdb707401bf06a558a6fb940e9f64040be7bc8587189d7da9287a9a47a8ef8",
+      "proved": true
+    },
+    "loss_remainder_partition_identity": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "9675d2d14354a7878b92c11104be6eef2fb5e2fe261b193b4077db6f2304b121",
+      "proved": true
+    },
+    "funding_residual_nonnegative": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "726583c557fd93ac98270c1c3c1a9c6a23ca0ffb3377b8b2b81bf42fb738ec31",
+      "proved": true
+    },
+    "funding_exact_divisible_partition": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "6bd88f504af03cff37602f912faf118c052af2d115972a31a4d70b9910221618",
+      "proved": true
+    },
+    "effective_quantity_narrow_bound": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "d4213533e3d6933e6cd25d574fae7bccab092ed2dac8d367742a1cf98480abaf",
+      "proved": true
+    }
+  }
+}

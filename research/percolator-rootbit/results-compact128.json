@@ -1,0 +1,76 @@
+{
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "seed": 20261228,
+  "requested_random_samples": 160,
+  "requested_paired_samples": 12,
+  "measurement": "local simulator instruction count, not actual SVM CU",
+  "kernels": {
+    "u128_mul_div_floor_rem": {
+      "passed": 265,
+      "accepted": 208,
+      "expected_rejections": {
+        "100": 1,
+        "108": 56
+      },
+      "elf_bytes": 39016,
+      "elf_sha256": "c2d54c60aba7f251bda0649a73c8fdbc2b8f5a59271f4cb244ca2a332891083c",
+      "accepted_local_steps_min": 2326,
+      "accepted_local_steps_mean": 2536.505,
+      "accepted_local_steps_max": 3199
+    },
+    "u128_mul_div_ceil": {
+      "passed": 265,
+      "accepted": 207,
+      "expected_rejections": {
+        "100": 1,
+        "108": 56,
+        "109": 1
+      },
+      "elf_bytes": 39624,
+      "elf_sha256": "97634a368e0ba49602c3cbf18c73469b922b7905cf09824b6679353651a4fb9f",
+      "accepted_local_steps_min": 2328,
+      "accepted_local_steps_mean": 2585.3,
+      "accepted_local_steps_max": 3265
+    },
+    "u128_i128_mul_div_floor": {
+      "passed": 270,
+      "accepted": 214,
+      "expected_rejections": {
+        "100": 1,
+        "110": 55
+      },
+      "elf_bytes": 41280,
+      "elf_sha256": "a25d7272907a98963506af42b78eed9e88b6d4c0ff5765cd03cdccdd0f9632f4",
+      "accepted_local_steps_min": 2340,
+      "accepted_local_steps_mean": 2668.963,
+      "accepted_local_steps_max": 3372
+    }
+  },
+  "paired": {
+    "u128_mul_div_floor_rem": {
+      "wide_kernel": "u256_mul_div_floor_rem",
+      "passed": 12,
+      "compact_elf_bytes": 39016,
+      "wide_elf_bytes": 129720,
+      "compact_mean_steps": 2590.583,
+      "wide_mean_steps": 7672.333
+    },
+    "u128_mul_div_ceil": {
+      "wide_kernel": "u256_mul_div_ceil",
+      "passed": 12,
+      "compact_elf_bytes": 39624,
+      "wide_elf_bytes": 130880,
+      "compact_mean_steps": 2629.667,
+      "wide_mean_steps": 7753
+    },
+    "u128_i128_mul_div_floor": {
+      "wide_kernel": "wide_signed_mul_div_floor",
+      "passed": 12,
+      "compact_elf_bytes": 41280,
+      "wide_elf_bytes": 133944,
+      "compact_mean_steps": 2669.083,
+      "wide_mean_steps": 7825.167
+    }
+  }
+}

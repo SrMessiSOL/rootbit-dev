@@ -1,0 +1,102 @@
+{
+  "z3_version": "4.13.3.0",
+  "scope": "SMT mathematical lemmas, not Rootbit IR/ELF or protocol proof",
+  "lemmas": {
+    "checked_signed_addition": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "c886a4ef461c0fb4c6c61cea594cfa60bbec598286a84a07a4487bcbe24807c5",
+      "proved": true
+    },
+    "checked_signed_subtraction": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "f68a4695e839ab9b194ec136871985b8a2b7b8a652d15d5785568b04b80a6895",
+      "proved": true
+    },
+    "signed_comparison": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "91200e8adc713f1f5f7b36e046332f007975f35f3b543953ce4cc755ba252d79",
+      "proved": true
+    },
+    "signed_abs_including_min": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "4253d6ff3156df3d646e8ef1e175d8f3d18535a262f4ea346fa2e95739b6708f",
+      "proved": true
+    },
+    "checked_negation_except_min": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "05e7bedc71b8fcf0c9a4e65b88337da91307ca4aabef80136fa6d1a5398ec46d",
+      "proved": true
+    },
+    "radix32_add_carry": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "a07d3b2c0783600e644f21cd2132a31a54a148b119474d339c77102a6a02e77e",
+      "proved": true
+    },
+    "radix32_subtract_borrow": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "55a0dda3c7123b4e9d235651b641c6818c20295d083e6e7b23bf5fff5ca290bb",
+      "proved": true
+    },
+    "radix32_negation_digit": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "756ae57fa6c94eec087557a4c7b9ccf9445fa3a76fa17b05826cd55612f8ca9a",
+      "proved": true
+    },
+    "radix32_product_fits_u64": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "547b7f3c6b54fc824f9ddb69176f7393e03b4fa73dc244275a4749d107009068",
+      "proved": true
+    },
+    "radix32_product_split": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "a030a5949173c7da08a2d30d1f53e3e0eed8b68f67e2bb6226b2d267201ecddd",
+      "proved": true
+    },
+    "negative_floor_remainder": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "b0a0b7e8820fc7ac93a35421f7ef2af62ecbe1710d3b8f66ed5e434aa0084f3a",
+      "proved": true
+    },
+    "negative_floor_width": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "c2619244b8c5a9eccfbf4be8cc896079122afe6cc48190d8f37e1d2f05895633",
+      "proved": true
+    },
+    "positive_floor_width": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "c3e0694e7194d6000458d29fbf299764857bf975aaf0c8e0d80ae79c0a90fc3c",
+      "proved": true
+    },
+    "risk_notional_rounding": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "1d822a9405c4b509063eb7a4219603d865d645343ac0fe7511be2066e1ebeedf",
+      "proved": true
+    },
+    "funding_digit_division_fits": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "7dd775974ec044e2036057c9b1b7c52b94643de768c9b83c94dc383bc725bc74",
+      "proved": true
+    },
+    "funding_index_width": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "216aee45e3a44a8b6a055e05668df265097ef8f2c4ff811263ee773648290bed",
+      "proved": true
+    }
+  }
+}

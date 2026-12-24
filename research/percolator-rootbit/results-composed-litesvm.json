@@ -1,0 +1,41 @@
+{
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "seed": 20261231,
+  "scope": "host composition; fresh local unsigned LiteSVM call; actual returned writable bytes feed the next call",
+  "assets": 4,
+  "portfolios": 2,
+  "ticks_per_scenario": 4,
+  "passed": 3,
+  "kernel_calls": {
+    "state_funding_accrual": 48,
+    "state_funding_leg_carry": 96,
+    "state_loss_carry": 96,
+    "state_portfolio_revalue4": 24
+  },
+  "total_calls": 264,
+  "scenarios": [
+    {
+      "scenario": 0,
+      "state_sha256": "66bddbeca98cd8d2dfe2b3ea709b2d4f7f56f47953fd34f28722245da2378f89",
+      "reference_sha256": "66bddbeca98cd8d2dfe2b3ea709b2d4f7f56f47953fd34f28722245da2378f89"
+    },
+    {
+      "scenario": 1,
+      "state_sha256": "3e26b1357a08f84956b351b82fde9f143d1b9f3552f51bafad86f47d6bfa5fb3",
+      "reference_sha256": "3e26b1357a08f84956b351b82fde9f143d1b9f3552f51bafad86f47d6bfa5fb3"
+    },
+    {
+      "scenario": 2,
+      "state_sha256": "c6561990696e1f9f8139ceffa35d761c0baf68d4b7fa6b9f45f4d8a6545566ef",
+      "reference_sha256": "c6561990696e1f9f8139ceffa35d761c0baf68d4b7fa6b9f45f4d8a6545566ef"
+    }
+  ],
+  "runtime": "LiteSVM 0.18.1 (pinned Rootbit Playground WASM)",
+  "runtime_cu": {
+    "state_funding_accrual": 146243,
+    "state_funding_leg_carry": 703601,
+    "state_loss_carry": 271505,
+    "state_portfolio_revalue4": 296982
+  }
+}

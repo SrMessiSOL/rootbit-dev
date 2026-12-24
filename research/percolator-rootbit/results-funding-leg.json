@@ -1,0 +1,43 @@
+{
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "seed": 20261230,
+  "requested_random_samples": 100,
+  "requested_sequence_samples": 8,
+  "measurement": "local simulator instruction count, not actual SVM CU",
+  "layout": {
+    "bytes": 56,
+    "offsets": {
+      "version": 0,
+      "basis": 8,
+      "a_basis": 16,
+      "f_snap0": 24,
+      "f_snap1": 32,
+      "cumulative0": 40,
+      "cumulative1": 48
+    }
+  },
+  "kernels": {
+    "state_funding_leg_carry": {
+      "passed": 176,
+      "accepted": 161,
+      "expected_rejections": {
+        "110": 11,
+        "120": 2,
+        "122": 1,
+        "130": 1
+      },
+      "elf_bytes": 88056,
+      "elf_sha256": "447bf7e4e006e3af5fb6cb810dc1a22155c47db26311a3f461a0507d97d5b61c",
+      "accepted_local_steps_min": 7079,
+      "accepted_local_steps_mean": 7493.963,
+      "accepted_local_steps_max": 8463
+    }
+  },
+  "sequences": {
+    "passed": 8,
+    "invocations": 48,
+    "expected_rejections": 8,
+    "exact_divisibility_direct_equivalence": 4
+  }
+}

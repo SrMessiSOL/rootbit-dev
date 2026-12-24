@@ -1,0 +1,90 @@
+name: Pinned Rootbit arithmetic replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: SrMessiSOL/rootbit-dev
+          ref: 4238011c7e32a4922df309674d36c92acb06b314
+          path: compiler
+          persist-credentials: false
+      - name: Replay pinned arithmetic
+        run: |
+          python3 tools/gen_limbs.py --check
+          python3 tools/gen_signed.py --check
+          python3 tools/gen_risk.py --check
+          python3 tools/gen_compact128.py --check
+          python3 tools/gen_state.py --check
+          python3 tests/replay.py --compiler compiler > /tmp/percolator-rootbit-results.json
+          cat /tmp/percolator-rootbit-results.json
+          diff -u results.json /tmp/percolator-rootbit-results.json
+      - name: Wide arithmetic replay
+        run: |
+          python3 tests/replay_wide.py --compiler compiler --samples 150 --composition-samples 2 > /tmp/percolator-rootbit-wide.json
+          cat /tmp/percolator-rootbit-wide.json
+          diff -u results-wide.json /tmp/percolator-rootbit-wide.json
+      - name: Full checked multiply-divide replay
+        run: |
+          python3 tests/replay_full.py --compiler compiler --samples 80 --digit-samples 500 > /tmp/percolator-rootbit-full.json
+          cat /tmp/percolator-rootbit-full.json
+          diff -u results-full.json /tmp/percolator-rootbit-full.json
+      - name: Signed arithmetic replay
+        run: |
+          python3 tests/replay_signed.py --compiler compiler --samples 160 > /tmp/percolator-rootbit-signed.json
+          cat /tmp/percolator-rootbit-signed.json
+          diff -u results-signed.json /tmp/percolator-rootbit-signed.json
+      - name: Pure valuation replay
+        run: |
+          python3 tests/replay_risk.py --compiler compiler --samples 180 > /tmp/percolator-rootbit-risk.json
+          cat /tmp/percolator-rootbit-risk.json
+          diff -u results-risk.json /tmp/percolator-rootbit-risk.json
+      - name: Compact 128-bit replay
+        run: |
+          python3 tests/replay_compact128.py --compiler compiler --samples 160 --pair-samples 12 > /tmp/percolator-rootbit-compact.json
+          cat /tmp/percolator-rootbit-compact.json
+          diff -u results-compact128.json /tmp/percolator-rootbit-compact.json
+      - name: Stateful projection replay
+        run: |
+          python3 tests/replay_state.py --compiler compiler --samples 160 --sequence-samples 12 > /tmp/state.json
+          diff -u results-state.json /tmp/state.json
+          python3 tests/replay_funding_leg.py --compiler compiler --samples 100 --sequence-samples 8 > /tmp/funding-leg.json
+          diff -u results-funding-leg.json /tmp/funding-leg.json
+          python3 tests/replay_composed.py --compiler compiler --scenarios 3 --ticks 4 > /tmp/composed-state.json
+          diff -u results-composed-state.json /tmp/composed-state.json
+      - name: Mathematical lemmas
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libz3-4
+          python3 proofs/check_arithmetic.py
+          python3 proofs/check_state.py
+      - name: Rebuild and verify all ELF hashes
+        run: python3 tools/build_all.py --compiler compiler --output /tmp/percolator-elfs
+      - name: Actual pinned LiteSVM WASM replay
+        run: |
+          python3 tests/export_litesvm.py --compiler compiler --elfs /tmp/percolator-elfs --output /tmp/vm-all.jsonl
+          node tests/run_litesvm.cjs compiler/docs /tmp/percolator-elfs /tmp/percolator-elfs/manifest.json /tmp/vm-all.jsonl > /tmp/vm-all.json
+          diff -u results-litesvm.json /tmp/vm-all.json
+          python3 tests/export_litesvm.py --compiler compiler --elfs /tmp/percolator-elfs --output /tmp/vm-paired.jsonl --paired
+          node tests/run_litesvm.cjs compiler/docs /tmp/percolator-elfs /tmp/percolator-elfs/manifest.json /tmp/vm-paired.jsonl > /tmp/vm-paired.json
+          diff -u results-litesvm-paired.json /tmp/vm-paired.json
+          python3 tests/replay_composed.py --compiler compiler --scenarios 3 --ticks 4 --svm-dir compiler/docs --elfs /tmp/percolator-elfs > /tmp/vm-composed.json
+          diff -u results-composed-litesvm.json /tmp/vm-composed.json
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: aeyakovenko/percolator
+          ref: afdadecaf807ff6f39a7f752e35d0cc5b2042ae1
+          path: percolator-upstream
+          persist-credentials: false
+      - name: Independently compiled upstream Rust oracle
+        run: |
+          rustc --version
+          python3 tests/replay_upstream.py --compiler compiler --percolator-wide-math percolator-upstream/src/wide_math.rs

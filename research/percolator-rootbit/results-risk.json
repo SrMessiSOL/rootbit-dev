@@ -1,0 +1,89 @@
+{
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "seed": 20261227,
+  "requested_random_samples": 180,
+  "measurement": "local simulator instruction count, not actual SVM CU",
+  "kernels": {
+    "trade_notional": {
+      "passed": 252,
+      "accepted": 228,
+      "expected_rejections": {
+        "120": 8,
+        "121": 16
+      },
+      "elf_bytes": 4088,
+      "elf_sha256": "6689295dbcd6cc40b215b9e9e95b6d0586c00c71bd9eb07f073646dad6754786",
+      "accepted_local_steps_min": 1794,
+      "accepted_local_steps_mean": 1905.912,
+      "accepted_local_steps_max": 1982
+    },
+    "risk_notional": {
+      "passed": 252,
+      "accepted": 228,
+      "expected_rejections": {
+        "120": 8,
+        "121": 16
+      },
+      "elf_bytes": 4104,
+      "elf_sha256": "54e2d4f1ebf45eac2a41312ef78841c5fa5de80b398ddcc52a9151145e43c89b",
+      "accepted_local_steps_min": 1796,
+      "accepted_local_steps_mean": 1907.596,
+      "accepted_local_steps_max": 1984
+    },
+    "effective_quantity": {
+      "passed": 621,
+      "accepted": 308,
+      "expected_rejections": {
+        "120": 49,
+        "122": 264
+      },
+      "elf_bytes": 4664,
+      "elf_sha256": "79ab8cf0196b32d64911a657e2c57f12f800d0a887a7cf10e158a8e8bdbb4167",
+      "accepted_local_steps_min": 1836,
+      "accepted_local_steps_mean": 2257.591,
+      "accepted_local_steps_max": 2766
+    },
+    "notional_margin": {
+      "passed": 320,
+      "accepted": 240,
+      "expected_rejections": {
+        "120": 28,
+        "121": 28,
+        "123": 24
+      },
+      "elf_bytes": 12816,
+      "elf_sha256": "d4c6f1a61acd41042b8d6be337692963fbc49a935b500656439b9fa3cfa5ea24",
+      "accepted_local_steps_min": 5465,
+      "accepted_local_steps_mean": 5792.167,
+      "accepted_local_steps_max": 5970
+    },
+    "funding_index_delta": {
+      "passed": 425,
+      "accepted": 374,
+      "expected_rejections": {
+        "103": 1,
+        "121": 1,
+        "122": 1,
+        "124": 48
+      },
+      "elf_bytes": 21952,
+      "elf_sha256": "9d89de871fc2726aed3b03a479aba7a0e1058c458a3e4b8e95847ae29c3e1ddf",
+      "accepted_local_steps_min": 3573,
+      "accepted_local_steps_mean": 3915.703,
+      "accepted_local_steps_max": 4271
+    },
+    "portfolio_valuation4": {
+      "passed": 184,
+      "accepted": 183,
+      "expected_rejections": {
+        "120": 1
+      },
+      "elf_bytes": 40296,
+      "elf_sha256": "331d65c43f812a6897320e50b6f601d72312df9f913a3eac7d5cfff818a4a4ed",
+      "accepted_local_steps_min": 9080,
+      "accepted_local_steps_mean": 10068.563,
+      "accepted_local_steps_max": 10416
+    }
+  }
+}

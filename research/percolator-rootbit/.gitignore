@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.so
+compiler/
+percolator-upstream/
+artifacts/

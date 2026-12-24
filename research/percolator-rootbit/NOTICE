@@ -1,0 +1,9 @@
+Percolator Rootbit — independent research port
+Based on mathematical contracts documented in Anatoly Yakovenko's Percolator:
+https://github.com/aeyakovenko/percolator
+Pinned reference: afdadecaf807ff6f39a7f752e35d0cc5b2042ae1 (spec v16.9.1).
+Relevant source: src/wide_math.rs; specification sections 1, 6–8 and mathematical arithmetic helpers.
+The Rootbit programs and replay harness are independently written, modified
+implementations of these arithmetic operations with explicitly documented domains,
+research layouts, and failure semantics.
+Not an official Percolator release; no upstream endorsement implied.
