@@ -11,11 +11,11 @@ import sys
 import tempfile
 
 from . import __version__
-from .parser import inventory,parse,Unsupported,lex,balanced
+from .parser import inventory,parse,Unsupported,lex,balanced,inherent_methods
 from .typed_ir import Resolver,dependencies
 from .linker import bind_modules,module_items
 from .lower import lower,nwords
-from .types import encode,describe,Aggregate,EnumType,is_option,is_result,zero
+from .types import encode,describe,Aggregate,EnumType,is_option,is_result,is_array,zero
 from .reference import run,cases,percolator_math,percolator_cases,PERCO_NAMES
 
 DATA=Path(__file__).resolve().parent
@@ -76,6 +76,7 @@ def inspect(source,selected=None):
         report["nested_fn_tokens_not_analyzed"]+=nested;report["unclassified_top_level_tokens"]+=unclassified;report["files"].append(fileinfo)
         resolver=contexts[rel][0];production=resolver.production
         fileinfo["record_candidates"]=len(resolver.raw)
+        fileinfo["inherent_method_candidates"]=len(resolver.methods)
         fileinfo["enum_candidates"]=len(resolver.enums)
         fileinfo["pinned_production_profile"]=production
         fileinfo["module_imports"]={n:mod for n,(_,mod) in sorted(resolver.imports.items())}
@@ -181,13 +182,15 @@ def wire(program,case,sizes):
 def rust_tokens(t,v):
     if isinstance(t,Aggregate):
         return [p for (_,ft),x in zip(t.fields,v) for p in rust_tokens(ft,x)]
-    if t=="U256":return [str(v&((1<<128)-1)),str(v>>128)]
+    if t in ("U256","I256"):return [str(v&((1<<128)-1)),str((v>>128)&((1<<128)-1))]
     return [("true" if v else "false") if t=="bool" else str(v)]
 
 def rust_arg(t,i):
     if isinstance(t,EnumType):
         arms=", ".join(f"{k} => {t.name}::{v}" for k,v in enumerate(t.variants))
         return f'match p[{i}].parse::<usize>().unwrap() {{ {arms}, _ => panic!("bad enum input") }}',i+1
+    if t=="I256":
+        raw,j=rust_arg("U256",i);return "wide_math::I256::from_raw_u256("+raw+")",j
     if t=="U256":return f"wide_math::U256::new(p[{i}].parse::<u128>().unwrap(),p[{i+1}].parse::<u128>().unwrap())",i+2
     if isinstance(t,Aggregate):
         if is_option(t) or is_result(t):raise ValueError("variant input unsupported")
@@ -195,6 +198,7 @@ def rust_arg(t,i):
         for name,ft in t.fields:
             v,i=rust_arg(ft,i);xs.append((name,v))
         if t.name=="tuple":return "("+", ".join(v for _,v in xs)+("," if xs else "")+")",i
+        if is_array(t):return "["+", ".join(v for _,v in xs)+"]",i
         return t.name+" { "+", ".join(k+": "+v for k,v in xs)+" }",i
     return f"p[{i}].parse::<{t}>().unwrap()",i+1
 
@@ -204,7 +208,8 @@ def rust_result(t,expr):
         return [f"match {expr} {{ {arms} }}"]
     if isinstance(t,Aggregate):
         if is_option(t) or is_result(t):raise ValueError("variant nested result unsupported")
-        return [p for i,(name,ft) in enumerate(t.fields) for p in rust_result(ft,f"{expr}.{i if t.name=='tuple' else name}")]
+        return [p for i,(name,ft) in enumerate(t.fields) for p in rust_result(ft,f"{expr}[{i}]" if is_array(t) else f"{expr}.{i if t.name=='tuple' else name}")]
+    if t=="I256":return [f"i256_words({expr}).0.to_string()",f"i256_words({expr}).1.to_string()"]
     if t=="U256":return [f"{expr}.lo().to_string()",f"{expr}.hi().to_string()"]
     return [f"{expr}.to_string()"]
 
@@ -224,7 +229,7 @@ def rust_value_decls(t,source,seen):
     result=[]
     if isinstance(t,Aggregate):
         for _,ft in t.fields:result+=rust_value_decls(ft,source,seen)
-        if t.name=="tuple" or is_option(t) or is_result(t):return result
+        if t.name=="tuple" or is_array(t) or is_option(t) or is_result(t):return result
         kind="struct"
     elif isinstance(t,EnumType):kind="enum"
     else:return result
@@ -258,6 +263,10 @@ def rust_reference(joblist,translated,rustc):
             target="wide_math::"+name
         elif path.name=="v16.rs":
             source=path.read_text();fs={f.name:f for f in inventory(source)[0]}
+            if (name.startswith("active_bitmap_") or name in ("uncovered_loss_remains_with_open_risk","unattributed_loss_lock_after_pnl","liquidation_remaining_active_bitmap_after_close")) and "bitmap_alias" not in declared:
+                for line in source.splitlines():
+                    if line.startswith(("pub const V16_MAX_PORTFOLIO_ASSETS_N:","pub const V16_ACTIVE_BITMAP_WORDS:","pub type V16ActiveBitmap =")):prefix.append(line)
+                declared.add("bitmap_alias")
             for _,t in params:prefix+=rust_value_decls(t,source,declared)
             prefix+=rust_value_decls(ret,source,declared)
             if is_result(ret) and not v16_alias:
@@ -280,7 +289,10 @@ def rust_reference(joblist,translated,rustc):
                     if fn not in wide_fn_imports:prefix.append("use wide_math::"+fn+";");wide_fn_imports.add(fn)
                     continue
                 if dep in private_added:continue
-                if dep not in PERCO_NAMES or dep not in fs:raise ValueError("unmapped v16 reference dependency")
+                if dep=="V16Core::mul_div_ceil_u128_or_wide":
+                    methods,_,_=inherent_methods(source,{"V16Core"});method=methods[dep]
+                    prefix.append("struct V16Core; impl V16Core { "+source[method.start:method.end]+" }");private_added.add(dep);continue
+                if (dep not in PERCO_NAMES and dep!="active_bitmap_clear") or dep not in fs:raise ValueError("unmapped v16 reference dependency")
                 f=fs[dep];fragment=source[f.start:f.end]
                 if dep in translated and sha(fragment.encode())!=translated[dep][0]["source_slice_sha256"]:raise ValueError("reference slice mismatch")
                 prefix.append(fragment);private_added.add(dep)
@@ -291,6 +303,8 @@ def rust_reference(joblist,translated,rustc):
             a,i=rust_arg(t,i);expr.append(a)
         output=rust_output(ret)
         arms.append(f'\"{name}\" => std::panic::catch_unwind(|| {{let value={target}({", ".join(expr)}); {output}}}),')
+    if wide_added and any("i256_words(" in arm for arm in arms):
+        prefix.append("fn i256_words(v: wide_math::I256) -> (u128,u128) { if v == wide_math::I256::MIN { return (0,1u128<<127); } let a=v.abs_u256(); if v.is_negative() { let (lo,c)=(!a.lo()).overflowing_add(1); (lo,(!a.hi()).wrapping_add(c as u128)) } else { (a.lo(),a.hi()) } }")
     harness="\n".join(prefix)+'\nuse std::io::{self, BufRead};\nfn main(){std::panic::set_hook(Box::new(|_| {}));for l in io::stdin().lock().lines(){let l=l.unwrap();let p:Vec<&str>=l.split_whitespace().collect();let r=match p[0]{\n'+"\n".join(arms)+'\n_=>panic!("unknown operation"),};match r {Ok(x)=>println!("ok {}",x),Err(_)=>println!("panic")}}}'
     with tempfile.TemporaryDirectory() as temp:
         src=Path(temp)/"oracle.rs";exe=Path(temp)/"oracle";src.write_text(harness)

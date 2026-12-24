@@ -1,0 +1,781 @@
+{
+  "runtime": "LiteSVM 0.18.1 (pinned Rootbit Playground WASM)",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "wasm_sha256": "b3a9c3a8c4afa499d354e66941b73e50e96960ecfea9bbcc204cc688d9b76e78",
+  "js_sha256": "f89c11b0c1f4513a5ecc2758683e77e2bb1c45e6c4a3a2955f9d47f383a86211",
+  "fixture_sha256": "32a42df6f40718f8296e164201ae1476f19bfbdaa900e548f1a2ddcc37556f79",
+  "scope": "fresh local unsigned transaction per fixture; exact writable output bytes or custom rejection; rejection post-state not exposed",
+  "total": 8685,
+  "passed": 8685,
+  "failed": 0,
+  "suites": {
+    "rootbit-port": {
+      "passed": 8685,
+      "failed": 0
+    }
+  },
+  "kernels": {
+    "backing_domain_fee_split_for_lien_delta_num_e6d5c5ee": {
+      "passed": 170,
+      "accepted": 170,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 65720,
+      "elf_sha256": "8be1f87731fe495ccf28b40a1bc6cce074697040a7c8e741e6a8eaa751a0a595",
+      "cu_min": 325,
+      "cu_max": 3828,
+      "cu_mean": 1548.771
+    },
+    "apply_backing_utilization_fee_charge_71f108ba": {
+      "passed": 203,
+      "accepted": 203,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 13104,
+      "elf_sha256": "1e66e2d3cda2505426348a8e4e49c04b06c7d522b9395016f44e7e257f90672d",
+      "cu_min": 443,
+      "cu_max": 972,
+      "cu_mean": 690.473
+    },
+    "v16_domain_count_for_market_slots_06fe799f": {
+      "passed": 59,
+      "accepted": 59,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 1880,
+      "elf_sha256": "f200b5c35f8ee42ee68dc8f9c59b9544ad5e5e0457398aa76f558db479256797",
+      "cu_min": 192,
+      "cu_max": 192,
+      "cu_mean": 192
+    },
+    "v16_domain_pair_for_asset_index_dde9a940": {
+      "passed": 61,
+      "accepted": 61,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 3520,
+      "elf_sha256": "14823bac4e47959408d405f81678162dd0fc2fa2217ed87ab3978d3da133905c",
+      "cu_min": 239,
+      "cu_max": 333,
+      "cu_mean": 285.23
+    },
+    "active_bitmap_is_empty_6d6cca48": {
+      "passed": 61,
+      "accepted": 61,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 1448,
+      "elf_sha256": "29cea17d8c845449fc130d03d7764f0e1758b32479167e5e93296eb77088ae7d",
+      "cu_min": 114,
+      "cu_max": 117,
+      "cu_mean": 116.82
+    },
+    "active_bitmap_get_d1882d03": {
+      "passed": 202,
+      "accepted": 202,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 3792,
+      "elf_sha256": "21e608b47c1d77c0ddb00be56b27de90a1d5a988153054a7d802c6d8ecbcbb31",
+      "cu_min": 67,
+      "cu_max": 357,
+      "cu_mean": 191.307
+    },
+    "active_bitmap_with_cleared_7fb0e3ca": {
+      "passed": 184,
+      "accepted": 184,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 4896,
+      "elf_sha256": "a18ff25a1667c58f03a14a183e0f8b9f57c8a69e6b872140ba6e57dead7a4fbb",
+      "cu_min": 129,
+      "cu_max": 456,
+      "cu_mean": 256.217
+    },
+    "liquidation_remaining_active_bitmap_after_close_9c5a8835": {
+      "passed": 245,
+      "accepted": 245,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 6232,
+      "elf_sha256": "effc0b5e830d75dcd7cf7b5dbcb7ce07192308188b982fc0908f55a12151e049",
+      "cu_min": 186,
+      "cu_max": 572,
+      "cu_mean": 265.922
+    },
+    "liquidation_uncovered_loss_after_principal_dbf551f2": {
+      "passed": 135,
+      "accepted": 135,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 3968,
+      "elf_sha256": "126fda10422423ed0e7a4121df296010145680970e9b15dfc9e7bde01d1109ee",
+      "cu_min": 160,
+      "cu_max": 385,
+      "cu_mean": 279.881
+    },
+    "uncovered_loss_remains_with_open_risk_7ec473eb": {
+      "passed": 155,
+      "accepted": 155,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 5208,
+      "elf_sha256": "b9254794134e209b85b0f17bf4e259bc6f121dea3680a3ba5bd25063dca09d67",
+      "cu_min": 173,
+      "cu_max": 485,
+      "cu_mean": 291.774
+    },
+    "unattributed_loss_lock_after_pnl_3ba2be17": {
+      "passed": 124,
+      "accepted": 124,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 9704,
+      "elf_sha256": "0924112b62489c2830ae1e9ec51ba39fb3d97c2954e86b8cbc979e5bc7966c16",
+      "cu_min": 93,
+      "cu_max": 1130,
+      "cu_mean": 383.113
+    },
+    "liquidation_risk_notional_ceil_3bfc7a2a": {
+      "passed": 121,
+      "accepted": 121,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 8840,
+      "elf_sha256": "f999feb2fbf77f1fe99c60939ede343670154ad50e8a2993b116624cd0937837",
+      "cu_min": 158,
+      "cu_max": 842,
+      "cu_mean": 303.314
+    },
+    "active_bitmap_count_ones_1d4eeb7e": {
+      "passed": 61,
+      "accepted": 61,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 8744,
+      "elf_sha256": "e3702e2b8f1763e80e5f2db4d4732486956bff047f9d34123484d8a3b4475cba",
+      "cu_min": 1034,
+      "cu_max": 1034,
+      "cu_mean": 1034
+    },
+    "risk_notional_ceil_8a376bbc": {
+      "passed": 121,
+      "accepted": 121,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 19656,
+      "elf_sha256": "9f09b347182eaa4dc6b57e6a996002e911259c895d0834bca4687a7acf5a7e99",
+      "cu_min": 158,
+      "cu_max": 1715,
+      "cu_mean": 1048.81
+    },
+    "trade_account_requires_initial_margin_e5dda539": {
+      "passed": 135,
+      "accepted": 135,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 3344,
+      "elf_sha256": "f93ae874648bb568f329412f75660f8fb49f718cca5414bedba1e08a135e8040",
+      "cu_min": 157,
+      "cu_max": 343,
+      "cu_mean": 251.089
+    },
+    "trade_preflight_risk_gate_9b0c2004": {
+      "passed": 16,
+      "accepted": 16,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 952,
+      "elf_sha256": "af181654c7479703ef53e9cb342b0b19e592ceb151dc788d77d5f3646b0abe99",
+      "cu_min": 61,
+      "cu_max": 80,
+      "cu_mean": 66.938
+    },
+    "asset_risk_increase_gate_f7e9f4c3": {
+      "passed": 54,
+      "accepted": 54,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 1288,
+      "elf_sha256": "26af5e5677b7e4a0cf647f5f585867e4fca52894793ca89de16254db9f192510",
+      "cu_min": 83,
+      "cu_max": 103,
+      "cu_mean": 85.13
+    },
+    "margin_requirement_37816b69": {
+      "passed": 153,
+      "accepted": 153,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 21712,
+      "elf_sha256": "031b70d879f7650dd9521339f0ed1fbe301b23ece081eded7d823436cf607eed",
+      "cu_min": 180,
+      "cu_max": 1854,
+      "cu_mean": 1056.824
+    },
+    "trade_notional_floor_f266e19b": {
+      "passed": 121,
+      "accepted": 121,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 13960,
+      "elf_sha256": "9daca76ba04ad880e8c9617a1629931e22128acabc86ada4f783f8def50e0f9d",
+      "cu_min": 158,
+      "cu_max": 1345,
+      "cu_mean": 855.182
+    },
+    "trade_fee_notional_ceil_0e283ff6": {
+      "passed": 121,
+      "accepted": 121,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 20704,
+      "elf_sha256": "64d689aa09568ece24ea2ce2518045025177ae12cb48c0a099961f2732d4f7c4",
+      "cu_min": 168,
+      "cu_max": 1789,
+      "cu_mean": 1071.438
+    },
+    "checked_fee_bps_b691a654": {
+      "passed": 120,
+      "accepted": 120,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 19928,
+      "elf_sha256": "cb80d8bd111f950fe037883e7b6be160535ea9ed040b9ba4e50e330767391da1",
+      "cu_min": 168,
+      "cu_max": 1741,
+      "cu_mean": 1046.625
+    },
+    "liquidation_fee_for_close_3875be0b": {
+      "passed": 185,
+      "accepted": 185,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 11776,
+      "elf_sha256": "fadaf30fee81ca05d1f75cbd3c48dfc91add3e27e895ef642e67010f8542cdf1",
+      "cu_min": 213,
+      "cu_max": 1104,
+      "cu_mean": 548.541
+    },
+    "liquidation_fee_from_raw_fee_d6f45d74": {
+      "passed": 169,
+      "accepted": 169,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 4160,
+      "elf_sha256": "3ac70a71cd982eabc00704f9db6ca974cf0bbe122e3fa954e668238cb9cdc6cc",
+      "cu_min": 239,
+      "cu_max": 379,
+      "cu_mean": 303.888
+    },
+    "add_non_min_i128_470ff715": {
+      "passed": 135,
+      "accepted": 135,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 3984,
+      "elf_sha256": "df317aa0f61961726583072692e96466810adcc71903479dae3077d7cc71b965",
+      "cu_min": 269,
+      "cu_max": 358,
+      "cu_mean": 335.844
+    },
+    "adjust_u128_bea1daf8": {
+      "passed": 156,
+      "accepted": 156,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 6792,
+      "elf_sha256": "7afd91eb533edb2608ea19c4091638918136b7bf880c5eb3801e62e413fff398",
+      "cu_min": 399,
+      "cu_max": 436,
+      "cu_mean": 415.654
+    },
+    "encode_bool_eea04d06": {
+      "passed": 2,
+      "accepted": 2,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 552,
+      "elf_sha256": "9566b3fef33cb83260403801fa87799656493548cc4d2df311a4092057334f5f",
+      "cu_min": 37,
+      "cu_max": 38,
+      "cu_mean": 37.5
+    },
+    "decode_bool_47b46316": {
+      "passed": 256,
+      "accepted": 256,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 1304,
+      "elf_sha256": "a9cf8a4315909ee90d8a74087b65903c8040e985e890eff48db849c50d07f548",
+      "cu_min": 81,
+      "cu_max": 93,
+      "cu_mean": 89.977
+    },
+    "encode_side_eaef9c46": {
+      "passed": 2,
+      "accepted": 2,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 680,
+      "elf_sha256": "62cf6ec62a3b52e18553e3db8f77f924608d3c08af3bb8b43ca493f97db08603",
+      "cu_min": 48,
+      "cu_max": 49,
+      "cu_mean": 48.5
+    },
+    "decode_side_9ef116e2": {
+      "passed": 256,
+      "accepted": 256,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 1304,
+      "elf_sha256": "a9cf8a4315909ee90d8a74087b65903c8040e985e890eff48db849c50d07f548",
+      "cu_min": 81,
+      "cu_max": 93,
+      "cu_mean": 89.977
+    },
+    "encode_side_mode_3c46b31e": {
+      "passed": 3,
+      "accepted": 3,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 840,
+      "elf_sha256": "f9e021f3222acaf5bbe6cb3629b96292f2d25813c077bba2fefbc0714a5bb7a9",
+      "cu_min": 49,
+      "cu_max": 61,
+      "cu_mean": 56.667
+    },
+    "decode_side_mode_29ad922b": {
+      "passed": 256,
+      "accepted": 256,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 1576,
+      "elf_sha256": "92371d1f6afd1c76a7d15f3908e30dc2aed95503c649d51c5db06789e97d50b6",
+      "cu_min": 81,
+      "cu_max": 105,
+      "cu_mean": 101.895
+    },
+    "encode_asset_lifecycle_48dd097b": {
+      "passed": 6,
+      "accepted": 6,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 1320,
+      "elf_sha256": "37a687e17e4b7aed77b8bb60560896c4fceaf8be2455ac40bb0ab944ac046509",
+      "cu_min": 49,
+      "cu_max": 97,
+      "cu_mean": 76.833
+    },
+    "decode_asset_lifecycle_5841032e": {
+      "passed": 256,
+      "accepted": 256,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 2392,
+      "elf_sha256": "aff5a3a7d99b60a521ef190bd92ed157bab1f16b16cce4102689c94e521c0532",
+      "cu_min": 81,
+      "cu_max": 141,
+      "cu_mean": 137.367
+    },
+    "encode_market_mode_a1f336bf": {
+      "passed": 3,
+      "accepted": 3,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 840,
+      "elf_sha256": "f9e021f3222acaf5bbe6cb3629b96292f2d25813c077bba2fefbc0714a5bb7a9",
+      "cu_min": 49,
+      "cu_max": 61,
+      "cu_mean": 56.667
+    },
+    "decode_market_mode_cc44e441": {
+      "passed": 256,
+      "accepted": 256,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 1576,
+      "elf_sha256": "92371d1f6afd1c76a7d15f3908e30dc2aed95503c649d51c5db06789e97d50b6",
+      "cu_min": 81,
+      "cu_max": 105,
+      "cu_mean": 101.895
+    },
+    "encode_backing_bucket_status_d1c725f8": {
+      "passed": 4,
+      "accepted": 4,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 1000,
+      "elf_sha256": "b355bed2d94cb31be347fdc15a0eb0d9a9ac92a4e54239f9348f3af7d4623b39",
+      "cu_min": 49,
+      "cu_max": 73,
+      "cu_mean": 63.75
+    },
+    "decode_backing_bucket_status_51f80a8d": {
+      "passed": 256,
+      "accepted": 256,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 1848,
+      "elf_sha256": "82552822d6c1bdddba7f1095e5a3a7d7d5709eabc4249899fc1f1c50d1d8a18d",
+      "cu_min": 81,
+      "cu_max": 117,
+      "cu_mean": 113.766
+    },
+    "encode_recovery_reason_175b4376": {
+      "passed": 8,
+      "accepted": 8,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 1640,
+      "elf_sha256": "68eee72c000a69a4c6f2496346df43e7f183742d5f41fdc2149d02e8e7113a1b",
+      "cu_min": 49,
+      "cu_max": 121,
+      "cu_mean": 89.375
+    },
+    "decode_recovery_reason_4988b592": {
+      "passed": 256,
+      "accepted": 256,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 2936,
+      "elf_sha256": "3fef110e0bb5fdb2fb6c1ed41b153b83f7623eb0788aa7bd9b2fe38bdff04183",
+      "cu_min": 81,
+      "cu_max": 165,
+      "cu_mean": 160.781
+    },
+    "validate_basis_or_zero_22e8a58c": {
+      "passed": 67,
+      "accepted": 67,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 3896,
+      "elf_sha256": "6c59efa3d9d3b0d608bfd0f9137930f5a98f3cea78bc9b13d8d0f310e039cc64",
+      "cu_min": 99,
+      "cu_max": 351,
+      "cu_mean": 291.597
+    },
+    "signed_position_13ef74d2": {
+      "passed": 109,
+      "accepted": 107,
+      "expected_rejections": {
+        "201": 2
+      },
+      "failed": 0,
+      "elf_bytes": 6016,
+      "elf_sha256": "87cb1351585e3f2647458f4c01636801bea055afb9b55da3fff8fbb2ad659de2",
+      "cu_min": 292,
+      "cu_max": 506,
+      "cu_mean": 347.645
+    },
+    "opposite_side_97abe446": {
+      "passed": 2,
+      "accepted": 2,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 680,
+      "elf_sha256": "75bfb0ac781e519af660246e3006d1e8fd39d18e94f1ddac738e49ab47005cde",
+      "cu_min": 48,
+      "cu_max": 49,
+      "cu_mean": 48.5
+    },
+    "fraction_ge_6a90ad3b": {
+      "passed": 182,
+      "accepted": 182,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 32896,
+      "elf_sha256": "666965920bbdb41b7e84272bec46d8d1dd987018e5166496a8cd367da1339238",
+      "cu_min": 171,
+      "cu_max": 3544,
+      "cu_mean": 2518.885
+    },
+    "validate_non_min_i128_d84c0cdc": {
+      "passed": 63,
+      "accepted": 63,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 1352,
+      "elf_sha256": "12faf1d3d7a53efa6f9708311fdf37638fd137529bdda61f7ba80b6d9f84935c",
+      "cu_min": 96,
+      "cu_max": 102,
+      "cu_mean": 101.222
+    },
+    "validate_fee_credits_9529a3df": {
+      "passed": 63,
+      "accepted": 63,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 2080,
+      "elf_sha256": "6dc525b94d9ba53aa29c71dd07a7ba54dfce7abb1be54da0566fffd0683c5de5",
+      "cu_min": 113,
+      "cu_max": 155,
+      "cu_mean": 151.968
+    },
+    "validate_basis_c6fddbd2": {
+      "passed": 67,
+      "accepted": 67,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 3256,
+      "elf_sha256": "df8dfbee396a11c58d85fef4dccb4cd50055b80765256d7c9eb19aca3a6260c0",
+      "cu_min": 111,
+      "cu_max": 299,
+      "cu_mean": 243.746
+    },
+    "same_side_risk_reduction_or_flat_obligation_c0a99fc1": {
+      "passed": 135,
+      "accepted": 135,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 7576,
+      "elf_sha256": "8204c1cb0e599b2b2c9022e9f8b10ed18564f1be2bf90c35d412f6cefca6925c",
+      "cu_min": 112,
+      "cu_max": 725,
+      "cu_mean": 488.77
+    },
+    "pending_domain_loss_barrier_blocks_position_change_fb047ae3": {
+      "passed": 133,
+      "accepted": 133,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 7656,
+      "elf_sha256": "4b871bd8c68a63035d9d0a522b06667901dea0ab90e047fce957e286b942dbd5",
+      "cu_min": 81,
+      "cu_max": 730,
+      "cu_mean": 296.038
+    },
+    "social_loss_book_split_ad4cb0d8": {
+      "passed": 160,
+      "accepted": 160,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 43056,
+      "elf_sha256": "59a24f33c84e5a03591ebdc4619d46896b156ddc6944b41bfe140dae2785bb13",
+      "cu_min": 243,
+      "cu_max": 2898,
+      "cu_mean": 1309.144
+    },
+    "loss_weight_for_basis_aea68f5e": {
+      "passed": 137,
+      "accepted": 137,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 122432,
+      "elf_sha256": "0007bcdf533b5d1839832fe9a70c4d63f158eea51184b0cfbef8fef6496031ac",
+      "cu_min": 163,
+      "cu_max": 6895,
+      "cu_mean": 6198.766
+    },
+    "div_rem_u256_56ef1c06": {
+      "passed": 146,
+      "accepted": 133,
+      "expected_rejections": {
+        "100": 13
+      },
+      "failed": 0,
+      "elf_bytes": 115376,
+      "elf_sha256": "a938a519ce84c825a3573a67a5f9f7306b84c07a0ab0813865a17b49b11856c1",
+      "cu_min": 5890,
+      "cu_max": 6200,
+      "cu_mean": 6013.008
+    },
+    "floor_div_signed_conservative_a14a920a": {
+      "passed": 126,
+      "accepted": 116,
+      "expected_rejections": {
+        "200": 9,
+        "201": 1
+      },
+      "failed": 0,
+      "elf_bytes": 240128,
+      "elf_sha256": "545092af94935eefac82822d3b8abc68e52e9bb521537ac871792d532fdd88e3",
+      "cu_min": 295,
+      "cu_max": 6928,
+      "cu_mean": 5901.828
+    },
+    "floor_div_signed_conservative_i128_a4b357e6": {
+      "passed": 135,
+      "accepted": 125,
+      "expected_rejections": {
+        "200": 10
+      },
+      "failed": 0,
+      "elf_bytes": 75104,
+      "elf_sha256": "0759f5f72d2ce202dccd74282ea8cd675830d9a12c487ac26b5764e8992cf5e0",
+      "cu_min": 169,
+      "cu_max": 2596,
+      "cu_mean": 2220.192
+    },
+    "ceil_div_positive_checked_0535af06": {
+      "passed": 146,
+      "accepted": 133,
+      "expected_rejections": {
+        "200": 13
+      },
+      "failed": 0,
+      "elf_bytes": 118128,
+      "elf_sha256": "92a9b64f27f1669c4927ae89083f8bc90661d855c78a641965e9f66a1995b126",
+      "cu_min": 6039,
+      "cu_max": 6461,
+      "cu_mean": 6208.218
+    },
+    "mul_div_floor_u256_19f43739": {
+      "passed": 192,
+      "accepted": 151,
+      "expected_rejections": {
+        "200": 28,
+        "201": 13
+      },
+      "failed": 0,
+      "elf_bytes": 130552,
+      "elf_sha256": "d9a9e2cc3005818df4ff7e8792525f74f54c107d5015ba0b93ef471ccff6ad0f",
+      "cu_min": 7358,
+      "cu_max": 9700,
+      "cu_mean": 7733.715
+    },
+    "mul_div_floor_u256_with_rem_2490ff15": {
+      "passed": 192,
+      "accepted": 151,
+      "expected_rejections": {
+        "200": 28,
+        "201": 13
+      },
+      "failed": 0,
+      "elf_bytes": 131352,
+      "elf_sha256": "3cb36b43de5799bc3fe10636aa5b05c1402ef2180155d56c07f541681cb849d9",
+      "cu_min": 7454,
+      "cu_max": 9796,
+      "cu_mean": 7829.715
+    },
+    "mul_div_ceil_u256_42e21cd1": {
+      "passed": 192,
+      "accepted": 151,
+      "expected_rejections": {
+        "200": 28,
+        "201": 13
+      },
+      "failed": 0,
+      "elf_bytes": 132928,
+      "elf_sha256": "f4fc7efed50acb937b64fb9b84ff700f54e67466080fa5c32d3c087253c83211",
+      "cu_min": 7433,
+      "cu_max": 9938,
+      "cu_mean": 7894.57
+    },
+    "checked_mul_div_ceil_u256_294d4538": {
+      "passed": 192,
+      "accepted": 192,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 135592,
+      "elf_sha256": "08de349a8ba362056959c94afb595f77cd818a8e69a3e63a176d0a65d543f135",
+      "cu_min": 314,
+      "cu_max": 10148,
+      "cu_mean": 6555.047
+    },
+    "saturating_mul_u256_u64_bef04aab": {
+      "passed": 145,
+      "accepted": 145,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 16944,
+      "elf_sha256": "7b1ebbb3b5ee84f15b3dd10df27f3a5f95711b0f4bb9146675b010640356f30e",
+      "cu_min": 1603,
+      "cu_max": 1699,
+      "cu_mean": 1665.566
+    },
+    "fee_debt_u128_checked_d357b7f3": {
+      "passed": 63,
+      "accepted": 63,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 2608,
+      "elf_sha256": "132d19a4106fbf4be28fc096e9023f0d5375c2d46fd013c4a10a7b3013e9c0e0",
+      "cu_min": 134,
+      "cu_max": 255,
+      "cu_mean": 192.841
+    },
+    "wide_signed_mul_div_floor_6ae586b8": {
+      "passed": 182,
+      "accepted": 140,
+      "expected_rejections": {
+        "200": 31,
+        "201": 11
+      },
+      "failed": 0,
+      "elf_bytes": 144840,
+      "elf_sha256": "84cbc7e4dcd1348e94644de448eef67376107ab10198ad88299af0c40f67215b",
+      "cu_min": 354,
+      "cu_max": 10384,
+      "cu_mean": 7005.543
+    },
+    "mul_div_floor_u128_ab938ec3": {
+      "passed": 156,
+      "accepted": 89,
+      "expected_rejections": {
+        "200": 23,
+        "201": 44
+      },
+      "failed": 0,
+      "elf_bytes": 40136,
+      "elf_sha256": "3bdc9a18a166ff1d48fd66fca74937fc5b8e8ce5d645d632f78924c812e79ab3",
+      "cu_min": 2426,
+      "cu_max": 2820,
+      "cu_mean": 2562.82
+    },
+    "mul_div_ceil_u128_5d1d63fa": {
+      "passed": 156,
+      "accepted": 89,
+      "expected_rejections": {
+        "200": 23,
+        "201": 44
+      },
+      "failed": 0,
+      "elf_bytes": 41392,
+      "elf_sha256": "711981b4e7e448f71c39f869add9e55ff9e87a74e5066f192ae21d7b8ca1ea8f",
+      "cu_min": 2466,
+      "cu_max": 2945,
+      "cu_mean": 2643.618
+    },
+    "wide_mul_div_floor_u128_28d37133": {
+      "passed": 156,
+      "accepted": 120,
+      "expected_rejections": {
+        "200": 23,
+        "201": 13
+      },
+      "failed": 0,
+      "elf_bytes": 118912,
+      "elf_sha256": "d4bc5b5f95745e8a8ea3990aefdc09aaa7386d5ec453dc8920bfc51c4e9ade9d",
+      "cu_min": 6243,
+      "cu_max": 7399,
+      "cu_mean": 6466.333
+    },
+    "wide_signed_mul_div_floor_from_k_pair_1945556b": {
+      "passed": 184,
+      "accepted": 123,
+      "expected_rejections": {
+        "200": 43,
+        "201": 18
+      },
+      "failed": 0,
+      "elf_bytes": 141592,
+      "elf_sha256": "36f4547ae93d6f4e4f9fa7842a1c8deed93cd4e12fc5180ad1ff1a6a894e3804",
+      "cu_min": 454,
+      "cu_max": 9304,
+      "cu_mean": 5893.642
+    },
+    "saturating_mul_u128_u64_3c82c666": {
+      "passed": 117,
+      "accepted": 117,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 5816,
+      "elf_sha256": "d6cc5d70f17fc1158a8dcfd12dee4a3e44d8bcc10ca2e21643777835074cdbf3",
+      "cu_min": 134,
+      "cu_max": 583,
+      "cu_mean": 513.385
+    }
+  },
+  "failures": []
+}

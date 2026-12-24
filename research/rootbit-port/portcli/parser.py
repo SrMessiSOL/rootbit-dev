@@ -24,7 +24,7 @@ class Token:
 
 def lex(source):
     out=[];i=0;line=1;n=len(source)
-    multi=("::","->","=>","==","!=","<=",">=","&&","||","<<",">>","+=","-=","*=","/=","..=","..")
+    multi=("::","->","=>","==","!=","<=",">=","&&","||","<<",">>","+=","-=","*=","/=","&=","|=","..=","..")
     while i<n:
         if source[i].isspace():
             if source[i]=="\n":line+=1
@@ -152,6 +152,8 @@ class Parsed:
     params:list
     ret:str
     body:list
+    mutable_params:tuple=()
+    ref_params:tuple=()
 
 class Parser:
     def __init__(self,tokens,types=()):
@@ -180,6 +182,8 @@ class Parser:
             self.need(">");return ("result",ok,err)
         if t=="Option":
             self.need("<");value=self.typ();self.need(">");return ("option",value)
+        if t=="[":
+            element=self.typ();self.need(";");length=self.expr();self.need("]");return ("array",element,length)
         if t=="(":
             if self.eat(")"):return ("tuple",())
             fields=[self.typ()];self.need(",")
@@ -193,10 +197,15 @@ class Parser:
     def eof(self):
         if self.peek()!="<eof>":raise Unsupported(f"trailing syntax {self.peek()}")
     def signature(self):
-        self.need("(");params=[]
+        self.need("(");params=[];self.mutable_params=[];self.ref_params=[]
         if self.peek()!=")":
             while True:
-                name=self.name();self.need(":");t=self.typ()
+                mut=self.eat("mut");name=self.name();self.need(":");ref=self.eat("&")
+                if ref:self.need("mut")
+                t=self.typ()
+                if mut and ref:raise Unsupported("mutable reference binding unsupported")
+                if mut:self.mutable_params.append(name)
+                if ref:self.ref_params.append(name)
                 if any(k==name for k,_ in params):raise Unsupported("duplicate parameter")
                 params.append((name,t))
                 if not self.eat(",") or self.peek()==")":break
@@ -217,8 +226,12 @@ class Parser:
                         if not self.eat(","):break
                     self.need(")");self.need("=");e=self.expr();self.need(";");stm.append(("destructure",tuple(names),e))
                 else:
-                    name=self.name();typ=self.typ() if self.eat(":") else None
-                    self.need("=");e=self.expr();self.need(";");stm.append(("let",name,typ,e))
+                    mut=self.eat("mut");name=self.name();typ=self.typ() if self.eat(":") else None
+                    self.need("=");e=self.expr();self.need(";");stm.append(("mutlet" if mut else "let",name,typ,e))
+            elif tok=="for":
+                self.pop();name=self.name();self.need("in");start=self.expr();self.need("..");end=self.expr();stm.append(("for",name,start,end,self.block()))
+            elif tok=="while":
+                self.pop();cond=self.expr();stm.append(("while",cond,self.block()))
             elif tok=="assert":
                 self.pop();self.need("!");self.need("(");e=self.expr()
                 if self.eat(","):
@@ -231,7 +244,10 @@ class Parser:
                 if self.peek()!=closing:raise Unsupported("unreachable statements after unconditional return")
             else:
                 e=self.expr()
-                if self.eat(";"):
+                if self.peek() in ("=","+=","-=","*=","&=","|="):
+                    operator=self.pop();rhs=self.expr();self.need(";")
+                    stm.append(("assign",e,operator,rhs))
+                elif self.eat(";"):
                     if e[0]=="try":stm.append(("try_stmt",e[1]))
                     elif e[0] in ("if","iflet"):stm.append(("statement",e))
                     else:raise Unsupported("unsupported expression statement")
@@ -246,7 +262,7 @@ class Parser:
     # Rust precedence for the supported subset. Shifts and bitwise operators
     # intentionally excluded rather than silently lowered.
     PREC={"||":1,"&&":2,"==":3,"!=":3,"<":3,">":3,"<=":3,">=":3,
-          "+":4,"-":4,"*":5,"/":5,"%":5}
+          "|":4,"^":5,"&":6,"<<":7,">>":7,"+":8,"-":8,"*":9,"/":9,"%":9}
     def arguments(self):
         self.need("(");args=[]
         while self.peek()!=")":
@@ -279,7 +295,16 @@ class Parser:
                 cond=self.expr();a=self.block();b=None
                 if self.eat("else"):b=self.block()
                 v=("if",cond,a,b)
-        elif t in ("-","!"):v=("unary",t,self.expr(7))
+        elif t in ("-","!"):v=("unary",t,self.expr(11))
+        elif t=="&":
+            self.need("mut");v=("borrow_mut",self.name())
+        elif t=="[":
+            xs=[self.expr()]
+            if self.eat(";"):
+                count=self.expr();self.need("]");v=("repeat",xs[0],count)
+            else:
+                while self.eat(",") and self.peek()!="]":xs.append(self.expr())
+                self.need("]");v=("array",tuple(xs))
         elif t=="(":
             if self.eat(")"):return ("tuple",())
             v=self.expr()
@@ -301,7 +326,7 @@ class Parser:
                 field=self.pop()
                 if self.peek()=="(":v=("path",t,field)
                 elif t in TYPES or t in self.types:
-                    v=("constant",t,field) if field in ("MAX","MIN","ZERO","ONE") else ("variant",t,field)
+                    v=("constant",t,field) if field in ("MAX","MIN","ZERO","ONE","MINUS_ONE") else ("variant",t,field)
                 else:raise Unsupported(f"unsupported path {t}::{field}")
             elif t in self.types and self.peek()=="{":
                 self.pop();fields=[]
@@ -315,18 +340,20 @@ class Parser:
         else:raise Unsupported(f"unsupported expression token {t}")
         while True:
             t=self.peek()
-            if t=="(" and minimum<=8:
+            if t=="(" and minimum<=12:
                 if v[0] not in ("name","path"):raise Unsupported("only direct calls supported")
                 v=("call",v,self.arguments());continue
-            if t=="." and minimum<=8:
+            if t=="[" and minimum<=12:
+                self.pop();index=self.expr();self.need("]");v=("index",v,index);continue
+            if t=="." and minimum<=12:
                 self.pop();name=self.pop()
                 if not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*|[0-9]+",name):raise Unsupported("invalid field")
                 if self.peek()=="(":v=("method",v,name,self.arguments())
                 else:v=("field",v,name)
                 continue
-            if t=="?" and minimum<=8:
+            if t=="?" and minimum<=12:
                 self.pop();v=("try",v);continue
-            if t=="as" and minimum<=6:
+            if t=="as" and minimum<=10:
                 self.pop();v=("cast",v,self.typ());continue
             prec=self.PREC.get(t,-1)
             if prec<minimum:break
@@ -337,10 +364,10 @@ def parse(function,types=()):
     for attr in function.attributes:
         if attr in ("pub","const") or re.fullmatch(r"(?:inline|allow|doc)(?: |$).*",attr):continue
         raise Unsupported(f"unsupported attribute or qualifier {attr}")
-    params,ret=Parser(function.head,types).signature()
+    sig=Parser(function.head,types);params,ret=sig.signature()
     p=Parser(function.body,types);body=p.statements();p.eof()
     if not body:raise Unsupported("empty body")
-    return Parsed(function.name,params,ret,body)
+    return Parsed(function.name,params,ret,body,tuple(sig.mutable_params),tuple(sig.ref_params))
 
 def safe_record_attr(attr,production=False):
     return bool(re.fullmatch(r"(?:repr \( C \)|derive \( (?:Clone|Copy|Debug|Default|PartialEq|Eq)(?: , (?:Clone|Copy|Debug|Default|PartialEq|Eq))* \)|doc(?: |$).*)",attr)) or (production and attr=='cfg_attr ( all ( kani , any ( feature = "contracts" , feature = "closure" ) ) , derive ( kani :: Arbitrary ) )')
@@ -394,3 +421,51 @@ def enum_inventory(source,production=False):
         elif depth==0 and t==";":attrs=[]
         i+=1
     return enums,blocked
+
+def inherent_methods(source,owners):
+    """Inventory simple unconditional impls; unsupported receivers stay blocked.
+    Returns exact source fragments plus synthetic signatures for value semantics.
+    Trait impls, cfgs, generics, and &mut receivers are not bound.
+    """
+    from dataclasses import replace
+    ts=lex(source);depth=0;i=0;attrs=[];methods={};ambiguous=set();receivers={}
+    while i<len(ts):
+        t=ts[i].text
+        if depth==0 and t=="#" and i+1<len(ts) and ts[i+1].text=="[":
+            j=balanced(ts,i+1,"[","]");attrs.append(" ".join(x.text for x in ts[i+2:j]));i=j+1;continue
+        if depth==0 and t=="impl" and i+2<len(ts) and ts[i+1].text in owners and ts[i+2].text=="{":
+            owner=ts[i+1].text;end=balanced(ts,i+2,"{","}");start=ts[i+2].end
+            fs,_,_=inventory(source[start:ts[end].start])
+            for f in fs:
+                name=owner+"::"+f.name
+                if name in methods or name in ambiguous:
+                    ambiguous.add(name);methods.pop(name,None);receivers.pop(name,None);continue
+                # Preserve original positions for the Rust reference harness.
+                original=replace(f,name=name,start=start+f.start,end=start+f.end,line=ts[i+2].line+f.line-1)
+                head=list(f.head);body=list(f.body)
+                if attrs or not head or head[0].text!="(":
+                    ambiguous.add(name);continue
+                words=[x.text for x in head[1:4]];receiver=False;mut=False
+                if words[:2]==["&","mut"] or words[:1]==["&"] and words[1:2]!=["self"]:
+                    ambiguous.add(name);continue
+                if words[:1]==["self"]:n=1;receiver=True
+                elif words[:2]==["&","self"]:n=2;receiver=True
+                elif words[:2]==["mut","self"]:n=2;receiver=True;mut=True
+                else:n=0
+                token=lambda text:replace(head[0],text=text)
+                if receiver:
+                    if head[n+1].text not in (",",")"):
+                        ambiguous.add(name);continue
+                    arg="__rootbit_receiver" if mut else "self"
+                    if any(x.text=="__rootbit_receiver" for x in head+body):
+                        ambiguous.add(name);continue
+                    head=head[:1]+[token(arg),token(":"),token(owner)]+head[n+1:]
+                    if mut:body=[token(x) for x in ("let","mut","self","=","__rootbit_receiver",";")]+body
+                convert=lambda tokens:[replace(x,text=owner) if x.text=="Self" else x for x in tokens]
+                methods[name]=replace(original,head=convert(head),body=convert(body));receivers[name]=receiver
+            i=end+1;attrs=[];continue
+        if t=="{":depth+=1;attrs=[]
+        elif t=="}":depth-=1
+        elif depth==0 and t==";":attrs=[]
+        i+=1
+    return methods,receivers,ambiguous

@@ -30,10 +30,11 @@ jobs:
           node --version
           rustc --version
           python3 -m unittest discover -s tests -v
-          ./rootbit-port port fixtures/generic/scalars.rs --compiler ../.. --svm-dir ../../docs --out "${RUNNER_TEMP}/rootbit-port-scalar" --samples 40 --require-complete
-          ./rootbit-port port fixtures/generic/composed.rs --compiler ../.. --svm-dir ../../docs --out "${RUNNER_TEMP}/rootbit-port-composed" --samples 60
-          ./rootbit-port port fixtures/generic/modules --compiler ../.. --svm-dir ../../docs --out "${RUNNER_TEMP}/rootbit-port-modules"
+          ./rootbit-port port fixtures/generic/scalars.rs --compiler ../.. --svm-dir ../../docs --out "${RUNNER_TEMP}/rootbit-port-scalar" --samples 40 --require-complete --runtime-only
+          ./rootbit-port port fixtures/generic/composed.rs --compiler ../.. --svm-dir ../../docs --out "${RUNNER_TEMP}/rootbit-port-composed" --samples 60 --runtime-only
+          ./rootbit-port port fixtures/generic/modules --compiler ../.. --svm-dir ../../docs --out "${RUNNER_TEMP}/rootbit-port-modules" --runtime-only
+          ./rootbit-port port fixtures/generic/state.rs --compiler ../.. --svm-dir ../../docs --out "${RUNNER_TEMP}/rootbit-port-state" --samples 150
           ./rootbit-port port ../../percolator-pinned/src --compiler ../.. --svm-dir ../../docs --out "${RUNNER_TEMP}/rootbit-port-percolator" --percolator --runtime-only --require-rust
-          for name in scalar composed modules percolator; do
-            diff -u "results/v0.2/${name}-runtime.json" "${RUNNER_TEMP}/rootbit-port-${name}/verify/runtime.json"
+          for name in scalar composed modules state percolator; do
+            diff -u "results/v0.3/${name}-runtime.json" "${RUNNER_TEMP}/rootbit-port-${name}/verify/runtime.json"
           done

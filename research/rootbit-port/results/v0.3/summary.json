@@ -1,0 +1,64 @@
+{
+  "scalar": {
+    "translated": 9,
+    "blocked": 0,
+    "cases": 625,
+    "lite_svm_passed": 625,
+    "local_simulator": false,
+    "rust_reference": "not_requested",
+    "translation_kinds": {
+      "source": 9
+    }
+  },
+  "composed": {
+    "translated": 20,
+    "blocked": 0,
+    "cases": 3033,
+    "lite_svm_passed": 3033,
+    "local_simulator": false,
+    "rust_reference": "not_requested",
+    "translation_kinds": {
+      "source": 20
+    }
+  },
+  "modules": {
+    "translated": 2,
+    "blocked": 0,
+    "cases": 126,
+    "lite_svm_passed": 126,
+    "local_simulator": false,
+    "rust_reference": "not_requested",
+    "translation_kinds": {
+      "source": 2
+    }
+  },
+  "state": {
+    "translated": 6,
+    "blocked": 0,
+    "cases": 1195,
+    "lite_svm_passed": 1195,
+    "local_simulator": true,
+    "rust_reference": "not_requested",
+    "translation_kinds": {
+      "source": 6
+    }
+  },
+  "percolator": {
+    "translated": 66,
+    "blocked": 560,
+    "cases": 8685,
+    "lite_svm_passed": 8685,
+    "local_simulator": false,
+    "rust_reference": "not_run",
+    "translation_kinds": {
+      "source_with_pinned_adapters": 18,
+      "source": 47,
+      "pinned_library_adapter": 1
+    }
+  },
+  "installed_package_version": "0.3.0",
+  "unit_tests_passed": 18,
+  "strict_rust_gate_exit_code": 2,
+  "strict_complete_gate_exit_code": 2,
+  "full_repository_translation": false
+}

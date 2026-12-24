@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "port_version": "0.3.0",
+  "scope": "top-level free functions; same-file and explicitly imported direct calls; value records; pinned wide-math adapters; no Cargo or macro expansion",
+  "files": [
+    {
+      "path": "arithmetic.rs",
+      "sha256": "9956fcc3c496b4fc57138500b9fdfcca84eb8862c10015e41f37dcc020ca2e4a",
+      "git_blob_sha1": "94b1efae68b12bdbde0282587d0703c3c11528c7",
+      "bytes": 104,
+      "top_level_functions": 1,
+      "nested_fn_tokens_not_analyzed": 0,
+      "unclassified_top_level_tokens": 4,
+      "record_candidates": 0,
+      "inherent_method_candidates": 0,
+      "enum_candidates": 0,
+      "pinned_production_profile": false,
+      "module_imports": {},
+      "constant_imports": {
+        "LIMIT": "root",
+        "UNIT": "root"
+      },
+      "wide_adapter_bound": false
+    },
+    {
+      "path": "lib.rs",
+      "sha256": "0187d9cf27d5177ad37e26164ed673275a342682859afdf137473c1ecabe3003",
+      "git_blob_sha1": "60515d56fabfd6e34615fd9fd17721308b2a1b7e",
+      "bytes": 108,
+      "top_level_functions": 0,
+      "nested_fn_tokens_not_analyzed": 0,
+      "unclassified_top_level_tokens": 16,
+      "record_candidates": 0,
+      "inherent_method_candidates": 0,
+      "enum_candidates": 0,
+      "pinned_production_profile": false,
+      "module_imports": {},
+      "constant_imports": {},
+      "wide_adapter_bound": false
+    },
+    {
+      "path": "orchestration.rs",
+      "sha256": "bfec2cef98b545f9862439d7dd0d946edcbd002069bc70137750c637a94322af",
+      "git_blob_sha1": "99df37e03091979fc65db20ba16390f56e222f74",
+      "bytes": 217,
+      "top_level_functions": 1,
+      "nested_fn_tokens_not_analyzed": 0,
+      "unclassified_top_level_tokens": 10,
+      "record_candidates": 0,
+      "inherent_method_candidates": 0,
+      "enum_candidates": 0,
+      "pinned_production_profile": false,
+      "module_imports": {
+        "bounded_units": "arithmetic"
+      },
+      "constant_imports": {
+        "UNIT": "root"
+      },
+      "wide_adapter_bound": false
+    }
+  ],
+  "nested_fn_tokens_not_analyzed": 0,
+  "unclassified_top_level_tokens": 30,
+  "translated": 2,
+  "blocked": 0,
+  "complete": false,
+  "selected": [],
+  "blocked_diagnostics": {},
+  "full_manifest_sha256": "13b54dc2487d48d14c6b1dd09ba70a50e4b3f1a40e2b85f77428b514f930f0e3",
+  "translated_functions": [
+    {
+      "path": "arithmetic.rs",
+      "function": "bounded_units",
+      "line": 2,
+      "source_slice_sha256": "0f6d43439922103ddc2624195415821bbec2c6edb7f5d623f2820612fd2016cb",
+      "status": "translated",
+      "artifact": "bounded_units_451418f6",
+      "params": [
+        [
+          "amount",
+          "u128"
+        ]
+      ],
+      "return_type": "u128",
+      "rootbit_sha256": "6220640e107db5873db3c428a4483eafa716147a1575f144bcc1b7ebde65d57d",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "orchestration.rs",
+      "function": "scaled_units",
+      "line": 3,
+      "source_slice_sha256": "d67dc0492d5eab511ac12584d7518c28fb2f6767fa5756560b1e4462d88da333",
+      "status": "translated",
+      "artifact": "scaled_units_730ff5e8",
+      "params": [
+        [
+          "amount",
+          "u128"
+        ]
+      ],
+      "return_type": {
+        "kind": "option",
+        "name": "$option",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": "u128"
+          }
+        ]
+      },
+      "rootbit_sha256": "b893ba9cf5f1d2ba87b4a559e0e2c49a8f6bd3ab79162fa479ee182aea8a1586",
+      "calls": [
+        "crate::arithmetic::bounded_units"
+      ],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    }
+  ]
+}

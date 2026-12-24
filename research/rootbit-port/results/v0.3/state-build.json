@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "port_manifest_sha256": "72d1844bab28a56a0527f60e1ca0db681a5c83c770b9cdf8de23e003ceba8d78",
+  "kernels": {
+    "method_transition_b6ac25b7": {
+      "bytes": 7552,
+      "sha256": "303f81157899b42434825bc181eaf019dba615f4fc3a33eef8c43a5f6db558ae",
+      "rootbit_sha256": "b31b78cf9558a9f8b62d36f53afcd83fe5bdfd5eacda4602f19253071e72624d"
+    },
+    "array_fold_e2e4c595": {
+      "bytes": 8456,
+      "sha256": "b571fe518a7188dbf0fb1365e9bb6d9228e752ee7c4407b46a09507d17f56e94",
+      "rootbit_sha256": "19baa91f0d248e34bffa9850d418f0864eb8878970257e8a228067b9edc00d1c"
+    },
+    "copy_before_write_13930787": {
+      "bytes": 4600,
+      "sha256": "db229d2c667fefe2ed1d39e6c605d112b17ab96cf3dad7f929a96c583c767a9a",
+      "rootbit_sha256": "104a4c34ed56e06f7a552999610870398abdada9fc64e2c9c3d99eba77061c5b"
+    },
+    "shift_bits_0aa83ed9": {
+      "bytes": 4696,
+      "sha256": "463455e72a3568e7ff3fc9289b4876bd38f06264beb45aa353424ef4df92ffe2",
+      "rootbit_sha256": "b819f4aa0614473171733f5e9de064a12116d20883c01483f1d2cea973968176"
+    },
+    "bounded_while_c2a264d2": {
+      "bytes": 7408,
+      "sha256": "5b831deb89f5313773647a825e82949f9d96be561c1ceb46d952c15695846a61",
+      "rootbit_sha256": "2492b51579ffd728751ec32ba3eeaf0a5865d71b56c93517848db327b26dcf77"
+    },
+    "branch_mutation_7ba435b5": {
+      "bytes": 2288,
+      "sha256": "ff2d8c1d6b631f786351191b446d73cfafe075d6e66827a929ab3ef7390ff673",
+      "rootbit_sha256": "f74b18a2a97c62e291e4534f142289392744804b690313a88fec758831a11aa5"
+    }
+  }
+}

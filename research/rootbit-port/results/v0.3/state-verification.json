@@ -1,0 +1,65 @@
+{
+  "port_version": "0.3.0",
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "source_manifest_sha256": "72d1844bab28a56a0527f60e1ca0db681a5c83c770b9cdf8de23e003ceba8d78",
+  "functions": {
+    "method_transition": {
+      "cases": 234,
+      "accepted": 65,
+      "expected_rejections": {
+        "201": 12,
+        "204": 157
+      },
+      "artifact": "method_transition_b6ac25b7"
+    },
+    "array_fold": {
+      "cases": 199,
+      "accepted": 199,
+      "expected_rejections": {},
+      "artifact": "array_fold_e2e4c595"
+    },
+    "copy_before_write": {
+      "cases": 216,
+      "accepted": 67,
+      "expected_rejections": {
+        "204": 149
+      },
+      "artifact": "copy_before_write_13930787"
+    },
+    "shift_bits": {
+      "cases": 149,
+      "accepted": 21,
+      "expected_rejections": {
+        "204": 128
+      },
+      "artifact": "shift_bits_0aa83ed9"
+    },
+    "bounded_while": {
+      "cases": 199,
+      "accepted": 199,
+      "expected_rejections": {},
+      "artifact": "bounded_while_c2a264d2"
+    },
+    "branch_mutation": {
+      "cases": 198,
+      "accepted": 198,
+      "expected_rejections": {},
+      "artifact": "branch_mutation_7ba435b5"
+    }
+  },
+  "cases": 1195,
+  "lite_svm_passed": 1195,
+  "local_simulator": true,
+  "oracle": "typed IR interpreter",
+  "rust_reference": {
+    "status": "not_requested",
+    "cases": 0
+  },
+  "complete_input_subset": false,
+  "full_repository_translation": false,
+  "blocked_functions": 0,
+  "nested_fn_tokens_not_analyzed": 3,
+  "unclassified_top_level_tokens": 6,
+  "scope": "pure value functions; inlined call graph and hash-pinned wide adapters; accepted output bytes and expected custom errors; no runtime rejection state"
+}

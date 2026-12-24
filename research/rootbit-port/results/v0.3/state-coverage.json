@@ -1,0 +1,403 @@
+{
+  "schema": 1,
+  "port_version": "0.3.0",
+  "scope": "top-level free functions; same-file and explicitly imported direct calls; value records; pinned wide-math adapters; no Cargo or macro expansion",
+  "files": [
+    {
+      "path": "state.rs",
+      "sha256": "1a43b2b17e62dcc77782cfd3ab0eac7ef89dd0245902e4800fa4d7707831d26f",
+      "git_blob_sha1": "526a0f4f6a90e26eb56e9cbcf9c7197b0b2378a7",
+      "bytes": 1523,
+      "top_level_functions": 6,
+      "nested_fn_tokens_not_analyzed": 3,
+      "unclassified_top_level_tokens": 6,
+      "record_candidates": 1,
+      "inherent_method_candidates": 3,
+      "enum_candidates": 0,
+      "pinned_production_profile": false,
+      "module_imports": {},
+      "constant_imports": {},
+      "wide_adapter_bound": false
+    }
+  ],
+  "nested_fn_tokens_not_analyzed": 3,
+  "unclassified_top_level_tokens": 6,
+  "translated": 6,
+  "blocked": 0,
+  "complete": false,
+  "selected": [],
+  "blocked_diagnostics": {},
+  "full_manifest_sha256": "72d1844bab28a56a0527f60e1ca0db681a5c83c770b9cdf8de23e003ceba8d78",
+  "translated_functions": [
+    {
+      "path": "state.rs",
+      "function": "method_transition",
+      "line": 20,
+      "source_slice_sha256": "3a653176b07f2e8f2c512aa92fb5bb1b991f91524cd2b8af657035f4d75c643f",
+      "status": "translated",
+      "artifact": "method_transition_b6ac25b7",
+      "params": [
+        [
+          "state",
+          {
+            "kind": "struct",
+            "name": "Ledger",
+            "fields": [
+              {
+                "name": "balances",
+                "type": {
+                  "kind": "array",
+                  "name": "$array",
+                  "fields": [
+                    {
+                      "name": "0",
+                      "type": "u64"
+                    },
+                    {
+                      "name": "1",
+                      "type": "u64"
+                    },
+                    {
+                      "name": "2",
+                      "type": "u64"
+                    },
+                    {
+                      "name": "3",
+                      "type": "u64"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "epoch",
+                "type": "u64"
+              }
+            ]
+          }
+        ],
+        [
+          "index",
+          "usize"
+        ],
+        [
+          "value",
+          "u64"
+        ],
+        [
+          "epoch",
+          "u64"
+        ]
+      ],
+      "return_type": {
+        "kind": "tuple",
+        "name": "tuple",
+        "fields": [
+          {
+            "name": "0",
+            "type": {
+              "kind": "struct",
+              "name": "Ledger",
+              "fields": [
+                {
+                  "name": "balances",
+                  "type": {
+                    "kind": "array",
+                    "name": "$array",
+                    "fields": [
+                      {
+                        "name": "0",
+                        "type": "u64"
+                      },
+                      {
+                        "name": "1",
+                        "type": "u64"
+                      },
+                      {
+                        "name": "2",
+                        "type": "u64"
+                      },
+                      {
+                        "name": "3",
+                        "type": "u64"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "epoch",
+                  "type": "u64"
+                }
+              ]
+            }
+          },
+          {
+            "name": "1",
+            "type": "u64"
+          }
+        ]
+      },
+      "rootbit_sha256": "b31b78cf9558a9f8b62d36f53afcd83fe5bdfd5eacda4602f19253071e72624d",
+      "calls": [
+        "Ledger::balance",
+        "Ledger::bump",
+        "Ledger::with_balance"
+      ],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "state.rs",
+      "function": "array_fold",
+      "line": 25,
+      "source_slice_sha256": "3cb4d9ba6230ff9bb8081f595fbd5c8b930ca466b07a8bbaf5be198c303f2358",
+      "status": "translated",
+      "artifact": "array_fold_e2e4c595",
+      "params": [
+        [
+          "xs",
+          {
+            "kind": "array",
+            "name": "$array",
+            "fields": [
+              {
+                "name": "0",
+                "type": "u64"
+              },
+              {
+                "name": "1",
+                "type": "u64"
+              },
+              {
+                "name": "2",
+                "type": "u64"
+              },
+              {
+                "name": "3",
+                "type": "u64"
+              }
+            ]
+          }
+        ],
+        [
+          "initial",
+          "u64"
+        ]
+      ],
+      "return_type": "u64",
+      "rootbit_sha256": "19baa91f0d248e34bffa9850d418f0864eb8878970257e8a228067b9edc00d1c",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "state.rs",
+      "function": "copy_before_write",
+      "line": 32,
+      "source_slice_sha256": "e4d2f03305338ffa8e4bb0bf9041fe9bf156ef789bb162329e5a904de2b32d4e",
+      "status": "translated",
+      "artifact": "copy_before_write_13930787",
+      "params": [
+        [
+          "xs",
+          {
+            "kind": "array",
+            "name": "$array",
+            "fields": [
+              {
+                "name": "0",
+                "type": "u64"
+              },
+              {
+                "name": "1",
+                "type": "u64"
+              },
+              {
+                "name": "2",
+                "type": "u64"
+              },
+              {
+                "name": "3",
+                "type": "u64"
+              }
+            ]
+          }
+        ],
+        [
+          "index",
+          "usize"
+        ],
+        [
+          "value",
+          "u64"
+        ]
+      ],
+      "return_type": {
+        "kind": "tuple",
+        "name": "tuple",
+        "fields": [
+          {
+            "name": "0",
+            "type": {
+              "kind": "array",
+              "name": "$array",
+              "fields": [
+                {
+                  "name": "0",
+                  "type": "u64"
+                },
+                {
+                  "name": "1",
+                  "type": "u64"
+                },
+                {
+                  "name": "2",
+                  "type": "u64"
+                },
+                {
+                  "name": "3",
+                  "type": "u64"
+                }
+              ]
+            }
+          },
+          {
+            "name": "1",
+            "type": {
+              "kind": "array",
+              "name": "$array",
+              "fields": [
+                {
+                  "name": "0",
+                  "type": "u64"
+                },
+                {
+                  "name": "1",
+                  "type": "u64"
+                },
+                {
+                  "name": "2",
+                  "type": "u64"
+                },
+                {
+                  "name": "3",
+                  "type": "u64"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "104a4c34ed56e06f7a552999610870398abdada9fc64e2c9c3d99eba77061c5b",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "state.rs",
+      "function": "shift_bits",
+      "line": 38,
+      "source_slice_sha256": "65b746e7dfce857359ab26afdd1bf057000abc03ee0168fb4fbcc226c0f64668",
+      "status": "translated",
+      "artifact": "shift_bits_0aa83ed9",
+      "params": [
+        [
+          "value",
+          "u64"
+        ],
+        [
+          "shift",
+          "u64"
+        ]
+      ],
+      "return_type": {
+        "kind": "tuple",
+        "name": "tuple",
+        "fields": [
+          {
+            "name": "0",
+            "type": "u64"
+          },
+          {
+            "name": "1",
+            "type": "u64"
+          }
+        ]
+      },
+      "rootbit_sha256": "b819f4aa0614473171733f5e9de064a12116d20883c01483f1d2cea973968176",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "state.rs",
+      "function": "bounded_while",
+      "line": 41,
+      "source_slice_sha256": "f5c9baa37db4f32a366d12a6640aec4d56a2166806264b7cdad2a920233ea5a0",
+      "status": "translated",
+      "artifact": "bounded_while_c2a264d2",
+      "params": [
+        [
+          "xs",
+          {
+            "kind": "array",
+            "name": "$array",
+            "fields": [
+              {
+                "name": "0",
+                "type": "u64"
+              },
+              {
+                "name": "1",
+                "type": "u64"
+              },
+              {
+                "name": "2",
+                "type": "u64"
+              },
+              {
+                "name": "3",
+                "type": "u64"
+              }
+            ]
+          }
+        ],
+        [
+          "needle",
+          "u64"
+        ]
+      ],
+      "return_type": "bool",
+      "rootbit_sha256": "2492b51579ffd728751ec32ba3eeaf0a5865d71b56c93517848db327b26dcf77",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "state.rs",
+      "function": "branch_mutation",
+      "line": 51,
+      "source_slice_sha256": "31fead0b5ab13fd1a69ddee0e7c6bc667da3524f66df101959d9d434fbba9528",
+      "status": "translated",
+      "artifact": "branch_mutation_7ba435b5",
+      "params": [
+        [
+          "value",
+          "u64"
+        ],
+        [
+          "flag",
+          "bool"
+        ],
+        [
+          "delta",
+          "u64"
+        ]
+      ],
+      "return_type": "u64",
+      "rootbit_sha256": "f74b18a2a97c62e291e4534f142289392744804b690313a88fec758831a11aa5",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    }
+  ]
+}

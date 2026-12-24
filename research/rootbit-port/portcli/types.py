@@ -1,7 +1,8 @@
 """Static value types and canonical research wire layout (not Rust repr ABI)."""
 from dataclasses import dataclass
 
-WIDTH={"u8":8,"u16":16,"u32":32,"u64":64,"usize":64,"u128":128,"i128":128,"U256":256,"U512":512}
+WIDTH={"u8":8,"u16":16,"u32":32,"u64":64,"usize":64,"u128":128,"i128":128,"I256":256,"U256":256,"U512":512}
+SIGNED={"i128","I256"}
 PRIMITIVE={"u8","u16","u32","u64","u128","i128","bool"}
 
 @dataclass(frozen=True)
@@ -19,6 +20,8 @@ def is_result(t):return isinstance(t,Aggregate) and t.name=="$result"
 def is_variant(t):return is_option(t) or is_result(t)
 def option_type(t):return Aggregate("$option",(("tag","bool"),("value",t)))
 def is_option(t):return isinstance(t,Aggregate) and t.name=="$option"
+def array_type(t,n):return Aggregate("$array",tuple((str(i),t) for i in range(n)))
+def is_array(t):return isinstance(t,Aggregate) and t.name=="$array"
 def tuple_type(types):return Aggregate("tuple",tuple((str(i),t) for i,t in enumerate(types)))
 def nwords(t):
     if isinstance(t,Aggregate):return sum(nwords(x) for _,x in t.fields)
@@ -28,13 +31,13 @@ def ndigits(t):
 def maximum(t):return (1<<WIDTH[t])-1
 def limits(t):
     if isinstance(t,EnumType):return 0,len(t.variants)-1
-    if t=="i128":return -(1<<127),(1<<127)-1
+    if t in SIGNED:return -(1<<(WIDTH[t]-1)),(1<<(WIDTH[t]-1))-1
     if t=="bool":return 0,1
     if t in WIDTH:return 0,maximum(t)
     raise ValueError(f"non-scalar type {t}")
 def describe(t):
     if isinstance(t,EnumType):return {"kind":"enum","name":t.name,"variants":list(t.variants)}
-    if isinstance(t,Aggregate):return {"kind":"tuple" if t.name=="tuple" else "option" if is_option(t) else "result" if is_result(t) else "struct","name":t.name,"fields":[{"name":k,"type":describe(x)} for k,x in t.fields]}
+    if isinstance(t,Aggregate):return {"kind":"array" if is_array(t) else "tuple" if t.name=="tuple" else "option" if is_option(t) else "result" if is_result(t) else "struct","name":t.name,"fields":[{"name":k,"type":describe(x)} for k,x in t.fields]}
     return t
 def encode(t,v):
     if isinstance(t,Aggregate):

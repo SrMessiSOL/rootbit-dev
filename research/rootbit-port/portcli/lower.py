@@ -2,14 +2,19 @@
 from dataclasses import dataclass
 import re
 from .backend import B,division_body
-from .types import WIDTH,Aggregate,EnumType,nwords,ndigits,limits,option_type,is_option,is_result
+from .types import WIDTH,SIGNED,Aggregate,EnumType,nwords,ndigits,limits,option_type,is_option,is_result
 from .parser import Unsupported
+from .typed_ir import Node
 
 KEYWORDS={"let","var","require","if","else","end","narrow","u128"}
 @dataclass(frozen=True)
 class Value:
     typ:object
     d:tuple
+
+@dataclass
+class Cell:
+    value:Value
 
 class Lower:
     def __init__(self):
@@ -42,8 +47,8 @@ class Lower:
         n=self.new();r=n+"rel";z=n+"bool";self.emit(f"var {r} = 1")
         for x,y in zip(a.d,b.d):
             self.emit(f"if {x} < {y}",f"{r} = 0","else",f"if {x} > {y}",f"{r} = 2","end","end")
-        if a.typ=="i128":
-            sa=n+"sa";sb=n+"sb";self.emit(f"let {sa} = {a.d[3]} / {B//2}",f"let {sb} = {b.d[3]} / {B//2}",f"if {sa} != {sb}",f"if {sa} == 1",f"{r} = 0","else",f"{r} = 2","end","end")
+        if a.typ in SIGNED:
+            sa=n+"sa";sb=n+"sb";self.emit(f"let {sa} = {a.d[-1]} / {B//2}",f"let {sb} = {b.d[-1]} / {B//2}",f"if {sa} != {sb}",f"if {sa} == 1",f"{r} = 0","else",f"{r} = 2","end","end")
         rel={"==":f"{r} == 1","!=":f"{r} != 1","<":f"{r} == 0",">":f"{r} == 2","<=":f"{r} != 2",">=":f"{r} != 0"}[op]
         self.emit(f"var {z} = 0",f"if {rel}",f"{z} = 1","end")
         return self.val("bool",[z])
@@ -56,8 +61,12 @@ class Lower:
                 self.emit(f"{tmp} = {a.d[i]} + {b.d[i]} + {carry}",f"var {d} = {tmp} % {base}",f"{carry} = {tmp} / {base}")
             else:
                 self.emit(f"{tmp} = {b.d[i]} + {carry}",f"var {d} = 0",f"if {a.d[i]} >= {tmp}",f"{d} = {a.d[i]} - {tmp}",f"{carry} = 0","else",f"{d} = {base} + {a.d[i]} - {tmp}",f"{carry} = 1","end")
+        if a.typ in SIGNED:
+            sa,sb,sr,fail=(n+x for x in ("sa","sb","sr","fail"))
+            self.emit(f"let {sa} = {a.d[-1]} / {B//2}",f"let {sb} = {b.d[-1]} / {B//2}",f"let {sr} = {ds[-1]} / {B//2}",f"var {fail} = 0",f"if {sa} {'==' if op=='+' else '!='} {sb}",f"if {sr} != {sa}",f"{fail} = 1","end","end")
+            carry=fail
         if as_option:return self.checked_option(self.val(a.typ,ds),carry)
-        if fallback is None:self.emit(f"require {carry} == 0 else {201 if op=='+' else 202}")
+        if fallback is None:self.emit(f"require {carry} == 0 else {201 if op=='+' or a.typ in SIGNED else 202}")
         else:self.emit(f"if {carry} != 0",*(f"{d} = {f}" for d,f in zip(ds,fallback.d)),"end")
         return self.val(a.typ,ds)
     def multiply(self,a,b,fallback=None,widen=False,as_option=False):
@@ -125,7 +134,7 @@ class Lower:
         out=(self.val(t,q[:n]),self.val(t,r[:n]));self.cache[key]=out;return out
     def negate(self,a,checked=True):
         n=self.new();carry=n+"carry";tmp=n+"tmp";ds=[]
-        if checked:self.emit(f"if {a.d[3]} == {B//2}",f"require ({a.d[0]} | {a.d[1]} | {a.d[2]}) != 0 else 201","end")
+        if checked:self.emit(f"if {a.d[-1]} == {B//2}",f"require ({' | '.join(a.d[:-1])}) != 0 else 201","end")
         self.emit(f"var {carry} = 1",f"var {tmp} = 0")
         for i,d in enumerate(a.d):
             r=n+str(i);ds.append(r);self.emit(f"{tmp} = {B-1} - {d} + {carry}",f"let {r} = {tmp} % {B}",f"{carry} = {tmp} / {B}")
@@ -138,7 +147,11 @@ class Lower:
         return self.val(t,ds)
     def expr(self,node,env):
         op=node.op;t=node.typ;args=node.args
-        if op=="name":return env[args[0]]
+        if op=="name":
+            v=env[args[0]]
+            if isinstance(v,Cell):
+                copy=self.scratch(v.value.typ);self.set(copy,v.value);return copy
+            return v
         if op=="const":return self.constant(t,args[0])
         if op=="none":return self.scratch(t)
         if op=="some":
@@ -176,12 +189,36 @@ class Lower:
         if op=="aggregate":
             fields={k:self.expr(e,env) for k,e in args}
             return self.val(t,[fields[k] for k,_ in t.fields])
+        if op=="index":
+            a=self.expr(args[0],env);index=self.expr(args[1],env);v=self.scratch(t)
+            self.index_each(index,len(a.d),lambda i:self.set(v,a.d[i]))
+            return v
         if op=="field":
             a=self.expr(args[0],env);return a.d[[k for k,_ in a.typ.fields].index(args[1])]
-        if op=="call":
-            _,actual,params,body=args;vals=[self.expr(x,env) for x in actual];v=self.scratch(t)
-            self.block(body,dict((p,a) for (p,_),a in zip(params,vals)),v);return v
+        if op in ("call","mutcall"):
+            _,actual,params,body=args[:4];refs=dict(args[4]) if op=="mutcall" else {}
+            local={p:env[refs[p]] if p in refs else self.expr(x,env) for (p,_),x in zip(params,actual)}
+            v=self.scratch(t);self.block(body,local,v)
+            if refs:self.cache.clear()
+            return v
         if op in ("cast","widen","narrow"):return self.convert(t,self.expr(args[0],env),op=="narrow")
+        if op=="sign_extend":
+            a=self.expr(args[0],env);p=self.new()+"sign";self.emit(f"let {p} = ({a.d[-1]} / {B//2}) * {B-1}")
+            return self.val(t,a.d+(p,)*(ndigits(t)-len(a.d)))
+        if op=="popcount":
+            a=self.expr(args[0],env);n=self.new()+"count";self.emit(f"var {n} = 0")
+            for i,d in enumerate(a.d):
+                for j in range(min(32,WIDTH[a.typ]-32*i)):
+                    self.emit(f"{n} = {n} + ({d} / {1<<j}) % 2")
+            return self.val(t,[n])
+        if op=="bitnot":
+            a=self.expr(args[0],env);ds=[]
+            for i,d in enumerate(a.d):
+                p=self.new()+"inv";self.emit(f"let {p} = {(1<<min(32,WIDTH[t]-i*32))-1} - {d}");ds.append(p)
+            return self.val(t,ds)
+        if op=="neg_option":
+            a=self.expr(args[0],env);failed=self.compare("==",a,self.constant(a.typ,limits(a.typ)[0]))
+            return self.checked_option(self.negate(a,False),failed.d[0])
         if op=="wide_new":
             a,b=(self.expr(x,env) for x in args);return self.val(t,a.d+b.d)
         if op=="wide_mul":
@@ -198,10 +235,13 @@ class Lower:
         if op in ("lo","hi"):
             a=self.expr(args[0],env);return self.val(t,a.d[:4] if op=="lo" else a.d[4:])
         if op=="neg":return self.negate(self.expr(args[0],env))
-        if op=="abs":
-            a=self.expr(args[0],env);v=self.scratch("u128");self.set(v,self.val("u128",a.d))
-            p=self.new()+"sign";self.emit(f"let {p} = {a.d[3]} / {B//2}")
-            self.branch(p,lambda:self.set(v,self.val("u128",self.negate(a,False).d)));return v
+        if op in ("abs","wide_abs"):
+            a=self.expr(args[0],env)
+            if op=="wide_abs":
+                failed=self.compare("==",a,self.constant(a.typ,limits(a.typ)[0]));self.emit(f"require {failed.d[0]} == 0 else 200")
+            v=self.scratch(t);self.set(v,self.val(t,a.d))
+            p=self.new()+"sign";self.emit(f"let {p} = {a.d[-1]} / {B//2}")
+            self.branch(p,lambda:self.set(v,self.val(t,self.negate(a,False).d)));return v
         if op=="signum":
             a=self.expr(args[0],env);v=self.scratch("i128")
             nz=self.compare("!=",a,self.constant("i128",0));negative=self.compare("<",a,self.constant("i128",0))
@@ -227,16 +267,71 @@ class Lower:
             return v
         b=self.expr(args[1],env)
         if op in ("==","!=","<",">","<=",">="):return self.compare(op,a,b)
+        if op in ("&","|","^"):return self.bitwise(op,a,b)
+        if op in (">>","<<"):
+            # Fixed binary shift stages on two 32-bit limbs. Each
+            # intermediate fits u64; shifts discard out-shifted bits.
+            valid=self.compare("<",b,self.constant(b.typ,64));self.emit(f"require {valid.d[0]} == 1 else 204")
+            v=self.scratch(t);self.set(v,a)
+            for j in range(6):
+                step=1<<j;p=self.new()
+                self.emit(f"if ({b.d[0]} / {step}) % 2 == 1")
+                lo,hi=v.d
+                if step==32:
+                    self.emit(f"{lo} = {hi}",f"{hi} = 0") if op==">>" else self.emit(f"{hi} = {lo}",f"{lo} = 0")
+                elif op==">>":
+                    self.emit(f"{lo} = {lo} / {1<<step} + ({hi} % {1<<step}) * {1<<(32-step)}",f"{hi} = {hi} / {1<<step}")
+                else:
+                    self.emit(f"{hi} = ({hi} * {1<<step}) % {B} + {lo} / {1<<(32-step)}",f"{lo} = ({lo} * {1<<step}) % {B}")
+                self.emit("end")
+            return v
         if op in ("+","-"):return self.addsub(op,a,b)
         if op=="*":return self.multiply(a,b)
         if op in ("/","%"):
             q,r=self.divrem(a,b);return q if op=="/" else r
         raise Unsupported(f"unimplemented IR op {op}")
-    def block(self,stm,env,result):
+    def bitwise(self,op,a,b):
+        ds=[]
+        for x,y in zip(a.d,b.d):
+            p=self.new()+"bit";self.emit(f"let {p} = {x} {op} {y}");ds.append(p)
+        return self.val(a.typ,ds)
+    def index_each(self,index,count,fn):
+        valid=self.compare("<",index,self.constant(index.typ,count))
+        self.emit(f"require {valid.d[0]} == 1 else 204")
+        for j in range(count):
+            cond=self.compare("==",index,self.constant(index.typ,j))
+            self.branch(cond.d[0],lambda j=j:fn(j))
+    def assign_place(self,dest,path,rhs,env,operator=None):
+        if not path:self.set(dest,self.bitwise(operator,dest,rhs) if operator else rhs);return
+        k,*rest=path
+        if isinstance(k,int):self.assign_place(dest.d[k],rest,rhs,env,operator)
+        else:
+            idx=self.expr(k,env)
+            self.index_each(idx,len(dest.d),lambda j:self.assign_place(dest.d[j],rest,rhs,env,operator))
+    def block(self,stm,env,result,continuation=None):
         for i,s in enumerate(stm):
-            if s[0]=="let":
+            if s[0] in ("let","mutlet"):
                 v=self.expr(s[2],env)
+                if s[0]=="mutlet":
+                    cell=self.scratch(v.typ);self.set(cell,v);v=Cell(cell)
                 if s[1]!="_":env[s[1]]=v
+            elif s[0]=="own_param":
+                v=env[s[1]];cell=self.scratch(v.typ);self.set(cell,v);env[s[1]]=Cell(cell)
+            elif s[0] in ("assign","assign_bits"):
+                _,n,path,node=s[:4];rhs=self.expr(node,env);self.assign_place(env[n].value,path,rhs,env,s[4] if s[0]=="assign_bits" else None);self.cache.clear()
+            elif s[0]=="loop":
+                _,name,t,lo,hi,inner,while_mode=s
+                def advance(j):
+                    if j==hi:
+                        if while_mode:self.set(env[name].value,self.constant(t,hi))
+                        self.block(stm[i+1:],dict(env),result,continuation);return
+                    local=dict(env);local[name]=self.constant(t,j)
+                    self.block(inner,local,result,lambda:advance(j+1))
+                advance(lo);return
+            elif s[0]=="effect_if":
+                cond=self.expr(s[1],env)
+                def rest():self.block(stm[i+1:],dict(env),result,continuation)
+                self.branch(cond.d[0],lambda:self.block(s[2],dict(env),result,rest),lambda:self.block(s[3],dict(env),result,rest));return
             elif s[0]=="destructure":
                 v=self.expr(s[2],env)
                 for n,a in zip(s[1],v.d):
@@ -250,7 +345,7 @@ class Lower:
                     elif s[0]=="trydestructure":
                         for n,a in zip(s[1],v.d[1].d):
                             if n!="_":local[n]=a
-                    self.block(stm[i+1:],local,result)
+                    self.block(stm[i+1:],local,result,continuation)
                 def no():
                     blank=self.scratch(result.typ)
                     if is_result(result.typ):self.set(blank.d[2],v.d[2])
@@ -263,11 +358,12 @@ class Lower:
                 v=self.expr(s[2],env)
                 def yes():
                     local=dict(env);local[s[1]]=v.d[1];self.block(s[3],local,result)
-                self.branch(v.d[0].d[0],yes,lambda:self.block(stm[i+1:],dict(env),result));return
+                self.branch(v.d[0].d[0],yes,lambda:self.block(stm[i+1:],dict(env),result,continuation));return
             elif s[0]=="early":
                 cond=self.expr(s[1],env)
-                self.branch(cond.d[0],lambda:self.set(result,self.expr(s[2],env)),lambda:self.block(stm[i+1:],dict(env),result));return
+                self.branch(cond.d[0],lambda:self.set(result,self.expr(s[2],env)),lambda:self.block(stm[i+1:],dict(env),result,continuation));return
             else:raise Unsupported("unsupported lowered statement")
+        if continuation is not None:continuation();return
         raise Unsupported("incomplete lowering")
     def input(self,t,fields):
         if isinstance(t,Aggregate):

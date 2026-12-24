@@ -52,7 +52,7 @@ class Tests(unittest.TestCase):
     def test_unsupported_constructs(self):
         examples=[
             'fn x(a:usize)->usize{ a }',
-            'fn x(a:u128)->u128{ let mut x = a; x }',
+            'fn x(a:u128)->u128{ let x = a; x = a; x }',
             'fn x(a:u128)->u128{ foo(a) }',
             'fn x(a:u128)->u128{ while true {} a }',
             'unsafe fn x(a:u128)->u128{ a }',
@@ -72,7 +72,7 @@ class Tests(unittest.TestCase):
         with self.assertRaises(Unsupported):lex("/* not closed")
     def test_no_overwrite_and_complete_gate(self):
         with tempfile.TemporaryDirectory() as t:
-            root=Path(t);source=root/"x.rs";source.write_text("fn a(x:u64)->u64{x}\nfn b(x:usize)->usize{x}")
+            root=Path(t);source=root/"x.rs";source.write_text("fn a(x:u64)->u64{x}\nfn b(x:u64)->u64{foo(x)}")
             dest=root/"out"
             cmd=[sys.executable,str(ROOT/"rootbit-port"),"translate",str(source),"--out",str(dest)]
             p=subprocess.run(cmd+["--require-complete"],capture_output=True,text=True)

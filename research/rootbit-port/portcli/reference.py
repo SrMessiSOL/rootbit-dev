@@ -1,7 +1,12 @@
 """Typed IR integer interpreter and an independent, pinned Percolator oracle."""
 import itertools
 import random
-from .types import WIDTH,limits,Aggregate,EnumType,validate,zero,is_option,is_result
+from dataclasses import dataclass
+@dataclass
+class Cell:
+    value:object
+FALL=object()
+from .types import WIDTH,SIGNED,limits,Aggregate,EnumType,validate,zero,is_option,is_result
 
 class NoneReturned(Exception):pass
 class ErrReturned(Exception):
@@ -19,12 +24,13 @@ def checked(v,t,status=201):
 
 def cast(v,t):
     w=WIDTH[t];v%=1<<w
-    return v-(1<<w) if t=="i128" and v>>127 else v
+    return v-(1<<w) if t in SIGNED and v>>(w-1) else v
 
 def evaluate(node,env):
     op=node.op;args=node.args;t=node.typ
     if op=="const":return args[0]
-    if op=="name":return env[args[0]]
+    if op=="name":
+        v=env[args[0]];return v.value if isinstance(v,Cell) else v
     if op=="none":return zero(t)
     if op=="some":return (1,evaluate(args[0],env))
     if op=="ok":return (1,evaluate(args[0],env),zero(t.fields[2][1]))
@@ -48,11 +54,15 @@ def evaluate(node,env):
     if op=="if":return block(args[1] if evaluate(args[0],env) else args[2],dict(env))
     if op=="aggregate":
         fields={k:evaluate(x,env) for k,x in args};return tuple(fields[k] for k,_ in t.fields)
+    if op=="index":
+        a,idx=(evaluate(x,env) for x in args)
+        if not 0<=idx<len(a):raise Rejected(204)
+        return a[idx]
     if op=="field":
         a=evaluate(args[0],env);return a[[k for k,_ in args[0].typ.fields].index(args[1])]
-    if op=="call":
-        _,actual,params,body=args
-        local=dict((n,evaluate(x,env)) for (n,_),x in zip(params,actual))
+    if op in ("call","mutcall"):
+        _,actual,params,body=args[:4];refs=dict(args[4]) if op=="mutcall" else {}
+        local={n:env[refs[n]] if n in refs else evaluate(x,env) for (n,_),x in zip(params,actual)}
         try:return block(body,local)
         except NoneReturned:return zero(t)
         except ErrReturned as e:return (0,zero(t.fields[1][1]),e.error)
@@ -72,7 +82,13 @@ def evaluate(node,env):
         if q>=(1<<256):raise Rejected(201)
         return q,rem
     a=evaluate(args[0],env)
-    if op=="widen":return a
+    if op in ("widen","sign_extend"):return a
+    if op=="bitnot":return cast(~a,t)
+    if op=="popcount":return a.bit_count()
+    if op=="neg_option":return (1,-a) if validate(t.fields[1][1],-a) else zero(t)
+    if op=="wide_abs":
+        if a==-(1<<255):raise Rejected(200)
+        return abs(a)
     if op=="narrow":return checked(a,t)
     if op=="lo":return a&((1<<128)-1)
     if op=="hi":return a>>128
@@ -84,8 +100,12 @@ def evaluate(node,env):
     if op=="&&":return int(bool(a) and bool(evaluate(args[1],env)))
     if op=="||":return int(bool(a) or bool(evaluate(args[1],env)))
     b=evaluate(args[1],env)
+    if op in ("&","|","^"):return {"&":a&b,"|":a|b,"^":a^b}[op]
+    if op in (">>","<<"):
+        if b>=64:raise Rejected(204)
+        return cast(a<<b if op=="<<" else a>>b,t)
     if op=="+":return checked(a+b,t)
-    if op=="-":return checked(a-b,t,202)
+    if op=="-":return checked(a-b,t,201 if t in SIGNED else 202)
     if op=="*":return checked(a*b,t)
     if op=="mul_or":
         v=a*b;return v if v<=limits(t)[1] else evaluate(args[2],env)
@@ -100,11 +120,29 @@ def evaluate(node,env):
     if op==">=":return int(a>=b)
     raise ValueError(f"unknown interpreter operation {op}")
 
-def block(stmts,env):
+def block(stmts,env,fallthrough=False):
     for s in stmts:
-        if s[0]=="let":
+        if s[0] in ("let","mutlet"):
             v=evaluate(s[2],env)
-            if s[1]!="_":env[s[1]]=v
+            if s[1]!="_":env[s[1]]=Cell(v) if s[0]=="mutlet" else v
+        elif s[0]=="own_param":env[s[1]]=Cell(env[s[1]])
+        elif s[0] in ("assign","assign_bits"):
+            _,n,path,node=s[:4];rhs=evaluate(node,env)
+            def update(value,path):
+                if not path:return (value&rhs if s[4]=="&" else value|rhs) if s[0]=="assign_bits" else rhs
+                k,*rest=path;idx=k if isinstance(k,int) else evaluate(k,env)
+                if not 0<=idx<len(value):raise Rejected(204)
+                return value[:idx]+(update(value[idx],rest),)+value[idx+1:]
+            env[n].value=update(env[n].value,path)
+        elif s[0]=="loop":
+            _,name,t,lo,hi,inner,while_mode=s
+            for j in range(lo,hi):
+                scope=dict(env);scope[name]=j;v=block(inner,scope,True)
+                if v is not FALL:return v
+            if while_mode:env[name].value=hi
+        elif s[0]=="effect_if":
+            v=block(s[2] if evaluate(s[1],env) else s[3],dict(env),True)
+            if v is not FALL:return v
         elif s[0]=="destructure":
             v=evaluate(s[2],env)
             for n,a in zip(s[1],v):
@@ -128,6 +166,7 @@ def block(stmts,env):
                 local=dict(env);local[s[1]]=v;return block(s[3],local)
         elif s[0]=="early":
             if evaluate(s[1],env):return evaluate(s[2],env)
+    if fallthrough:return FALL
     raise ValueError("missing return path")
 
 def run(params,ret,stmts,args):
@@ -148,17 +187,37 @@ U=(1<<128)-1
 I=(1<<127)-1
 U256=(1<<256)-1
 CODEC_COUNTS={"bool":2,"side":2,"side_mode":3,"asset_lifecycle":6,"market_mode":3,"backing_bucket_status":4,"recovery_reason":8}
-V16_NAMES={"backing_domain_fee_split_for_lien_delta_num","apply_backing_utilization_fee_charge","liquidation_risk_notional_ceil","risk_notional_ceil","trade_notional_floor","trade_fee_notional_ceil","checked_fee_bps","liquidation_fee_for_close","liquidation_fee_from_raw_fee","validate_basis_or_zero","validate_basis","social_loss_book_split","loss_weight_for_basis","v16_domain_count_for_market_slots","v16_domain_pair_for_asset_index","trade_preflight_risk_gate","asset_risk_increase_gate","adjust_u128","signed_position","opposite_side","fraction_ge","validate_non_min_i128","validate_fee_credits"} | {f"{direction}_{kind}" for direction in ("encode","decode") for kind in CODEC_COUNTS}
-PERCO_NAMES=V16_NAMES|{"checked_mul_div_ceil_u256","div_rem_u256","ceil_div_positive_checked","mul_div_floor_u256","mul_div_floor_u256_with_rem","mul_div_ceil_u256","saturating_mul_u256_u64","wide_mul_div_floor_u128","encode_bool","liquidation_uncovered_loss_after_principal","same_side_risk_reduction_or_flat_obligation","pending_domain_loss_barrier_blocks_position_change","mul_div_floor_u128","mul_div_ceil_u128","floor_div_signed_conservative_i128","fee_debt_u128_checked","saturating_mul_u128_u64","trade_account_requires_initial_margin"}
+V16_NAMES={"active_bitmap_with_cleared","liquidation_remaining_active_bitmap_after_close","uncovered_loss_remains_with_open_risk","unattributed_loss_lock_after_pnl","add_non_min_i128","margin_requirement","active_bitmap_is_empty","active_bitmap_get","active_bitmap_count_ones","backing_domain_fee_split_for_lien_delta_num","apply_backing_utilization_fee_charge","liquidation_risk_notional_ceil","risk_notional_ceil","trade_notional_floor","trade_fee_notional_ceil","checked_fee_bps","liquidation_fee_for_close","liquidation_fee_from_raw_fee","validate_basis_or_zero","validate_basis","social_loss_book_split","loss_weight_for_basis","v16_domain_count_for_market_slots","v16_domain_pair_for_asset_index","trade_preflight_risk_gate","asset_risk_increase_gate","adjust_u128","signed_position","opposite_side","fraction_ge","validate_non_min_i128","validate_fee_credits"} | {f"{direction}_{kind}" for direction in ("encode","decode") for kind in CODEC_COUNTS}
+PERCO_NAMES=V16_NAMES|{"floor_div_signed_conservative","wide_signed_mul_div_floor","wide_signed_mul_div_floor_from_k_pair","checked_mul_div_ceil_u256","div_rem_u256","ceil_div_positive_checked","mul_div_floor_u256","mul_div_floor_u256_with_rem","mul_div_ceil_u256","saturating_mul_u256_u64","wide_mul_div_floor_u128","encode_bool","liquidation_uncovered_loss_after_principal","same_side_risk_reduction_or_flat_obligation","pending_domain_loss_barrier_blocks_position_change","mul_div_floor_u128","mul_div_ceil_u128","floor_div_signed_conservative_i128","fee_debt_u128_checked","saturating_mul_u128_u64","trade_account_requires_initial_margin"}
 
 def percolator_math(name,args):
     # Independent mathematical contracts: no evaluation of generated IR
     # and no Rust toolchain required. Exact pinned Rust is a separate gate.
     # V16Result values are returned as tagged data, not runtime rejections.
+    if name=="active_bitmap_is_empty":return 0,int(args[0][0]==0)
+    if name=="active_bitmap_get":return 0,int(args[1]<16 and bool(args[0][0]&(1<<args[1])))
+    if name=="active_bitmap_count_ones":return 0,args[0][0].bit_count()
+    if name in ("active_bitmap_with_cleared","liquidation_remaining_active_bitmap_after_close"):
+        bitmap,index=args[:2]
+        if name=="liquidation_remaining_active_bitmap_after_close" and args[2]!=args[3]:return 0,(1,bitmap,0)
+        if index>=16:return 0,(0,(0,),0)
+        return 0,(1,(bitmap[0]&~(1<<index),),0)
+    if name=="uncovered_loss_remains_with_open_risk":
+        pnl,capital,bitmap=args
+        return 0,int(pnl<0 and -pnl>capital and bitmap[0]!=0)
+    if name=="unattributed_loss_lock_after_pnl":
+        locked,bitmap,pnl=args
+        return 0,int(pnl<0 and (locked or bitmap[0].bit_count()>1))
+    if name=="add_non_min_i128":
+        q=sum(args)
+        return 0,(1,q,0) if -I<=q<=I else (0,0,1)
     def ok(v):return 0,(1,v,0)
     def err(v,e):return 0,(0,v,e)
     def ceil(n,d):return (n+d-1)//d
     def fit(v):return ok(v) if 0<=v<=U else err(0,1)
+    if name=="margin_requirement":
+        n,b,f=args
+        return fit(max(ceil(n*b,10000),f)) if n else ok(0)
     if name=="backing_domain_fee_split_for_lien_delta_num":
         n,fee,ins=args;z=(0,0,0,0)
         if fee>10000 or ins>10000 or n%10**12:return err(z,0)
@@ -251,6 +310,30 @@ def percolator_math(name,args):
         if p>U:return 201,0
         q,r=divmod(p,d)
         return 0,q+(name.endswith("ceil_u128") and r!=0)
+    if name=="floor_div_signed_conservative":
+        n,d=args
+        if not d:return 200,0
+        q=n//d
+        # Pinned Rust rejects MIN when it tries to negate the raw quotient.
+        return (201,0) if q==-(1<<255) else (0,q)
+    if name=="wide_signed_mul_div_floor":
+        a,k,d=args
+        if not d:return 200,0
+        if not a or not k:return 0,0
+        if k==-(1<<255):return 200,0
+        q,r=divmod(a*abs(k),d)
+        if q>U256:return 201,0
+        if k>=0:return 0,cast(q,"I256")
+        q+=bool(r)
+        if q>U256 or q==1<<255:return 201,0
+        return 0,-cast(q,"I256")
+    if name=="wide_signed_mul_div_floor_from_k_pair":
+        a,kt,kn,d=args
+        if not d:return 200,0
+        q=a*(kn-kt)//d
+        if abs(q)>U:return 201,0
+        if abs(q)>I:return 200,0
+        return 0,q
     if name=="floor_div_signed_conservative_i128":
         n,d=args
         if d==0:return 200,0
@@ -270,7 +353,7 @@ def edges(t):
     if t=="bool":return [0,1]
     if t=="u8":return list(range(256))
     lo,hi=limits(t)
-    if t=="i128":return [lo,lo+1,-(1<<64),-1,0,1,1<<64,hi-1,hi]
+    if t in SIGNED:return [lo,lo+1,-(1<<128) if t=="I256" else -(1<<64),-1,0,1,1<<64,hi-1,hi]
     return list(dict.fromkeys(v for v in [0,1,2,(1<<32)-1,1<<32,(1<<64)-1,1<<64,*([(1<<128)-1,1<<128,(1<<192)-1,1<<192] if t in ("U256","U512") else []),hi-1,hi] if lo<=v<=hi))
 def filled(t,v):
     return tuple(filled(x,v) for _,x in t.fields) if isinstance(t,Aggregate) else min(v,len(t.variants)-1) if isinstance(t,EnumType) else v
@@ -279,7 +362,7 @@ def random_value(t,i,rng):
     if isinstance(t,EnumType):return rng.randrange(len(t.variants))
     lo,hi=limits(t)
     if t=="bool":return rng.randrange(2)
-    if i%3==0:return rng.randrange(max(lo,-(1<<64)+1 if t=="i128" else 0),min(hi,(1<<64)-1)+1)
+    if i%3==0:return rng.randrange(max(lo,-(1<<64)+1 if t in SIGNED else 0),min(hi,(1<<64)-1)+1)
     if i%3==1:return rng.randrange(lo,hi+1)
     return rng.choice(edges(t))
 
@@ -307,6 +390,9 @@ def cases(params,samples,seed):
 
 def percolator_cases(name):
     """Supplement full-width/fuzz vectors with domain-scale accepted cases."""
+    if name=="active_bitmap_with_cleared":return [((word,),i) for word in (0,1,0x8000,0xffff,(1<<64)-1) for i in range(18)]
+    if name=="liquidation_remaining_active_bitmap_after_close":return [((0xffff,),i,a,b) for i in range(18) for a,b in ((0,0),(1,1),(1,2),(2,1))]
+    if name=="active_bitmap_get":return [((word,),i) for word in (0,1,0x8000,0xffff,1<<63,U & ((1<<64)-1)) for i in range(18)]
     if name=="backing_domain_fee_split_for_lien_delta_num":return [(a*10**12,f,i) for a in (0,1,100,10**15) for f in (0,25,10000) for i in (0,5000,10000)]
     if name=="apply_backing_utilization_fee_charge":return [(100,80,20,5,30),(100,10,20,5,30),(100,80,U,5,30),(100,80,20,-1,30)]
     if name in ("risk_notional_ceil","liquidation_risk_notional_ceil","trade_notional_floor","trade_fee_notional_ceil"):return [(1,1),(10**6,10**6),(10**14,10**12),(10**14+1,1),(1,10**12+1),(U,2)]

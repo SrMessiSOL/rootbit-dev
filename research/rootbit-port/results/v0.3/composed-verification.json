@@ -1,0 +1,156 @@
+{
+  "port_version": "0.3.0",
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "source_manifest_sha256": "c701ce01859d11c183aea0a4a6994de45e4bbab4973e39174f537d83079dba55",
+  "functions": {
+    "checked_total": {
+      "cases": 103,
+      "accepted": 92,
+      "expected_rejections": {
+        "201": 11
+      },
+      "artifact": "checked_total_cb4c3890"
+    },
+    "pair_total": {
+      "cases": 65,
+      "accepted": 59,
+      "expected_rejections": {
+        "201": 6
+      },
+      "artifact": "pair_total_8ba1b291"
+    },
+    "guarded_total": {
+      "cases": 141,
+      "accepted": 139,
+      "expected_rejections": {
+        "201": 2
+      },
+      "artifact": "guarded_total_1adaba1d"
+    },
+    "update_pair": {
+      "cases": 122,
+      "accepted": 109,
+      "expected_rejections": {
+        "201": 13
+      },
+      "artifact": "update_pair_c38a8ab2"
+    },
+    "snapshot_with_epoch": {
+      "cases": 104,
+      "accepted": 104,
+      "expected_rejections": {},
+      "artifact": "snapshot_with_epoch_cb46b4af"
+    },
+    "split_value": {
+      "cases": 121,
+      "accepted": 112,
+      "expected_rejections": {
+        "200": 9
+      },
+      "artifact": "split_value_701f149c"
+    },
+    "combine_split": {
+      "cases": 121,
+      "accepted": 112,
+      "expected_rejections": {
+        "200": 9
+      },
+      "artifact": "combine_split_2db61dc1"
+    },
+    "eager_call": {
+      "cases": 89,
+      "accepted": 58,
+      "expected_rejections": {
+        "201": 31
+      },
+      "artifact": "eager_call_106157fb"
+    },
+    "accept_second": {
+      "cases": 54,
+      "accepted": 54,
+      "expected_rejections": {},
+      "artifact": "accept_second_7f6c728a"
+    },
+    "small_product": {
+      "cases": 1361,
+      "accepted": 1361,
+      "expected_rejections": {},
+      "artifact": "small_product_a7053cb3"
+    },
+    "bool_code": {
+      "cases": 2,
+      "accepted": 2,
+      "expected_rejections": {},
+      "artifact": "bool_code_fe227acc"
+    },
+    "low_byte": {
+      "cases": 49,
+      "accepted": 49,
+      "expected_rejections": {},
+      "artifact": "low_byte_387009fb"
+    },
+    "choose_record": {
+      "cases": 124,
+      "accepted": 124,
+      "expected_rejections": {},
+      "artifact": "choose_record_655f4f7d"
+    },
+    "checked_record_total": {
+      "cases": 65,
+      "accepted": 65,
+      "expected_rejections": {},
+      "artifact": "checked_record_total_f5d93bff"
+    },
+    "optional_increment": {
+      "cases": 139,
+      "accepted": 139,
+      "expected_rejections": {},
+      "artifact": "optional_increment_3f1c1607"
+    },
+    "optional_tuple": {
+      "cases": 121,
+      "accepted": 121,
+      "expected_rejections": {},
+      "artifact": "optional_tuple_998d3f2a"
+    },
+    "unpack_optional": {
+      "cases": 121,
+      "accepted": 121,
+      "expected_rejections": {},
+      "artifact": "unpack_optional_df3212d5"
+    },
+    "transition_direction": {
+      "cases": 3,
+      "accepted": 3,
+      "expected_rejections": {},
+      "artifact": "transition_direction_0a82303c"
+    },
+    "require_active": {
+      "cases": 3,
+      "accepted": 3,
+      "expected_rejections": {},
+      "artifact": "require_active_8ba4aabd"
+    },
+    "adjusted_snapshot": {
+      "cases": 125,
+      "accepted": 125,
+      "expected_rejections": {},
+      "artifact": "adjusted_snapshot_67674ed7"
+    }
+  },
+  "cases": 3033,
+  "lite_svm_passed": 3033,
+  "local_simulator": false,
+  "oracle": "typed IR interpreter",
+  "rust_reference": {
+    "status": "not_requested",
+    "cases": 0
+  },
+  "complete_input_subset": false,
+  "full_repository_translation": false,
+  "blocked_functions": 0,
+  "nested_fn_tokens_not_analyzed": 0,
+  "unclassified_top_level_tokens": 12,
+  "scope": "pure value functions; inlined call graph and hash-pinned wide adapters; accepted output bytes and expected custom errors; no runtime rejection state"
+}

@@ -1,13 +1,13 @@
 """Typed, immutable Rust value IR and conservative same-module resolver."""
 from dataclasses import dataclass
-from .parser import Unsupported,Parser,parse,struct_inventory,enum_inventory
+from .parser import Unsupported,Parser,parse,struct_inventory,enum_inventory,inherent_methods
 from .linker import module_items
-from .types import WIDTH,PRIMITIVE,Aggregate,EnumType,tuple_type,option_type,is_option,result_type as result_type_of,is_result,is_variant,limits,nwords
+from .types import WIDTH,SIGNED,PRIMITIVE,Aggregate,EnumType,tuple_type,array_type,is_array,option_type,is_option,result_type as result_type_of,is_result,is_variant,limits,nwords
 
 NUM=set(WIDTH)
-UNSIGNED=set(WIDTH)-{"i128"}
+UNSIGNED=set(WIDTH)-SIGNED
 COMPARISONS={"==","!=","<",">","<=",">="}
-WIDE={"U256","U512"}
+WIDE={"U256","U512","I256"}
 
 @dataclass(frozen=True)
 class Node:
@@ -37,9 +37,17 @@ class Resolver:
             self.functions[f.name]=f
         self.types=(set(self.raw)|set(self.enums))-self.blocked
         if wide:self.types|=WIDE
+        self.types.add("usize")
         if production:
-            self.types.add("usize")
+            self.types.add("V16ActiveBitmap") if "pub type V16ActiveBitmap = [u64; V16_ACTIVE_BITMAP_WORDS];" in source else None
             if "pub type V16Result<T> = core::result::Result<T, V16Error>;" in source:self.types.add("V16Result")
+        owners=set(self.raw)-self.blocked
+        if production and "struct V16Core;" in source:owners.add("V16Core")
+        self.methods,self.receivers,amb=inherent_methods(source,owners) if source else ({},{},set())
+        self.duplicate|=amb;self.functions.update(self.methods)
+    def method_label(self,t,m):
+        label=t.name+"::"+m if isinstance(t,Aggregate) else ""
+        return label if label in self.methods and self.receivers.get(label) else None
     def bind(self,name,target,module,is_const):
         table=self.const_imports if is_const else self.imports
         if name in table or name in self.functions or name in self.constants:
@@ -68,6 +76,12 @@ class Resolver:
         finally:self.constant_active.remove(name)
     def resolve_type(self,t):
         if isinstance(t,(Aggregate,EnumType)):return t
+        if isinstance(t,tuple) and t[0]=="array":
+            n=static_int(t[2],self)
+            check(1<=n<=32,"fixed array size must be 1..32")
+            out=array_type(self.resolve_type(t[1]),n);check(nwords(out)<=32,"array exceeds ABI limit");return out
+        if t=="V16ActiveBitmap" and self.production and t in self.types:
+            return self.resolve_type(("array","u64",("name","V16_ACTIVE_BITMAP_WORDS")))
         if isinstance(t,tuple) and t[0]=="result":
             ok,err=self.resolve_type(t[1]),self.resolve_type(t[2])
             check(isinstance(err,EnumType),"Result error must be a unit enum")
@@ -77,7 +91,7 @@ class Resolver:
             v=self.resolve_type(t[1]);check(nwords(v)<32,"Option exceeds ABI limit");return option_type(v)
         if isinstance(t,tuple) and t[0]=="tuple":
             out=tuple_type(tuple(self.resolve_type(x) for x in t[1]));check(nwords(out)<=32,"aggregate exceeds 32 ABI words");return out
-        if t in PRIMITIVE or (self.wide and t in WIDE) or (self.production and t=="usize"):return t
+        if t in PRIMITIVE or (self.wide and t in WIDE) or t=="usize":return t
         if t in self.enums and t not in self.blocked:return EnumType(t,self.enums[t])
         check(t in self.types and t not in self.blocked,f"unsupported type {t}")
         if t in self.structs:return self.structs[t]
@@ -98,11 +112,13 @@ class Resolver:
         p=parse(f,self.types)
         p.params=[(n,self.resolve_type(t)) for n,t in p.params];p.ret=self.resolve_type(p.ret)
         return p
-    def resolve(self,name):
+    def resolve(self,name,allow_ref=False):
         if name in self.imports:
+            check(not allow_ref,"mutable borrow across modules unsupported")
             check(name not in self.duplicate,"ambiguous imported function");return self.imports[name][0].resolve(name)
         check(name in self.functions and name not in self.duplicate,f"unknown/ambiguous same-module call {name}")
-        if name in self.cache:return self.cache[name]
+        key=(name,allow_ref)
+        if key in self.cache:return self.cache[key]
         check(name not in self.active,"recursive calls unsupported")
         check(len(self.active)<12,"call-depth limit")
         self.active.append(name)
@@ -116,9 +132,18 @@ class Resolver:
                 body=(("result",Node(rt,"wide_divrem",(a,b,))),)
                 res=(ps,rt,body)
             else:
-                p=self.parse(self.functions[name]);res=type_function(p,self)
-            self.cache[name]=res;return res
+                p=self.parse(self.functions[name]);res=type_function(p,self,allow_ref)
+            self.cache[key]=res;return res
         finally:self.active.pop()
+
+def static_int(e,r):
+    from .reference import evaluate,Rejected
+    n=type_expr(e,{},hint(e,{},r) or "usize",r)
+    check(n.typ in UNSIGNED,"static integer bound required")
+    def valid(x):return x.op in {"const","cast","+","-","*","/","%"} and all(valid(a) for a in x.args if isinstance(a,Node))
+    check(valid(n),"nonconstant loop/array bound")
+    try:return evaluate(n,{})
+    except Rejected:raise Unsupported("static bound arithmetic failed")
 
 def hint(e,env,r):
     op=e[0]
@@ -130,6 +155,13 @@ def hint(e,env,r):
     if op=="struct":return r.resolve_type(e[1])
     if op=="tuple":
         ts=tuple(hint(x,env,r) for x in e[1]);return tuple_type(ts) if all(t is not None for t in ts) else None
+    if op in ("array","repeat"):
+        xs=e[1] if op=="array" else (e[1],)
+        ty=next((hint(x,env,r) for x in xs if hint(x,env,r) is not None),None)
+        n=len(xs) if op=="array" else static_int(e[2],r)
+        return array_type(ty,n) if ty and 1<=n<=32 else None
+    if op=="index":
+        t=hint(e[1],env,r);return t.fields[0][1] if is_array(t) else None
     if op=="field":
         t=hint(e[1],env,r)
         if isinstance(t,Aggregate):return dict(t.fields).get(e[2])
@@ -144,19 +176,27 @@ def hint(e,env,r):
         if f==("name","Some") and len(e[2])==1:
             t=hint(e[2][0],env,r);return option_type(t) if t is not None else None
         if f[0]=="name" and f[1] not in env and r.has_call(f[1]):return r.resolve(f[1])[1]
+        if f[0]=="path" and f[1]+"::"+f[2] in r.methods:return r.resolve(f[1]+"::"+f[2])[1]
         if f[0]=="path" and f[2]=="from" and f[1] in PRIMITIVE-{"bool"}:return f[1]
         if f[0]=="path" and r.wide:
             if f[1]=="U256" and f[2] in ("from_u64","from_u128","new"):return "U256"
             if f[1:]==("U512","mul_u256"):return "U512"
-    if op=="unary":return "bool" if e[1]=="!" else hint(e[2],env,r)
+            if f[1]=="I256" and f[2] in ("from_i128","from_u128","from_raw_u256"):return "I256"
+    if op=="unary":return hint(e[2],env,r)
     if op=="binary":
         if e[1] in COMPARISONS or e[1] in ("&&","||"):return "bool"
         return hint(e[2],env,r) or hint(e[3],env,r)
     if op=="method":
         recv,m=e[1:3]
+        label=r.method_label(hint(recv,env,r),m)
+        if label:return r.resolve(label)[1]
+        if m=="len" and is_array(hint(recv,env,r)):return "usize"
+        if m=="count_ones":return "u32"
         if m in ("unsigned_abs","lo","hi"):return "u128"
         if m=="signum":return "i128"
-        if m=="is_zero":return "bool"
+        if m in ("is_zero","is_negative","is_positive"):return "bool"
+        if m in ("abs_u256","as_raw_u256"):return "U256"
+        if m=="checked_neg":return option_type(hint(recv,env,r))
         if m=="div_rem_by_u256":return tuple_type(("U256","U256"))
         if m=="checked_div_rem_by_u256":return option_type(tuple_type(("U256","U256")))
         if m in ("checked_add","checked_sub","checked_mul"):
@@ -187,11 +227,11 @@ def type_expr(e,env,expected=None,r=None):
     r=r or Resolver();op=e[0]
     te=lambda x,t=None:type_expr(x,env,t,r)
     if op=="literal":
-        t=e[2] or expected;check(t in PRIMITIVE-{"bool"} or t=="usize" and r.production,"unresolved integer literal type");node=const(t,e[1])
+        t=e[2] or expected;check(t in PRIMITIVE-{"bool"} or t=="usize","unresolved integer literal type");node=const(t,e[1])
     elif op=="constant":
         t=r.resolve_type(e[1]);check(t in NUM,"unsupported constant")
-        check(e[2] in (("MAX","MIN") if t not in WIDE else ("MAX","ZERO","ONE")),"unsupported constant")
-        node=const(t,limits(t)[1] if e[2]=="MAX" else limits(t)[0] if e[2]=="MIN" else int(e[2]=="ONE"))
+        check(e[2] in (("MAX","MIN") if t not in WIDE else ("MAX","MIN","ZERO","ONE","MINUS_ONE") if t=="I256" else ("MAX","ZERO","ONE")),"unsupported constant")
+        node=const(t,limits(t)[1] if e[2]=="MAX" else limits(t)[0] if e[2]=="MIN" else -1 if e[2]=="MINUS_ONE" else int(e[2]=="ONE"))
     elif op=="variant":
         t=r.resolve_type(e[1]);check(isinstance(t,EnumType) and e[2] in t.variants,"unbound enum variant")
         node=const(t,t.variants.index(e[2]))
@@ -201,6 +241,17 @@ def type_expr(e,env,expected=None,r=None):
         elif e[1] in env:node=Node(env[e[1]],"name",(e[1],))
         else:node=r.constant(e[1])
     elif op=="bool":node=const("bool",int(e[1]))
+    elif op in ("array","repeat"):
+        t=expected or hint(e,env,r);check(is_array(t),"array type unresolved")
+        n=static_int(e[2],r) if op=="repeat" else len(e[1]);check(n==len(t.fields),"array length mismatch")
+        xs=e[1] if op=="array" else (e[1],)*n
+        check(len(xs)==len(t.fields),"array length mismatch")
+        if op=="repeat":
+            inner=te(e[1],t.fields[0][1]);check(inner.op=="const","array repeat currently requires a constant scalar")
+        node=Node(t,"aggregate",tuple((k,te(x,ft)) for (k,ft),x in zip(t.fields,xs)))
+    elif op=="index":
+        a=te(e[1],hint(e[1],env,r));check(is_array(a.typ),"index requires fixed array")
+        idx=te(e[2],"usize");node=Node(a.typ.fields[0][1],"index",(a,idx))
     elif op=="tuple":
         t=expected or hint(e,env,r);check(isinstance(t,Aggregate) and t.name=="tuple" and len(t.fields)==len(e[1]),"tuple type/arity mismatch")
         node=Node(t,"aggregate",tuple((k,te(x,ft)) for (k,ft),x in zip(t.fields,e[1])))
@@ -226,6 +277,10 @@ def type_expr(e,env,expected=None,r=None):
             name=path[1];check(name not in env,"indirect/shadowed call")
             ps,t,body=r.resolve(name);check(len(ps)==len(args),"call arity mismatch")
             node=Node(t,"call",(r.call_label(name),tuple(te(x,ft) for x,(_,ft) in zip(args,ps)),tuple(ps),body))
+        elif path[1]+"::"+path[2] in r.methods:
+            label=path[1]+"::"+path[2];ps,t,body=r.resolve(label)
+            check(len(ps)==len(args),"associated method arity mismatch")
+            node=Node(t,"call",(label,tuple(te(x,ft) for x,(_,ft) in zip(args,ps)),tuple(ps),body))
         elif path[1] in PRIMITIVE-{"bool"} and path[2]=="from":
             t=path[1];check(len(args)==1,"from arity mismatch");a=te(args[0],hint(args[0],env,r))
             check(a.typ=="bool" or (a.typ in PRIMITIVE-{"bool","i128"} and t!="i128" and WIDTH[a.typ]<=WIDTH[t]),"unbound primitive From conversion")
@@ -234,18 +289,19 @@ def type_expr(e,env,expected=None,r=None):
             check(r.wide,"unresolved associated call")
             typ,method=path[1:]
             signatures={("U256","from_u64"):(("u64",),"U256","widen"),("U256","from_u128"):(("u128",),"U256","widen"),
+                        ("I256","from_i128"):(("i128",),"I256","sign_extend"),("I256","from_u128"):(("u128",),"I256","widen"),("I256","from_raw_u256"):(("U256",),"I256","cast"),
                         ("U256","new"):(("u128","u128"),"U256","wide_new"),("U512","mul_u256"):(("U256","U256"),"U512","wide_mul")}
             check((typ,method) in signatures,"unbound wide constructor")
             ps,t,k=signatures[(typ,method)];check(len(ps)==len(args),"constructor arity mismatch")
             node=Node(t,k,tuple(te(x,ft) for x,ft in zip(args,ps)))
     elif op=="cast":
         t=r.resolve_type(e[2]);a=te(e[1],hint(e[1],env,r))
-        check(a.typ in PRIMITIVE|({"usize"} if r.production else set()) and t in (PRIMITIVE-{"bool"})|({"usize"} if r.production else set()),"unsupported cast")
+        check(a.typ in PRIMITIVE|{"usize"} and t in (PRIMITIVE-{"bool"})|{"usize"},"unsupported cast")
         node=Node(t,"cast",(a,))
     elif op=="unary":
-        operator=e[1];a=te(e[2],"bool" if operator=="!" else expected or hint(e[2],env,r))
-        check(a.typ==("i128" if operator=="-" else "bool"),"unsupported unary operand")
-        node=Node(a.typ,"neg" if operator=="-" else "not",(a,))
+        operator=e[1];a=te(e[2],hint(e[2],env,r) or expected)
+        check(a.typ in SIGNED if operator=="-" else a.typ=="bool" or a.typ in UNSIGNED,"unsupported unary operand")
+        node=Node(a.typ,"neg" if operator=="-" else "not" if a.typ=="bool" else "bitnot",(a,))
     elif op=="binary":
         symbol,left,right=e[1:]
         if symbol in ("&&","||"):operand=result="bool"
@@ -254,24 +310,42 @@ def type_expr(e,env,expected=None,r=None):
             check(operand in NUM or ((operand=="bool" or isinstance(operand,EnumType)) and symbol in ("==","!=")),"unresolved/unsupported operand type")
             result="bool" if symbol in COMPARISONS else operand
             if symbol not in COMPARISONS:check(operand in UNSIGNED and operand!="U512","signed or unsupported arithmetic")
-        node=Node(result,symbol,(te(left,operand),te(right,operand)))
+        if symbol in (">>","<<"):
+            check(operand in {"u64","usize"},"shift currently limited to 64-bit unsigned values")
+            b=te(right,hint(right,env,r) or operand);check(b.typ in UNSIGNED and WIDTH[b.typ]<=64,"invalid shift count")
+            node=Node(result,symbol,(te(left,operand),b))
+        else:node=Node(result,symbol,(te(left,operand),te(right,operand)))
     elif op=="method":
         recv,m,args=e[1:];rt=hint(recv,env,r)
-        if m in ("unsigned_abs","signum"):
+        label=r.method_label(rt,m)
+        if label:
+            ps,t,body=r.resolve(label);check(len(ps)==len(args)+1,"method arity mismatch")
+            node=Node(t,"call",(label,tuple(te(x,ft) for x,(_,ft) in zip((recv,*args),ps)),tuple(ps),body))
+        elif m=="len":
+            check(is_array(rt) and not args,"len requires fixed array");node=const("usize",len(rt.fields))
+        elif m=="count_ones":
+            check(rt in {"u8","u16","u32","u64","usize","u128"} and not args,"count_ones requires primitive unsigned");node=Node("u32","popcount",(te(recv,rt),))
+        elif m in ("unsigned_abs","signum"):
             check(not args,"unexpected arguments");node=Node("u128" if m=="unsigned_abs" else "i128","abs" if m=="unsigned_abs" else "signum",(te(recv,"i128"),))
         elif m in ("saturating_add","saturating_sub","saturating_mul"):
             check(rt in UNSIGNED and rt!="U512" and len(args)==1,"unsupported saturating arithmetic")
             a,b=te(recv,rt),te(args[0],rt);op2={"saturating_add":"+","saturating_sub":"-","saturating_mul":"*"}[m]
             node=Node(rt,"arith_or",(op2,a,b,const(rt,0 if op2=="-" else limits(rt)[1])))
+        elif m in ("is_negative","is_positive","abs_u256","as_raw_u256","checked_neg"):
+            check(r.wide and rt=="I256" and not args,"unbound signed wide accessor")
+            a=te(recv,rt)
+            if m in ("is_negative","is_positive"):node=Node("bool","<" if m=="is_negative" else ">",(a,const(rt,0)))
+            elif m=="checked_neg":node=Node(option_type(rt),"neg_option",(a,))
+            else:node=Node("U256","wide_abs" if m=="abs_u256" else "cast",(a,))
         elif m in ("is_zero","lo","hi"):
-            check(r.wide and rt=="U256" and not args,"unbound wide accessor")
-            a=te(recv,"U256");node=Node("bool","==",(a,const("U256",0))) if m=="is_zero" else Node("u128",m,(a,))
+            check(r.wide and (rt=="U256" or rt=="I256" and m=="is_zero") and not args,"unbound wide accessor")
+            a=te(recv,rt);node=Node("bool","==",(a,const(rt,0))) if m=="is_zero" else Node("u128",m,(a,))
         elif m in ("div_rem_by_u256","checked_div_rem_by_u256"):
             check(r.wide and rt=="U512" and len(args)==1,"unbound wide division")
             t=tuple_type(("U256","U256"));checked=m.startswith("checked")
             node=Node(option_type(t) if checked else t,"wide_divrem_option" if checked else "wide_divrem",(te(recv,"U512"),te(args[0],"U256")))
         elif m in ("checked_add","checked_sub","checked_mul"):
-            check(rt in UNSIGNED and rt!="U512" and len(args)==1,"unsupported checked option operand")
+            check((rt in UNSIGNED and rt!="U512" or rt in SIGNED and m!="checked_mul") and len(args)==1,"unsupported checked option operand")
             symbol={"checked_add":"+","checked_sub":"-","checked_mul":"*"}[m]
             node=Node(option_type(rt),"arith_option",(symbol,te(recv,rt),te(args[0],rt)))
         elif m in ("max","min"):
@@ -296,10 +370,13 @@ def type_expr(e,env,expected=None,r=None):
             if recv[2]=="try_into_u128":
                 check(r.wide and m=="expect" and len(args)==1 and args[0][0]=="message" and not recv[3],"unsupported narrowing")
                 node=Node("u128","narrow",(te(recv[1],"U256"),))
+            elif recv[2]=="checked_neg":
+                check(m=="expect" and len(args)==1 and args[0][0]=="message" and not recv[3] and r.wide,"unsupported negation unwrap")
+                a=te(recv[1],"I256");node=Node("I256","neg",(a,))
             else:
                 check(recv[2] in ("checked_add","checked_sub","checked_mul","checked_div","checked_rem") and len(recv[3])==1,"only explicit checked integer methods supported")
                 a=te(recv[1],expected or hint(recv[1],env,r));t=a.typ
-                check(t in UNSIGNED and t!="U512","unsupported checked operand type");b=te(recv[3][0],t)
+                check(t in UNSIGNED and t!="U512" or t in SIGNED and recv[2] in ("checked_add","checked_sub"),"unsupported checked operand type");b=te(recv[3][0],t)
                 symbol={"checked_add":"+","checked_sub":"-","checked_mul":"*","checked_div":"/","checked_rem":"%"}[recv[2]]
                 if m=="expect":
                     check(len(args)==1 and args[0][0]=="message","expect requires literal message");node=Node(t,symbol,(a,b))
@@ -332,14 +409,26 @@ def check_try(node,result,expression):
     check(is_option(node.typ)==is_option(result),"try residual type mismatch")
     if is_result(result):check(result.fields[2][1]==node.typ.fields[2][1],"Result error type mismatch")
 
-def type_block(statements,env,result_type,expression=False,r=None):
-    r=r or Resolver();out=[]
+def type_block(statements,env,result_type,expression=False,r=None,mutable=None,fallthrough=False):
+    r=r or Resolver();out=[];mutable=set(mutable or ())
+    # Canonical monotone while: exact zero-based counter, static upper bound,
+    # final increment only; induction variable cannot be assigned in body.
+    statements=list(statements)
+    for j in range(len(statements)-1):
+        a,b=statements[j:j+2]
+        if a[0]=="mutlet" and b[0]=="while":
+            name=a[1];cond=b[1];body=b[2]
+            check(a[3]==("literal",0,None) and (a[2] is None or a[2]=="usize") and cond[:3]==("binary","<",("name",name)) and body and body[-1]==("assign",("name",name),"+=",("literal",1,None)),"unsupported while: requires zero-init, static bound and final += 1")
+            check(a[2]=="usize" or hint(cond[3],{},r)=="usize","while induction type requires explicit usize or typed bound")
+            count=static_int(cond[3],r);check(count<=16,"while bound exceeds 16")
+            statements[j]=("mutlet",name,"usize",a[3])
+            statements[j+1]=("counted_while",name,count,body[:-1])
     for i,s in enumerate(statements):
         k=s[0]
-        if k=="let":
+        if k in ("let","mutlet"):
             name,typ,e=s[1:];check(name not in env,"shadowing is not supported")
             if e[0]=="try":
-                node=type_expr(e[1],env,None,r);check_try(node,result_type,expression)
+                check(k=="let","mutable try binding unsupported");node=type_expr(e[1],env,None,r);check_try(node,result_type,expression)
                 t=node.typ.fields[1][1]
                 if typ:check(r.resolve_type(typ)==t,"try binding type mismatch")
                 if name!="_":env[name]=t
@@ -347,7 +436,45 @@ def type_block(statements,env,result_type,expression=False,r=None):
             else:
                 node=type_expr(e,env,r.resolve_type(typ) if typ else hint(e,env,r),r)
                 if name!="_":env[name]=node.typ
-                out.append(("let",name,node))
+                if k=="mutlet":
+                    check(not expression and name!="_","mutable binding in value expression unsupported");mutable.add(name)
+                out.append((k,name,node))
+        elif k=="assign":
+            check(not expression,"assignment in value expression unsupported")
+            target,operator,rhs=s[1:]
+            def place(x):
+                if x[0]=="name":
+                    check(x[1] in mutable,"assignment requires mutable local");return x[1],env[x[1]],()
+                n,t,path=place(x[1])
+                if x[0]=="field":
+                    check(isinstance(t,Aggregate) and x[2] in dict(t.fields),"invalid mutable field");idx=[k for k,_ in t.fields].index(x[2])
+                    return n,t.fields[idx][1],path+(idx,)
+                if x[0]=="index":
+                    check(is_array(t),"invalid mutable array");idx=type_expr(x[2],env,"usize",r)
+                    return n,t.fields[0][1],path+(idx,)
+                raise Unsupported("unsupported mutable place")
+            n,t,path=place(target)
+            # Only plain assignment for indexed places: compound evaluation
+            # order and re-borrowing are not approximated.
+            if operator in ("&=","|="):
+                check(t in UNSIGNED and t!="U512","bitwise assignment requires unsigned scalar")
+                out.append(("assign_bits",n,path,type_expr(rhs,env,t,r),operator[0]))
+            else:
+                check(operator=="=" or not path,"arithmetic compound assignment only for scalar local")
+                node=type_expr(rhs if operator=="=" else ("binary",operator[0],target,rhs),env,t,r)
+                out.append(("assign",n,path,node))
+        elif k in ("for","counted_while"):
+            check(not expression,"loop in value expression unsupported")
+            if k=="for":
+                name,start,end,body=s[1:];lo,hi=static_int(start,r),static_int(end,r)
+                check(name not in env,"loop binding shadowing unsupported")
+                t=hint(start,{},r) or hint(end,{},r);check(t in UNSIGNED,"explicit unsigned induction type required")
+            else:
+                name,hi,body=s[1:];lo=0;t="usize"
+            check(0<=lo<=hi and hi-lo<=16 and hi<=limits(t)[1],"static loop bound exceeds 16 or invalid range")
+            scope=dict(env);scope[name]=t
+            inner=type_block(body,scope,result_type,False,r,mutable-{name},True)
+            out.append(("loop",name,t,lo,hi,inner,k=="counted_while"))
         elif k=="destructure":
             names,e=s[1:];try_mode=e[0]=="try"
             node=type_expr(e[1] if try_mode else e,env,None,r)
@@ -358,7 +485,24 @@ def type_block(statements,env,result_type,expression=False,r=None):
                 if n!="_":check(n not in env,"shadowing is not supported");env[n]=t
             out.append(("trydestructure" if try_mode else "destructure",names,node))
         elif k=="try_stmt":
-            node=type_expr(s[1],env,None,r);check_try(node,result_type,expression);out.append(("trystmt",None,node))
+            call=s[1]
+            if call[0]=="call" and any(x[0]=="borrow_mut" for x in call[2]):
+                check(call[1][0]=="name","mutable borrow requires direct same-file function")
+                label=call[1][1];check(label in r.functions and label not in r.imports and label not in r.methods and label not in env,"unresolved mutable callee")
+                parsed=r.parse(r.functions[label]);check(len(parsed.ref_params)==1,"exactly one exclusive mutable parameter supported")
+                ps,t,body=r.resolve(label,True);check(len(ps)==len(call[2]),"mutable call arity")
+                borrows=[];args=[]
+                for (p,pt),e in zip(ps,call[2]):
+                    if p in parsed.ref_params:
+                        check(e[0]=="borrow_mut" and e[1] in mutable and env[e[1]]==pt,"requires disjoint mutable local")
+                        borrows.append((p,e[1]));args.append(Node(pt,"name",(e[1],)))
+                    else:
+                        check(e[0] in ("name","literal","constant","bool"),"mutable call additional operands must be simple values")
+                        args.append(type_expr(e,env,pt,r))
+                check(all(x.op!="name" or x.args[0]!=borrows[0][1] or p==borrows[0][0] for (p,_),x in zip(ps,args)),"borrow aliases another argument")
+                node=Node(t,"mutcall",(label,tuple(args),tuple(ps),body,tuple(borrows)))
+            else:node=type_expr(call,env,None,r)
+            check_try(node,result_type,expression);out.append(("trystmt",None,node))
         elif k=="assert":out.append(("assert",type_expr(s[1],env,"bool",r)))
         elif k in ("tail","return"):
             check(i==len(statements)-1,"unreachable statement")
@@ -373,28 +517,38 @@ def type_block(statements,env,result_type,expression=False,r=None):
                 local=dict(env);local[name]=node.typ.fields[1][1]
                 out.append(("iflet_early",name,node,type_block(yes,local,result_type,False,r)))
             else:
-                check(e[0]=="if" and e[3] is None and len(e[2])==1 and e[2][0][0]=="return","only if-with-early-return statements supported")
-                out.append(("early",type_expr(e[1],env,"bool",r),type_expr(e[2][0][1],env,result_type,r)))
+                check(e[0]=="if","unsupported expression statement")
+                if e[3] is None and len(e[2])==1 and e[2][0][0]=="return":
+                    out.append(("early",type_expr(e[1],env,"bool",r),type_expr(e[2][0][1],env,result_type,r)))
+                else:
+                    yes=type_block(e[2],dict(env),result_type,False,r,mutable,True)
+                    no=type_block(e[3] or [],dict(env),result_type,False,r,mutable,True)
+                    out.append(("effect_if",type_expr(e[1],env,"bool",r),yes,no))
         else:raise Unsupported(f"unsupported typed statement {k}")
-    check(out and out[-1][0]=="result","block must produce a value on every path")
+    check(fallthrough or out and out[-1][0]=="result","block must produce a value on every path")
+    if fallthrough:check(not any(x[0]=="result" for x in out),"unconditional return/tail inside effect block unsupported")
     return tuple(out)
 
-def type_function(parsed,resolver=None):
+def type_function(parsed,resolver=None,allow_ref=False):
     r=resolver or Resolver()
     ps=[(n,r.resolve_type(t)) if not isinstance(t,(Aggregate,EnumType)) else (n,t) for n,t in parsed.params]
     rt=parsed.ret if isinstance(parsed.ret,Aggregate) else r.resolve_type(parsed.ret)
     def contains_option(t):return is_variant(t) or isinstance(t,Aggregate) and any(contains_option(ft) for _,ft in t.fields)
     check(not any(contains_option(t) for _,t in ps),"Option input not supported")
     check(nwords(rt)>0,"unit-only kernel return unsupported")
-    return ps,rt,type_block(parsed.body,dict(ps),rt,r=r)
+    check(bool(parsed.ref_params)==bool(allow_ref),"mutable reference cannot be a standalone ABI root")
+    check(len(parsed.ref_params)<=1,"multiple mutable references unsupported")
+    mutable=set(parsed.mutable_params)|set(parsed.ref_params)
+    body=type_block(parsed.body,dict(ps),rt,r=r,mutable=mutable)
+    return ps,rt,tuple(("own_param",n) for n in parsed.mutable_params)+body
 
 def dependencies(body):
     """Transitive inlined calls and explicit wide-intrinsic operations."""
     calls=set();adapters=set()
     def walk(x,module=None):
         if isinstance(x,Node):
-            if x.op=="call":
-                label,actual,_,inner=x.args
+            if x.op in ("call","mutcall"):
+                label,actual,_,inner=x.args[:4]
                 scope=module
                 if label.startswith("crate::"):scope=label.rsplit("::",1)[0]
                 elif module:label=module+"::"+label

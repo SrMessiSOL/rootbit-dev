@@ -1,0 +1,3459 @@
+{
+  "schema": 1,
+  "port_version": "0.3.0",
+  "scope": "top-level free functions; same-file and explicitly imported direct calls; value records; pinned wide-math adapters; no Cargo or macro expansion",
+  "files": [
+    {
+      "path": "lib.rs",
+      "sha256": "cd7e36c8eda9e15cd463d89972bc3ceb072074252c79097331ff7cb5693bb3d3",
+      "git_blob_sha1": "ea47f8a39bc6af70ad501908354175c492e2ae77",
+      "bytes": 4758,
+      "top_level_functions": 0,
+      "nested_fn_tokens_not_analyzed": 0,
+      "unclassified_top_level_tokens": 174,
+      "record_candidates": 0,
+      "inherent_method_candidates": 0,
+      "enum_candidates": 0,
+      "pinned_production_profile": false,
+      "module_imports": {},
+      "constant_imports": {},
+      "wide_adapter_bound": false
+    },
+    {
+      "path": "v16.rs",
+      "sha256": "cf1daaff388f52e009e9a4a816f6c50912671493312c8eb4bde1c32c366b4536",
+      "git_blob_sha1": "8c68252807eb98828d5bbcda755c85b973cca20f",
+      "bytes": 1143172,
+      "top_level_functions": 85,
+      "nested_fn_tokens_not_analyzed": 719,
+      "unclassified_top_level_tokens": 1003,
+      "record_candidates": 41,
+      "inherent_method_candidates": 180,
+      "enum_candidates": 14,
+      "pinned_production_profile": true,
+      "module_imports": {
+        "checked_mul_div_ceil_u256": "wide_math",
+        "floor_div_signed_conservative_i128": "wide_math",
+        "mul_div_floor_u256_with_rem": "wide_math",
+        "wide_mul_div_floor_u128": "wide_math",
+        "wide_signed_mul_div_floor_from_k_pair": "wide_math"
+      },
+      "constant_imports": {
+        "ADL_ONE": "root",
+        "BOUND_SCALE": "root",
+        "CREDIT_RATE_SCALE": "root",
+        "FUNDING_DEN": "root",
+        "MAX_ACCOUNT_NOTIONAL": "root",
+        "MAX_MARGIN_BPS": "root",
+        "MAX_ORACLE_PRICE": "root",
+        "MAX_POSITION_ABS_Q": "root",
+        "MAX_PROTOCOL_FEE_ABS": "root",
+        "MAX_RECOVERY_FALLBACK_DEVIATION_BPS": "root",
+        "MAX_TRADE_SIZE_Q": "root",
+        "MAX_VAULT_TVL": "root",
+        "MIN_A_SIDE": "root",
+        "POS_SCALE": "root",
+        "PUBLIC_B_CHUNK_ATOMS": "root",
+        "SOCIAL_LOSS_DEN": "root",
+        "SOCIAL_WEIGHT_SCALE": "root"
+      },
+      "wide_adapter_bound": true
+    },
+    {
+      "path": "v16_kani_api.rs",
+      "sha256": "1a9463f58956fc6eb6e273784ffb997f4d31226866f51be7e6cad60d001e76ed",
+      "git_blob_sha1": "dc2bab8c6c567da438800f3c7673352e78c08dc4",
+      "bytes": 101521,
+      "top_level_functions": 93,
+      "nested_fn_tokens_not_analyzed": 114,
+      "unclassified_top_level_tokens": 102,
+      "record_candidates": 0,
+      "inherent_method_candidates": 0,
+      "enum_candidates": 0,
+      "pinned_production_profile": false,
+      "module_imports": {},
+      "constant_imports": {},
+      "wide_adapter_bound": false
+    },
+    {
+      "path": "v16_proofs.rs",
+      "sha256": "99566e9e249759d46735759388856f2c0c0a4cf0af9082db9300ccef808bd173",
+      "git_blob_sha1": "96c089a923bea16bbbceac3a0db86c71ac228acd",
+      "bytes": 372737,
+      "top_level_functions": 427,
+      "nested_fn_tokens_not_analyzed": 11,
+      "unclassified_top_level_tokens": 541,
+      "record_candidates": 0,
+      "inherent_method_candidates": 0,
+      "enum_candidates": 0,
+      "pinned_production_profile": false,
+      "module_imports": {},
+      "constant_imports": {},
+      "wide_adapter_bound": false
+    },
+    {
+      "path": "wide_math.rs",
+      "sha256": "5c3c47f5d99cb0dd986d8abb59fa16e2a2f03c0a26b80bca5c27242ef0281872",
+      "git_blob_sha1": "e57bba6bbb9695ff90cd113ab1838f2a89238bed",
+      "bytes": 67378,
+      "top_level_functions": 21,
+      "nested_fn_tokens_not_analyzed": 155,
+      "unclassified_top_level_tokens": 221,
+      "record_candidates": 0,
+      "inherent_method_candidates": 0,
+      "enum_candidates": 0,
+      "pinned_production_profile": false,
+      "module_imports": {},
+      "constant_imports": {},
+      "wide_adapter_bound": true
+    }
+  ],
+  "nested_fn_tokens_not_analyzed": 999,
+  "unclassified_top_level_tokens": 2041,
+  "translated": 66,
+  "blocked": 560,
+  "complete": false,
+  "selected": [],
+  "blocked_diagnostics": {
+    "unsupported attribute or qualifier cfg ( all ( kani , feature = \"closure\" ) )": 295,
+    "unsupported attribute or qualifier cfg ( all ( kani , feature = \"contracts\" ) )": 132,
+    "unbound result alias": 32,
+    "unresolved associated call": 9,
+    "unsupported type SourceCreditStateV16": 7,
+    "aggregate exceeds 32 ABI words": 6,
+    "unsupported type V16Config": 5,
+    "unsupported type AssetStateV16": 5,
+    "unsupported match pattern": 4,
+    "unsupported type V16ActiveBitmap": 3,
+    "mutable reference cannot be a standalone ABI root": 2,
+    "unconditional return/tail inside effect block unsupported": 2,
+    "expected mut, got EngineAssetSlotV16Account": 2,
+    "unsupported attribute or qualifier cfg ( any ( kani , feature = \"fuzz\" ) )": 2,
+    "unsupported type AssetLifecycleV16": 2,
+    "unsupported type HealthCertV16": 2,
+    "unsupported attribute or qualifier cfg ( not ( kani ) )": 2,
+    "unbound wide constructor": 1,
+    "unsupported attribute or qualifier cfg_attr ( all ( kani , feature = \"contracts\" ) , kani :: ensures ( | result : & V16Result < ( u128 , u128 ) > | match result { Ok ( ( v , e ) ) => * v == vault . wrapping_sub ( amount ) && * e == bucket_earnings . wrapping_sub ( amount ) , Err ( _ ) => true , } ) )": 1,
+    "unsupported identifier ..": 1,
+    "expected mut, got AutoCrankPlanV16": 1,
+    "parameterless functions not yet supported": 1,
+    "unsupported method checked_div": 1,
+    "unsupported attribute or qualifier cfg_attr ( all ( kani , feature = \"contracts\" ) , kani :: ensures ( | result : & V16Result < u128 > | { let post_maintenance = certified_maintenance_req . checked_sub ( old_leg_maintenance ) . and_then ( | v | v . checked_add ( new_leg_maintenance ) ) ; let post_equity = if charged_fee > i128 :: MAX as u128 { None } else { certified_equity . checked_sub ( charged_fee as i128 ) } ; match ( post_maintenance , post_equity ) { ( Some ( m ) , Some ( e ) ) if e < 0 => match m . checked_add ( e . unsigned_abs ( ) ) { Some ( d ) => * result == Ok ( d ) , None => * result == Err ( V16Error :: ArithmeticOverflow ) , } , ( Some ( m ) , Some ( e ) ) => * result == Ok ( if m > e as u128 { m - e as u128 } else { 0 } ) , _ => * result == Err ( V16Error :: ArithmeticOverflow ) , } } ) )": 1,
+    "unsupported attribute or qualifier cfg_attr ( all ( kani , feature = \"contracts\" ) , kani :: modifies ( asset ) )": 1,
+    "unsupported attribute or qualifier cfg_attr ( all ( kani , feature = \"contracts\" ) , kani :: ensures ( | result : & V16Result < ( u64 , u16 ) > | { let valid = current != 0 && target != 0 && cap_anchor != 0 && current <= MAX_ORACLE_PRICE && target <= MAX_ORACLE_PRICE && cap_anchor <= MAX_ORACLE_PRICE && ( remainder_before_bps_num as u64 ) < MAX_MARGIN_BPS ; if ! valid { * result == Err ( V16Error :: InvalidConfig ) } else if ! exposed { * result == Ok ( ( target , 0 ) ) } else if current == target || max_change_bps == 0 { * result == Ok ( ( current , 0 ) ) } else { let allowance = ( cap_anchor as u128 ) * ( max_change_bps as u128 ) + remainder_before_bps_num as u128 ; let distance = if current > target { current - target } else { target - current } as u128 ; match result { Ok ( ( next , 0 ) ) if * next == target => distance * ( MAX_MARGIN_BPS as u128 ) <= allowance , Ok ( ( next , rem ) ) => { let moved = if * next > current { * next - current } else { current - * next } as u128 ; ( moved == 0 || ( * next > current ) == ( target > current ) ) && moved < distance && ( * rem as u64 ) < MAX_MARGIN_BPS && moved * ( MAX_MARGIN_BPS as u128 ) + * rem as u128 == allowance } Err ( _ ) => false , } } } ) )": 1,
+    "unsupported method map_err": 1,
+    "unsupported constant expression": 1,
+    "unsupported expression statement": 1,
+    "expected semicolon or block end, got !": 1,
+    "shadowing is not supported": 1,
+    "unsupported checked option operand": 1,
+    "try requires Option/Result function body": 1,
+    "unresolved/unsupported operand type": 1,
+    "unsupported method ok": 1,
+    "Option input not supported": 1,
+    "unknown/recursive constant V16_MAX_PORTFOLIO_ASSETS_N": 1,
+    "unsupported type ActionableSummaryV16": 1,
+    "unsupported type V16Error": 1,
+    "expected (, got <": 1,
+    "unsupported type BackingBucketStatusV16": 1,
+    "unsupported type SideV16": 1,
+    "unsupported type ResolvedPayoutReceiptV16": 1,
+    "unsupported attribute or qualifier cfg ( any ( kani , feature = \"audit-scan\" ) )": 1,
+    "unknown/ambiguous same-module call pending_domain_loss_barrier_blocks_position_change": 1,
+    "unknown/ambiguous same-module call scaled_adl_delta_fast": 1,
+    "expected mut, got V16ConfigAccount": 1,
+    "expected mut, got V16OptionalRecoveryReasonAccount": 1,
+    "expected mut, got ResolvedPayoutLedgerV16Account": 1,
+    "expected mut, got MarketGroupV16HeaderAccount": 1,
+    "expected mut, got AssetStateV16Account": 1,
+    "expected mut, got SourceCreditStateV16Account": 1,
+    "expected mut, got BackingBucketV16Account": 1,
+    "expected mut, got InsuranceCreditReservationV16Account": 1,
+    "expected mut, got ProvenanceHeaderV16Account": 1,
+    "expected mut, got PortfolioLegV16Account": 1,
+    "expected mut, got PortfolioSourceDomainV16Account": 1,
+    "expected mut, got HealthCertV16Account": 1,
+    "expected mut, got CloseProgressLedgerV16Account": 1,
+    "expected mut, got ResolvedPayoutReceiptV16Account": 1,
+    "expected mut, got PortfolioAccountV16Account": 1,
+    "unsupported type ResolvedPayoutLedgerV16": 1,
+    "shift currently limited to 64-bit unsigned values": 1,
+    "unsupported method leading_zeros": 1,
+    "unsupported type core": 1
+  },
+  "full_manifest_sha256": "ab5978d2cee15f803fe7027ba397bd04b01d6f1d5ec8a7a5775e67ad371390c3",
+  "translated_functions": [
+    {
+      "path": "v16.rs",
+      "function": "backing_domain_fee_split_for_lien_delta_num",
+      "line": 66,
+      "source_slice_sha256": "3060e01fae6d35a5bd3e9d8d2b40cc641b91360d0ff46d0604c70e37c0337f3b",
+      "status": "translated",
+      "artifact": "backing_domain_fee_split_for_lien_delta_num_e6d5c5ee",
+      "params": [
+        [
+          "lien_delta_num",
+          "u128"
+        ],
+        [
+          "fee_bps",
+          "u16"
+        ],
+        [
+          "insurance_share_bps",
+          "u16"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "struct",
+              "name": "BackingDomainFeeSplitV16",
+              "fields": [
+                {
+                  "name": "lien_delta_atoms",
+                  "type": "u128"
+                },
+                {
+                  "name": "total_fee",
+                  "type": "u128"
+                },
+                {
+                  "name": "provider_fee",
+                  "type": "u128"
+                },
+                {
+                  "name": "insurance_fee",
+                  "type": "u128"
+                }
+              ]
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "ec0cf485b6d290a9c206fe96c8df733633728693d42c362380f443011aec2b59",
+      "calls": [
+        "checked_fee_bps",
+        "crate::wide_math::checked_mul_div_ceil_u256",
+        "crate::wide_math::mul_div_floor_u256",
+        "crate::wide_math::wide_mul_div_floor_u128"
+      ],
+      "wide_adapter_ops": [
+        "const",
+        "name",
+        "narrow",
+        "narrow_option",
+        "wide_divrem",
+        "wide_divrem_option",
+        "wide_mul",
+        "widen"
+      ],
+      "translation_kind": "source_with_pinned_adapters",
+      "adapter_source_blob": "e57bba6bbb9695ff90cd113ab1838f2a89238bed"
+    },
+    {
+      "path": "v16.rs",
+      "function": "apply_backing_utilization_fee_charge",
+      "line": 95,
+      "source_slice_sha256": "489c05eb76ea979642e19a3d2c48e6e191db9dfa695140a2c63af4d935b73e80",
+      "status": "translated",
+      "artifact": "apply_backing_utilization_fee_charge_71f108ba",
+      "params": [
+        [
+          "account_capital",
+          "u128"
+        ],
+        [
+          "group_c_tot",
+          "u128"
+        ],
+        [
+          "bucket_earnings",
+          "u128"
+        ],
+        [
+          "account_pnl",
+          "i128"
+        ],
+        [
+          "requested_fee",
+          "u128"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "tuple",
+              "name": "tuple",
+              "fields": [
+                {
+                  "name": "0",
+                  "type": "u128"
+                },
+                {
+                  "name": "1",
+                  "type": "u128"
+                },
+                {
+                  "name": "2",
+                  "type": "u128"
+                },
+                {
+                  "name": "3",
+                  "type": "u128"
+                }
+              ]
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "87b8811401b936b1375aecd63cfc06500c664ed62e5bafed77e75c56dce1bd98",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "v16_domain_count_for_market_slots",
+      "line": 169,
+      "source_slice_sha256": "05cd765ff5ab5fc480f3664b5339f60aa100e50e3953e06e15a1f0a46c520766",
+      "status": "translated",
+      "artifact": "v16_domain_count_for_market_slots_06fe799f",
+      "params": [
+        [
+          "max_market_slots",
+          "u32"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": "usize"
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "6785fd133e4307dc614cbb06792f10c87f086055184f976af7cbb6dd38640390",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "v16_domain_pair_for_asset_index",
+      "line": 176,
+      "source_slice_sha256": "b77afe09c3a5fcb4cea36de3be4ebf89bb05cb468e1840b4e86f7d011c202487",
+      "status": "translated",
+      "artifact": "v16_domain_pair_for_asset_index_dde9a940",
+      "params": [
+        [
+          "asset_index",
+          "usize"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "tuple",
+              "name": "tuple",
+              "fields": [
+                {
+                  "name": "0",
+                  "type": "usize"
+                },
+                {
+                  "name": "1",
+                  "type": "usize"
+                }
+              ]
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "386e336e5ab232af3d0a8870e16de2637ce5ced20d6b89f926506665bfddac15",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "active_bitmap_is_empty",
+      "line": 249,
+      "source_slice_sha256": "fad43a32c001b3ec4aa9d197f00eb66509e5107f94115fee96433a08298de525",
+      "status": "translated",
+      "artifact": "active_bitmap_is_empty_6d6cca48",
+      "params": [
+        [
+          "bitmap",
+          {
+            "kind": "array",
+            "name": "$array",
+            "fields": [
+              {
+                "name": "0",
+                "type": "u64"
+              }
+            ]
+          }
+        ]
+      ],
+      "return_type": "bool",
+      "rootbit_sha256": "8022ece951c4de4996242474d3cf0acc6debb92a02ee69abd3ebea151c9fe43a",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "active_bitmap_get",
+      "line": 261,
+      "source_slice_sha256": "a11318bea96538d112d6d876b4f1d3b84024dce368d1db41b28bbc1d2e9e70d2",
+      "status": "translated",
+      "artifact": "active_bitmap_get_d1882d03",
+      "params": [
+        [
+          "bitmap",
+          {
+            "kind": "array",
+            "name": "$array",
+            "fields": [
+              {
+                "name": "0",
+                "type": "u64"
+              }
+            ]
+          }
+        ],
+        [
+          "leg_slot_index",
+          "usize"
+        ]
+      ],
+      "return_type": "bool",
+      "rootbit_sha256": "c4c48631dd4388447634ecb57bb9ed5c61b9041c838a168430c505c6bd1cfa91",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "active_bitmap_with_cleared",
+      "line": 293,
+      "source_slice_sha256": "12a6bc217723e6d389583618fa806398b044dcfc9ef312f4f0af3e4dcf172cef",
+      "status": "translated",
+      "artifact": "active_bitmap_with_cleared_7fb0e3ca",
+      "params": [
+        [
+          "bitmap",
+          {
+            "kind": "array",
+            "name": "$array",
+            "fields": [
+              {
+                "name": "0",
+                "type": "u64"
+              }
+            ]
+          }
+        ],
+        [
+          "leg_slot_index",
+          "usize"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "array",
+              "name": "$array",
+              "fields": [
+                {
+                  "name": "0",
+                  "type": "u64"
+                }
+              ]
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "2b58e768318402be2ffc7f1969fcd1cc9e103e9d95e5310a92d3b24e49fce0fd",
+      "calls": [
+        "active_bitmap_clear"
+      ],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "liquidation_remaining_active_bitmap_after_close",
+      "line": 302,
+      "source_slice_sha256": "82f57a3704240639ee1a363912284a125debf2a0ed73eb951460206b57977e90",
+      "status": "translated",
+      "artifact": "liquidation_remaining_active_bitmap_after_close_9c5a8835",
+      "params": [
+        [
+          "active_bitmap",
+          {
+            "kind": "array",
+            "name": "$array",
+            "fields": [
+              {
+                "name": "0",
+                "type": "u64"
+              }
+            ]
+          }
+        ],
+        [
+          "leg_slot_index",
+          "usize"
+        ],
+        [
+          "close_q",
+          "u128"
+        ],
+        [
+          "leg_abs_q",
+          "u128"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "array",
+              "name": "$array",
+              "fields": [
+                {
+                  "name": "0",
+                  "type": "u64"
+                }
+              ]
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "ff0f76129f046763e7bad33cf709b0ae5fc335ed04b84413b2c82ca7d152410c",
+      "calls": [
+        "active_bitmap_clear",
+        "active_bitmap_with_cleared"
+      ],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "liquidation_uncovered_loss_after_principal",
+      "line": 316,
+      "source_slice_sha256": "f51416b9e501b7544eea030146da16e622b106d3ae24ed6d301726f9f30b7254",
+      "status": "translated",
+      "artifact": "liquidation_uncovered_loss_after_principal_dbf551f2",
+      "params": [
+        [
+          "pnl",
+          "i128"
+        ],
+        [
+          "capital",
+          "u128"
+        ]
+      ],
+      "return_type": "u128",
+      "rootbit_sha256": "15c28ed576d46927f73cadade7892725564842a94aa0efbee65b704945a7e059",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "uncovered_loss_remains_with_open_risk",
+      "line": 325,
+      "source_slice_sha256": "e274f8219a268fa3af76fa1d7bd5999d0a3e2934afb376b43caacca56ded5127",
+      "status": "translated",
+      "artifact": "uncovered_loss_remains_with_open_risk_7ec473eb",
+      "params": [
+        [
+          "pnl",
+          "i128"
+        ],
+        [
+          "capital",
+          "u128"
+        ],
+        [
+          "remaining_active_bitmap",
+          {
+            "kind": "array",
+            "name": "$array",
+            "fields": [
+              {
+                "name": "0",
+                "type": "u64"
+              }
+            ]
+          }
+        ]
+      ],
+      "return_type": "bool",
+      "rootbit_sha256": "b154fedb3d344ce1425b0b0c2317a3fc54147bfc0dfb59e468fd245304dedaac",
+      "calls": [
+        "active_bitmap_is_empty",
+        "liquidation_uncovered_loss_after_principal"
+      ],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "unattributed_loss_lock_after_pnl",
+      "line": 335,
+      "source_slice_sha256": "eb99633c519410244a9d421ebbfa22760981d426ad9c29fe656f029cd23012f0",
+      "status": "translated",
+      "artifact": "unattributed_loss_lock_after_pnl_3ba2be17",
+      "params": [
+        [
+          "was_locked",
+          "bool"
+        ],
+        [
+          "active_bitmap",
+          {
+            "kind": "array",
+            "name": "$array",
+            "fields": [
+              {
+                "name": "0",
+                "type": "u64"
+              }
+            ]
+          }
+        ],
+        [
+          "new_pnl",
+          "i128"
+        ]
+      ],
+      "return_type": "bool",
+      "rootbit_sha256": "f78df85a719db2603c7f62efcba3f57c6eca4198ce5c725a3b4b7bc40b3ef0b6",
+      "calls": [
+        "active_bitmap_count_ones"
+      ],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "liquidation_risk_notional_ceil",
+      "line": 343,
+      "source_slice_sha256": "703ddee3f18860934a2043cd03ad260134bb27b234f977a83af2784b22b0642c",
+      "status": "translated",
+      "artifact": "liquidation_risk_notional_ceil_3bfc7a2a",
+      "params": [
+        [
+          "abs_pos_q",
+          "u128"
+        ],
+        [
+          "price",
+          "u64"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": "u128"
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "dfb6f030bbbe801bb9a739037880f4ffeb02b2085d531c440cb97cf8a1747fdc",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "active_bitmap_count_ones",
+      "line": 743,
+      "source_slice_sha256": "7c8e820f3a70db8ffb866b84fa3086c6e0f804cda70c956add78f93b48b92391",
+      "status": "translated",
+      "artifact": "active_bitmap_count_ones_1d4eeb7e",
+      "params": [
+        [
+          "bitmap",
+          {
+            "kind": "array",
+            "name": "$array",
+            "fields": [
+              {
+                "name": "0",
+                "type": "u64"
+              }
+            ]
+          }
+        ]
+      ],
+      "return_type": "u32",
+      "rootbit_sha256": "5fb88b79701aa4485ef5e42d83f632a78741e167c881b4a608c04a1898a6d27a",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "risk_notional_ceil",
+      "line": 26071,
+      "source_slice_sha256": "71e864c6847132b333f35460891bcc38fcc37ef30fcb78d4075dfd643929372a",
+      "status": "translated",
+      "artifact": "risk_notional_ceil_8a376bbc",
+      "params": [
+        [
+          "abs_pos_q",
+          "u128"
+        ],
+        [
+          "price",
+          "u64"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": "u128"
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "01e5db50164e95a5f4c8cef92899e7499644e0186de73cf77a57adf498bab0bb",
+      "calls": [
+        "crate::wide_math::checked_mul_div_ceil_u256"
+      ],
+      "wide_adapter_ops": [
+        "const",
+        "name",
+        "narrow_option",
+        "wide_divrem_option",
+        "wide_mul",
+        "widen"
+      ],
+      "translation_kind": "source_with_pinned_adapters",
+      "adapter_source_blob": "e57bba6bbb9695ff90cd113ab1838f2a89238bed"
+    },
+    {
+      "path": "v16.rs",
+      "function": "trade_account_requires_initial_margin",
+      "line": 26112,
+      "source_slice_sha256": "98e79d117e5cfdb07be04038e1056ea861f72ba913f5de0fcda0d8d1f9876d6b",
+      "status": "translated",
+      "artifact": "trade_account_requires_initial_margin_e5dda539",
+      "params": [
+        [
+          "current",
+          "i128"
+        ],
+        [
+          "next",
+          "i128"
+        ]
+      ],
+      "return_type": "bool",
+      "rootbit_sha256": "e32f82575d1d0fad6805e6d7e277f208550300d9b55f31a13fdc8bf17fc7fb07",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "trade_preflight_risk_gate",
+      "line": 26116,
+      "source_slice_sha256": "1f7bf55204f403f096f627a72352eace80b9c9827cc2f470abd6941ac5fbf541",
+      "status": "translated",
+      "artifact": "trade_preflight_risk_gate_9b0c2004",
+      "params": [
+        [
+          "risk_increasing",
+          "bool"
+        ],
+        [
+          "asset_loss_stale",
+          "bool"
+        ],
+        [
+          "target_effective_lag",
+          "bool"
+        ],
+        [
+          "touches_pending_domain_barrier",
+          "bool"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "tuple",
+              "name": "tuple",
+              "fields": []
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "d09cf63095488df04359621dbd7673c06b0e4391eb93853938a591aeb4b16b3d",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "asset_risk_increase_gate",
+      "line": 26130,
+      "source_slice_sha256": "bd84a30c41b44108b9fa7f78fe4cd66afe0f914846b61f47defb67c82decd1a5",
+      "status": "translated",
+      "artifact": "asset_risk_increase_gate_f7e9f4c3",
+      "params": [
+        [
+          "lifecycle",
+          {
+            "kind": "enum",
+            "name": "AssetLifecycleV16",
+            "variants": [
+              "Disabled",
+              "PendingActivation",
+              "Active",
+              "DrainOnly",
+              "Retired",
+              "Recovery"
+            ]
+          }
+        ],
+        [
+          "mode_long",
+          {
+            "kind": "enum",
+            "name": "SideModeV16",
+            "variants": [
+              "Normal",
+              "DrainOnly",
+              "ResetPending"
+            ]
+          }
+        ],
+        [
+          "mode_short",
+          {
+            "kind": "enum",
+            "name": "SideModeV16",
+            "variants": [
+              "Normal",
+              "DrainOnly",
+              "ResetPending"
+            ]
+          }
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "tuple",
+              "name": "tuple",
+              "fields": []
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "635c20b9e6c10f37b9a3829f0f4729a9a9d4ee8d761d1b0b9eb173c666a12b11",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "margin_requirement",
+      "line": 26144,
+      "source_slice_sha256": "e5369843120ea14db541e965adc2ec624638ed0d00dc00c54d535b61408fae8d",
+      "status": "translated",
+      "artifact": "margin_requirement_37816b69",
+      "params": [
+        [
+          "notional",
+          "u128"
+        ],
+        [
+          "bps",
+          "u64"
+        ],
+        [
+          "floor",
+          "u128"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": "u128"
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "7609092a2b02993ceb8c48c7b0894468372ca64bf1be7a1c1f0d88e295386663",
+      "calls": [
+        "V16Core::mul_div_ceil_u128_or_wide",
+        "crate::wide_math::checked_mul_div_ceil_u256"
+      ],
+      "wide_adapter_ops": [
+        "const",
+        "name",
+        "narrow_option",
+        "wide_divrem_option",
+        "wide_mul",
+        "widen"
+      ],
+      "translation_kind": "source_with_pinned_adapters",
+      "adapter_source_blob": "e57bba6bbb9695ff90cd113ab1838f2a89238bed"
+    },
+    {
+      "path": "v16.rs",
+      "function": "trade_notional_floor",
+      "line": 26152,
+      "source_slice_sha256": "b12657de3e580496bd66f4c24afb2489193a40fbba2bfb8e6e6969e1354103e0",
+      "status": "translated",
+      "artifact": "trade_notional_floor_f266e19b",
+      "params": [
+        [
+          "size_q",
+          "u128"
+        ],
+        [
+          "exec_price",
+          "u64"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": "u128"
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "bdf8a3c5420a5ef0efb9276b75a52f5c3e9ad263abd43fdd3ccca3920b1ed3c6",
+      "calls": [
+        "crate::wide_math::mul_div_floor_u256_with_rem"
+      ],
+      "wide_adapter_ops": [
+        "const",
+        "name",
+        "narrow_option",
+        "wide_divrem",
+        "wide_mul",
+        "widen"
+      ],
+      "translation_kind": "source_with_pinned_adapters",
+      "adapter_source_blob": "e57bba6bbb9695ff90cd113ab1838f2a89238bed"
+    },
+    {
+      "path": "v16.rs",
+      "function": "trade_fee_notional_ceil",
+      "line": 26167,
+      "source_slice_sha256": "4b1c57c90d8d6869df3a42f1abb3d0763ffbb4b7ac54a9d13fd5b6685aab80b1",
+      "status": "translated",
+      "artifact": "trade_fee_notional_ceil_0e283ff6",
+      "params": [
+        [
+          "size_q",
+          "u128"
+        ],
+        [
+          "exec_price",
+          "u64"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": "u128"
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "a84af67563a603db6bad6fec60547223c34727c5a5066e68e3c097c5a9d38871",
+      "calls": [
+        "crate::wide_math::checked_mul_div_ceil_u256",
+        "risk_notional_ceil"
+      ],
+      "wide_adapter_ops": [
+        "const",
+        "name",
+        "narrow_option",
+        "wide_divrem_option",
+        "wide_mul",
+        "widen"
+      ],
+      "translation_kind": "source_with_pinned_adapters",
+      "adapter_source_blob": "e57bba6bbb9695ff90cd113ab1838f2a89238bed"
+    },
+    {
+      "path": "v16.rs",
+      "function": "checked_fee_bps",
+      "line": 26174,
+      "source_slice_sha256": "8c4fbb6e1e9a46b88d1ced63b539e09661ce9080ac26f66f475a1f5522e9fa31",
+      "status": "translated",
+      "artifact": "checked_fee_bps_b691a654",
+      "params": [
+        [
+          "notional",
+          "u128"
+        ],
+        [
+          "fee_bps",
+          "u64"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": "u128"
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "64e88455bc4e9c53c33edb3ece67fb0dce636f8938eff938c93d8fd19e3b3e83",
+      "calls": [
+        "crate::wide_math::checked_mul_div_ceil_u256"
+      ],
+      "wide_adapter_ops": [
+        "const",
+        "name",
+        "narrow_option",
+        "wide_divrem_option",
+        "wide_mul",
+        "widen"
+      ],
+      "translation_kind": "source_with_pinned_adapters",
+      "adapter_source_blob": "e57bba6bbb9695ff90cd113ab1838f2a89238bed"
+    },
+    {
+      "path": "v16.rs",
+      "function": "liquidation_fee_for_close",
+      "line": 26195,
+      "source_slice_sha256": "d0c2cb8633a04c3a0429b72ea0405ce034dd04b9a5c51c455ff366b8be839252",
+      "status": "translated",
+      "artifact": "liquidation_fee_for_close_3875be0b",
+      "params": [
+        [
+          "fee_notional",
+          "u128"
+        ],
+        [
+          "fee_bps",
+          "u64"
+        ],
+        [
+          "min_liquidation_abs",
+          "u128"
+        ],
+        [
+          "liquidation_fee_cap",
+          "u128"
+        ],
+        [
+          "closes_full_position",
+          "bool"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": "u128"
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "78dd5ad367a8a7de80ac45190c281277ba1e8529f2797233ea95d043d0a4438e",
+      "calls": [
+        "liquidation_fee_from_raw_fee"
+      ],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "liquidation_fee_from_raw_fee",
+      "line": 26217,
+      "source_slice_sha256": "5811ac66fd40886ecf01c098187fc250a14bb31d4b7d9f71568dc569fb6d1cc1",
+      "status": "translated",
+      "artifact": "liquidation_fee_from_raw_fee_d6f45d74",
+      "params": [
+        [
+          "raw_fee",
+          "u128"
+        ],
+        [
+          "min_liquidation_abs",
+          "u128"
+        ],
+        [
+          "liquidation_fee_cap",
+          "u128"
+        ],
+        [
+          "closes_full_position",
+          "bool"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": "u128"
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "e67b264c1d3909e0d36a9858c62a4406bb9c66c8f679d2909e0b60a9736fe278",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "add_non_min_i128",
+      "line": 26249,
+      "source_slice_sha256": "64d1105e3cf175fad4ab7a0daa2d0726797a34b42409a2316ffc7bd73a93cb47",
+      "status": "translated",
+      "artifact": "add_non_min_i128_470ff715",
+      "params": [
+        [
+          "a",
+          "i128"
+        ],
+        [
+          "b",
+          "i128"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": "i128"
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "0b63d33d5876b7331b50d8175903493b59c7f4b6da1413de80800b785e5c94c9",
+      "calls": [
+        "validate_non_min_i128"
+      ],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "adjust_u128",
+      "line": 26255,
+      "source_slice_sha256": "261c7f5c0f0047f3c24a4692fde6402f896163f06b9ab2e900681b933108f8ea",
+      "status": "translated",
+      "artifact": "adjust_u128_bea1daf8",
+      "params": [
+        [
+          "current",
+          "u128"
+        ],
+        [
+          "old",
+          "u128"
+        ],
+        [
+          "new",
+          "u128"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": "u128"
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "7c505ffad25d07df59ea1dd20931339308b87f8fcb0f2641022f385f08994636",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "encode_bool",
+      "line": 26267,
+      "source_slice_sha256": "d870ef35f558dc7b84ee5949a21c880deaba9bfe20f20c87be6a5c83242c9e75",
+      "status": "translated",
+      "artifact": "encode_bool_eea04d06",
+      "params": [
+        [
+          "value",
+          "bool"
+        ]
+      ],
+      "return_type": "u8",
+      "rootbit_sha256": "29cf2860585c7242561c6b50a1b0d87cf9768ed31eba7f8aafd85614f877c0d4",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "decode_bool",
+      "line": 26275,
+      "source_slice_sha256": "03951e1cc3c72c187281cba7d4953d78b6550c446c70470b03920f205423cde7",
+      "status": "translated",
+      "artifact": "decode_bool_47b46316",
+      "params": [
+        [
+          "value",
+          "u8"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": "bool"
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "553d549f4c08a148d5628ed65616213ed80883cb420647228c0c9544b70bb375",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "encode_side",
+      "line": 26283,
+      "source_slice_sha256": "e879009fbdb521b8627890a82a94944d2d92e70e67ba41e109077be77d4ae1cd",
+      "status": "translated",
+      "artifact": "encode_side_eaef9c46",
+      "params": [
+        [
+          "value",
+          {
+            "kind": "enum",
+            "name": "SideV16",
+            "variants": [
+              "Long",
+              "Short"
+            ]
+          }
+        ]
+      ],
+      "return_type": "u8",
+      "rootbit_sha256": "2f067cac27673140fc1255cf32b512980b1b463d89c898f5ab4fe62709add11b",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "decode_side",
+      "line": 26290,
+      "source_slice_sha256": "fce8b55698f070dc1e5bc352b7fb51fd138facd1fa47f33bd2072da102f8d3ba",
+      "status": "translated",
+      "artifact": "decode_side_9ef116e2",
+      "params": [
+        [
+          "value",
+          "u8"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "enum",
+              "name": "SideV16",
+              "variants": [
+                "Long",
+                "Short"
+              ]
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "f105b8b05416511f319243ba2e187591e212ab62f138e38fe35e849bf0617627",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "encode_side_mode",
+      "line": 26298,
+      "source_slice_sha256": "a3a2e9fba237337f24090c18341f887cc5692500040c7f696937029db479345a",
+      "status": "translated",
+      "artifact": "encode_side_mode_3c46b31e",
+      "params": [
+        [
+          "value",
+          {
+            "kind": "enum",
+            "name": "SideModeV16",
+            "variants": [
+              "Normal",
+              "DrainOnly",
+              "ResetPending"
+            ]
+          }
+        ]
+      ],
+      "return_type": "u8",
+      "rootbit_sha256": "8c8503a058be14ba44dbbc2995a7c1b10aff9ef7f8d9155662c93155769f6652",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "decode_side_mode",
+      "line": 26306,
+      "source_slice_sha256": "172c7cf89db45963f16c03b79216011edb7a9fcc119468f806d1316f3ff07f71",
+      "status": "translated",
+      "artifact": "decode_side_mode_29ad922b",
+      "params": [
+        [
+          "value",
+          "u8"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "enum",
+              "name": "SideModeV16",
+              "variants": [
+                "Normal",
+                "DrainOnly",
+                "ResetPending"
+              ]
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "6d6e0af3efeaa70f9e5989868d10e2885f8bc17b10da3fe8a21c99c25eb5f078",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "encode_asset_lifecycle",
+      "line": 26315,
+      "source_slice_sha256": "6574efe7c515bb185c5241ef1ca87d29ec78409c6681036a2d5d0493c6872f39",
+      "status": "translated",
+      "artifact": "encode_asset_lifecycle_48dd097b",
+      "params": [
+        [
+          "value",
+          {
+            "kind": "enum",
+            "name": "AssetLifecycleV16",
+            "variants": [
+              "Disabled",
+              "PendingActivation",
+              "Active",
+              "DrainOnly",
+              "Retired",
+              "Recovery"
+            ]
+          }
+        ]
+      ],
+      "return_type": "u8",
+      "rootbit_sha256": "3572c496fb912fcb501bc2017d7f05be327bdfe18f26fe7f3613ab81e10de8fa",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "decode_asset_lifecycle",
+      "line": 26326,
+      "source_slice_sha256": "d3bf1fa8859a73c149ca610f3b981b0544ae766850a8e021413a561992872596",
+      "status": "translated",
+      "artifact": "decode_asset_lifecycle_5841032e",
+      "params": [
+        [
+          "value",
+          "u8"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "enum",
+              "name": "AssetLifecycleV16",
+              "variants": [
+                "Disabled",
+                "PendingActivation",
+                "Active",
+                "DrainOnly",
+                "Retired",
+                "Recovery"
+              ]
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "e2f7a264a2d9f27353cc2e4a4c83c17fe67131e960c9e75afe903c895c63a14b",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "encode_market_mode",
+      "line": 26338,
+      "source_slice_sha256": "e76d53caf5022b391f7265bded14987a2680832fc4806c9d65374975140e282f",
+      "status": "translated",
+      "artifact": "encode_market_mode_a1f336bf",
+      "params": [
+        [
+          "value",
+          {
+            "kind": "enum",
+            "name": "MarketModeV16",
+            "variants": [
+              "Live",
+              "Resolved",
+              "Recovery"
+            ]
+          }
+        ]
+      ],
+      "return_type": "u8",
+      "rootbit_sha256": "d4c4ae09e7bd7e8127bd44d77d70f5453e0a19d49788b41673e1f8ce83fabd80",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "decode_market_mode",
+      "line": 26346,
+      "source_slice_sha256": "6b7faf855feae45f6a7eac04c2d49e274f066a2e771fd7807a4862b25a95633d",
+      "status": "translated",
+      "artifact": "decode_market_mode_cc44e441",
+      "params": [
+        [
+          "value",
+          "u8"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "enum",
+              "name": "MarketModeV16",
+              "variants": [
+                "Live",
+                "Resolved",
+                "Recovery"
+              ]
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "4d302ccf30ad4f86a3adaad0b188cf202c6bf1fac17262a3aef89eb8fd9c1643",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "encode_backing_bucket_status",
+      "line": 26355,
+      "source_slice_sha256": "d51b61da4e337957c9a0607059b765339fd5b5d2597d67be9c57cc652b3251f6",
+      "status": "translated",
+      "artifact": "encode_backing_bucket_status_d1c725f8",
+      "params": [
+        [
+          "value",
+          {
+            "kind": "enum",
+            "name": "BackingBucketStatusV16",
+            "variants": [
+              "Empty",
+              "Fresh",
+              "Expired",
+              "Impaired"
+            ]
+          }
+        ]
+      ],
+      "return_type": "u8",
+      "rootbit_sha256": "d59a8b964d22dbbd37aa4671835550a742b299b6714a89db253180f79c8daf93",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "decode_backing_bucket_status",
+      "line": 26364,
+      "source_slice_sha256": "f9e263c740a882d3343f2c7800c349ab944a10aa33febba1829e879864733e94",
+      "status": "translated",
+      "artifact": "decode_backing_bucket_status_51f80a8d",
+      "params": [
+        [
+          "value",
+          "u8"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "enum",
+              "name": "BackingBucketStatusV16",
+              "variants": [
+                "Empty",
+                "Fresh",
+                "Expired",
+                "Impaired"
+              ]
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "eba5ce0abdf4ae767e4751dda4fdf4a5092058bfd0db3591ef0d2c077361b364",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "encode_recovery_reason",
+      "line": 26374,
+      "source_slice_sha256": "cdbf7b4025b211c99d944adac77d1a1e88c0e4e3ec67100ca72454d634c054e6",
+      "status": "translated",
+      "artifact": "encode_recovery_reason_175b4376",
+      "params": [
+        [
+          "value",
+          {
+            "kind": "enum",
+            "name": "PermissionlessRecoveryReasonV16",
+            "variants": [
+              "BelowProgressFloor",
+              "BlockedSegmentHeadroomOrRepresentability",
+              "AccountBSettlementCannotProgress",
+              "BIndexHeadroomExhausted",
+              "ActiveBankruptCloseCannotProgress",
+              "ExplicitLossOrDustAuditOverflow",
+              "OracleOrTargetUnavailableByAuthenticatedPolicy",
+              "CounterOrEpochOverflowDeclaredRecovery"
+            ]
+          }
+        ]
+      ],
+      "return_type": "u8",
+      "rootbit_sha256": "839a154daf121746044c505bdd04be0f8a301713ade48feb39b57c4f4b1156ab",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "decode_recovery_reason",
+      "line": 26387,
+      "source_slice_sha256": "b4ef75b2619e0ede8f64cefc740a6ce0e0f8fd2be56e92a650e3ac34f75952de",
+      "status": "translated",
+      "artifact": "decode_recovery_reason_4988b592",
+      "params": [
+        [
+          "value",
+          "u8"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "enum",
+              "name": "PermissionlessRecoveryReasonV16",
+              "variants": [
+                "BelowProgressFloor",
+                "BlockedSegmentHeadroomOrRepresentability",
+                "AccountBSettlementCannotProgress",
+                "BIndexHeadroomExhausted",
+                "ActiveBankruptCloseCannotProgress",
+                "ExplicitLossOrDustAuditOverflow",
+                "OracleOrTargetUnavailableByAuthenticatedPolicy",
+                "CounterOrEpochOverflowDeclaredRecovery"
+              ]
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "5f82bdfa24c4c19e06e1baeeb3bca110e9ed3196eb8a4969a282b8f6e26b6288",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "validate_basis_or_zero",
+      "line": 26401,
+      "source_slice_sha256": "2bd80e63afa9112eefaa5e1f19419176c9f001147fbcf464660865fb38aa0a2e",
+      "status": "translated",
+      "artifact": "validate_basis_or_zero_22e8a58c",
+      "params": [
+        [
+          "basis_pos_q",
+          "i128"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "tuple",
+              "name": "tuple",
+              "fields": []
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "20b87361d806118e2e438cfe2e062ed0266be7a111e7c021b5deb5fb449195fd",
+      "calls": [
+        "validate_basis"
+      ],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "signed_position",
+      "line": 26409,
+      "source_slice_sha256": "695ed52e03f0bc64f7553109555706bba1ecb085dec8e8b2c226ca9ba3fa4fcf",
+      "status": "translated",
+      "artifact": "signed_position_13ef74d2",
+      "params": [
+        [
+          "leg",
+          {
+            "kind": "struct",
+            "name": "PortfolioLegV16",
+            "fields": [
+              {
+                "name": "active",
+                "type": "bool"
+              },
+              {
+                "name": "asset_index",
+                "type": "u32"
+              },
+              {
+                "name": "market_id",
+                "type": "u64"
+              },
+              {
+                "name": "side",
+                "type": {
+                  "kind": "enum",
+                  "name": "SideV16",
+                  "variants": [
+                    "Long",
+                    "Short"
+                  ]
+                }
+              },
+              {
+                "name": "basis_pos_q",
+                "type": "i128"
+              },
+              {
+                "name": "a_basis",
+                "type": "u128"
+              },
+              {
+                "name": "k_snap",
+                "type": "i128"
+              },
+              {
+                "name": "f_snap",
+                "type": "i128"
+              },
+              {
+                "name": "kf_epoch_snap",
+                "type": "u64"
+              },
+              {
+                "name": "epoch_snap",
+                "type": "u64"
+              },
+              {
+                "name": "loss_weight",
+                "type": "u128"
+              },
+              {
+                "name": "b_snap",
+                "type": "u128"
+              },
+              {
+                "name": "b_rem",
+                "type": "u128"
+              },
+              {
+                "name": "b_epoch_snap",
+                "type": "u64"
+              },
+              {
+                "name": "b_stale",
+                "type": "bool"
+              },
+              {
+                "name": "stale",
+                "type": "bool"
+              }
+            ]
+          }
+        ]
+      ],
+      "return_type": "i128",
+      "rootbit_sha256": "40522972d3621f16e2736ae77b6638f0cbae715acf7475a8b0d526bdd93775fd",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "opposite_side",
+      "line": 26420,
+      "source_slice_sha256": "884a56878fb86834709f2ee7316b17c9b68162b9329a8c9b2bad9754787779d3",
+      "status": "translated",
+      "artifact": "opposite_side_97abe446",
+      "params": [
+        [
+          "side",
+          {
+            "kind": "enum",
+            "name": "SideV16",
+            "variants": [
+              "Long",
+              "Short"
+            ]
+          }
+        ]
+      ],
+      "return_type": {
+        "kind": "enum",
+        "name": "SideV16",
+        "variants": [
+          "Long",
+          "Short"
+        ]
+      },
+      "rootbit_sha256": "c96b41611d062e69eafe1766b36831ebe800c7349265d2a3685ba1eab92d1655",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "fraction_ge",
+      "line": 26427,
+      "source_slice_sha256": "67e08939c2591853701bb58a62ead4360225c1ea454420418538f974f66551fe",
+      "status": "translated",
+      "artifact": "fraction_ge_6a90ad3b",
+      "params": [
+        [
+          "lhs_num",
+          "u128"
+        ],
+        [
+          "lhs_den",
+          "u128"
+        ],
+        [
+          "rhs_num",
+          "u128"
+        ],
+        [
+          "rhs_den",
+          "u128"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": "bool"
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "6544005ae33fcc54ab01201009ebc5a79cc9cde32a0f0cdacfaa4a27215d5f46",
+      "calls": [],
+      "wide_adapter_ops": [
+        "name",
+        "widen"
+      ],
+      "translation_kind": "source_with_pinned_adapters",
+      "adapter_source_blob": "e57bba6bbb9695ff90cd113ab1838f2a89238bed"
+    },
+    {
+      "path": "v16.rs",
+      "function": "validate_non_min_i128",
+      "line": 26440,
+      "source_slice_sha256": "e31b2bce8c76f80c35daf89cef852b29386d73bfa2ee7560f4b18ee1db902a91",
+      "status": "translated",
+      "artifact": "validate_non_min_i128_d84c0cdc",
+      "params": [
+        [
+          "v",
+          "i128"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "tuple",
+              "name": "tuple",
+              "fields": []
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "4a3bbc7b54f15ed9972a58b57cb9e93257c7dbc5ff9774aeee571279edc98f93",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "validate_fee_credits",
+      "line": 26447,
+      "source_slice_sha256": "a35aa72dfe1ba95fdcf94f89eacdc7986e8c44643e851504391b34152086d682",
+      "status": "translated",
+      "artifact": "validate_fee_credits_9529a3df",
+      "params": [
+        [
+          "v",
+          "i128"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "tuple",
+              "name": "tuple",
+              "fields": []
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "961895a3c1b7422ebdc40d0b59cb19a8f26a34acbf936842b4a22cfc7858b826",
+      "calls": [
+        "validate_non_min_i128"
+      ],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "validate_basis",
+      "line": 26455,
+      "source_slice_sha256": "89b5e0dc3928e6e49fde4a92a8ee0cecbf3b307db72db4b77522ec53895d1f51",
+      "status": "translated",
+      "artifact": "validate_basis_c6fddbd2",
+      "params": [
+        [
+          "basis_pos_q",
+          "i128"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "tuple",
+              "name": "tuple",
+              "fields": []
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "9b4d431025f703a71cc6b51cf3283c2bb925edce3cae7079741c6888e8117141",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "same_side_risk_reduction_or_flat_obligation",
+      "line": 26503,
+      "source_slice_sha256": "316f7c515a7da112d251faacefe4d65826dd12ff8660d1b246bb24c110a875aa",
+      "status": "translated",
+      "artifact": "same_side_risk_reduction_or_flat_obligation_c0a99fc1",
+      "params": [
+        [
+          "current",
+          "i128"
+        ],
+        [
+          "next",
+          "i128"
+        ]
+      ],
+      "return_type": "bool",
+      "rootbit_sha256": "7edd7734dba66bc9f69bb5b0ba2e181a3ebb3e6dbde68354e7232684dd1c1c39",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "pending_domain_loss_barrier_blocks_position_change",
+      "line": 26509,
+      "source_slice_sha256": "7c4cfef6e50622926534f3687b396e9460ca300a126cd3c34f446b6c3cb9bc7f",
+      "status": "translated",
+      "artifact": "pending_domain_loss_barrier_blocks_position_change_fb047ae3",
+      "params": [
+        [
+          "touches_barrier",
+          "bool"
+        ],
+        [
+          "current",
+          "i128"
+        ],
+        [
+          "next",
+          "i128"
+        ]
+      ],
+      "return_type": "bool",
+      "rootbit_sha256": "4357e900f67e86cf0d2e71be59df5c6e0e7fdca5bc9a3f2c4b6f5af449ea3771",
+      "calls": [
+        "same_side_risk_reduction_or_flat_obligation"
+      ],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "social_loss_book_split",
+      "line": 26523,
+      "source_slice_sha256": "afeafe65301f370c929b6d186fa36e739ce07030e8d9fe21227e0cb5290961fc",
+      "status": "translated",
+      "artifact": "social_loss_book_split_ad4cb0d8",
+      "params": [
+        [
+          "engine_chunk",
+          "u128"
+        ],
+        [
+          "carried_rem",
+          "u128"
+        ],
+        [
+          "weight_sum",
+          "u128"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "tuple",
+              "name": "tuple",
+              "fields": [
+                {
+                  "name": "0",
+                  "type": "u128"
+                },
+                {
+                  "name": "1",
+                  "type": "u128"
+                }
+              ]
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "6dbe1b4b82e05a4dc7c0e694b6b7ceb333d16366f65b0c9c1858583cbad21f17",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "v16.rs",
+      "function": "loss_weight_for_basis",
+      "line": 26538,
+      "source_slice_sha256": "d7eaf11315c12c998e0575e0c40be415bd91ec2b6f83951b21340b8a059e9237",
+      "status": "translated",
+      "artifact": "loss_weight_for_basis_aea68f5e",
+      "params": [
+        [
+          "abs_basis_q",
+          "u128"
+        ],
+        [
+          "a_basis",
+          "u128"
+        ]
+      ],
+      "return_type": {
+        "kind": "result",
+        "name": "$result",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": "u128"
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "enum",
+              "name": "V16Error",
+              "variants": [
+                "InvalidConfig",
+                "ArithmeticOverflow",
+                "ProvenanceMismatch",
+                "HiddenLeg",
+                "InvalidLeg",
+                "Stale",
+                "BStale",
+                "LockActive",
+                "NonProgress",
+                "RecoveryRequired",
+                "CounterOverflow",
+                "CounterUnderflow"
+              ]
+            }
+          }
+        ]
+      },
+      "rootbit_sha256": "9f0632f74059c9f3c3362cfc08387290093f5040b0f628bac7a28c18c416d84b",
+      "calls": [
+        "crate::wide_math::checked_mul_div_ceil_u256"
+      ],
+      "wide_adapter_ops": [
+        "const",
+        "name",
+        "narrow_option",
+        "wide_divrem_option",
+        "wide_mul",
+        "widen"
+      ],
+      "translation_kind": "source_with_pinned_adapters",
+      "adapter_source_blob": "e57bba6bbb9695ff90cd113ab1838f2a89238bed"
+    },
+    {
+      "path": "wide_math.rs",
+      "function": "div_rem_u256",
+      "line": 1103,
+      "source_slice_sha256": "48018fe2cd4d476d2b8fee779d6e0fdeba48c28cd165c68fa29407e1c59ed5df",
+      "status": "translated",
+      "artifact": "div_rem_u256_56ef1c06",
+      "params": [
+        [
+          "num",
+          "U256"
+        ],
+        [
+          "den",
+          "U256"
+        ]
+      ],
+      "return_type": {
+        "kind": "tuple",
+        "name": "tuple",
+        "fields": [
+          {
+            "name": "0",
+            "type": "U256"
+          },
+          {
+            "name": "1",
+            "type": "U256"
+          }
+        ]
+      },
+      "rootbit_sha256": "9042bc224e2ed4315aa494262a91f6c891c6ab7e5b40c5bb8d25d649872bcdd9",
+      "calls": [],
+      "wide_adapter_ops": [
+        "name",
+        "wide_divrem"
+      ],
+      "translation_kind": "pinned_library_adapter",
+      "adapter_source_blob": "e57bba6bbb9695ff90cd113ab1838f2a89238bed"
+    },
+    {
+      "path": "wide_math.rs",
+      "function": "floor_div_signed_conservative",
+      "line": 1366,
+      "source_slice_sha256": "c2cf850081ca443e3c9524ba6afacd25b46b5d28381a31a0cf04fd63742466e6",
+      "status": "translated",
+      "artifact": "floor_div_signed_conservative_a14a920a",
+      "params": [
+        [
+          "n",
+          "I256"
+        ],
+        [
+          "d",
+          "U256"
+        ]
+      ],
+      "return_type": "I256",
+      "rootbit_sha256": "8436e392fcb3ab07e6f32d1135483e5ed0e3f78bc28d62d7253e7ef3e657fdf3",
+      "calls": [
+        "div_rem_u256"
+      ],
+      "wide_adapter_ops": [
+        "+",
+        "cast",
+        "const",
+        "hi",
+        "if",
+        "lo",
+        "name",
+        "neg",
+        "wide_abs",
+        "wide_divrem",
+        "wide_new"
+      ],
+      "translation_kind": "source_with_pinned_adapters",
+      "adapter_source_blob": "e57bba6bbb9695ff90cd113ab1838f2a89238bed"
+    },
+    {
+      "path": "wide_math.rs",
+      "function": "floor_div_signed_conservative_i128",
+      "line": 1423,
+      "source_slice_sha256": "f7cabd8bea7542818acc25540a607277c972fc140d30af700f1d7b8ada858478",
+      "status": "translated",
+      "artifact": "floor_div_signed_conservative_i128_a4b357e6",
+      "params": [
+        [
+          "n",
+          "i128"
+        ],
+        [
+          "d",
+          "u128"
+        ]
+      ],
+      "return_type": "i128",
+      "rootbit_sha256": "ecb8ad34b9c09f0e800d4a39eeb56dde1847ff129724882212c2de5007f512ea",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "wide_math.rs",
+      "function": "ceil_div_positive_checked",
+      "line": 1453,
+      "source_slice_sha256": "afe6b7d9ba40901b103ba3b3cfd8be403ec0d55a00bc0bdac2366bea429b95e5",
+      "status": "translated",
+      "artifact": "ceil_div_positive_checked_0535af06",
+      "params": [
+        [
+          "n",
+          "U256"
+        ],
+        [
+          "d",
+          "U256"
+        ]
+      ],
+      "return_type": "U256",
+      "rootbit_sha256": "7e786a47e262098ee8c1823a51d3ea7adce013fc1dc9157835ed4f9df8f78257",
+      "calls": [
+        "div_rem_u256"
+      ],
+      "wide_adapter_ops": [
+        "+",
+        "const",
+        "if",
+        "name",
+        "wide_divrem"
+      ],
+      "translation_kind": "source_with_pinned_adapters",
+      "adapter_source_blob": "e57bba6bbb9695ff90cd113ab1838f2a89238bed"
+    },
+    {
+      "path": "wide_math.rs",
+      "function": "mul_div_floor_u256",
+      "line": 1465,
+      "source_slice_sha256": "f1a57b50304bd8b5990954db4085c327fa775b5a6076462b386a26e890e93650",
+      "status": "translated",
+      "artifact": "mul_div_floor_u256_19f43739",
+      "params": [
+        [
+          "a",
+          "U256"
+        ],
+        [
+          "b",
+          "U256"
+        ],
+        [
+          "d",
+          "U256"
+        ]
+      ],
+      "return_type": "U256",
+      "rootbit_sha256": "265e94f4527de1a735efcc7fd7ed9d4f4e4d3f1e8478e4d9be9c6016781c65d1",
+      "calls": [],
+      "wide_adapter_ops": [
+        "const",
+        "name",
+        "wide_divrem",
+        "wide_mul"
+      ],
+      "translation_kind": "source_with_pinned_adapters",
+      "adapter_source_blob": "e57bba6bbb9695ff90cd113ab1838f2a89238bed"
+    },
+    {
+      "path": "wide_math.rs",
+      "function": "mul_div_floor_u256_with_rem",
+      "line": 1474,
+      "source_slice_sha256": "048c9c408fefad2a4d3e706608544dcbd7008044904d04c5fdbeb92b69f62d2d",
+      "status": "translated",
+      "artifact": "mul_div_floor_u256_with_rem_2490ff15",
+      "params": [
+        [
+          "a",
+          "U256"
+        ],
+        [
+          "b",
+          "U256"
+        ],
+        [
+          "d",
+          "U256"
+        ]
+      ],
+      "return_type": {
+        "kind": "tuple",
+        "name": "tuple",
+        "fields": [
+          {
+            "name": "0",
+            "type": "U256"
+          },
+          {
+            "name": "1",
+            "type": "U256"
+          }
+        ]
+      },
+      "rootbit_sha256": "37a4383d52d2c90f258e444223b409a477c51b68c38cabcca30ad3ebe589cda6",
+      "calls": [],
+      "wide_adapter_ops": [
+        "const",
+        "name",
+        "wide_divrem",
+        "wide_mul"
+      ],
+      "translation_kind": "source_with_pinned_adapters",
+      "adapter_source_blob": "e57bba6bbb9695ff90cd113ab1838f2a89238bed"
+    },
+    {
+      "path": "wide_math.rs",
+      "function": "mul_div_ceil_u256",
+      "line": 1485,
+      "source_slice_sha256": "f83f64f10d59c1c9f7657320bca4739a9148b8c3a34bfb01f7c218a0f07feb18",
+      "status": "translated",
+      "artifact": "mul_div_ceil_u256_42e21cd1",
+      "params": [
+        [
+          "a",
+          "U256"
+        ],
+        [
+          "b",
+          "U256"
+        ],
+        [
+          "d",
+          "U256"
+        ]
+      ],
+      "return_type": "U256",
+      "rootbit_sha256": "7678d865399f4b235d692a32838945d1f284e443f3976dfb7db566df64cf2204",
+      "calls": [],
+      "wide_adapter_ops": [
+        "+",
+        "const",
+        "if",
+        "name",
+        "wide_divrem",
+        "wide_mul"
+      ],
+      "translation_kind": "source_with_pinned_adapters",
+      "adapter_source_blob": "e57bba6bbb9695ff90cd113ab1838f2a89238bed"
+    },
+    {
+      "path": "wide_math.rs",
+      "function": "checked_mul_div_ceil_u256",
+      "line": 1499,
+      "source_slice_sha256": "618b8bd2812363be3a353400cb1f1c721538e6eb8587562df2f6e65f3231639d",
+      "status": "translated",
+      "artifact": "checked_mul_div_ceil_u256_294d4538",
+      "params": [
+        [
+          "a",
+          "U256"
+        ],
+        [
+          "b",
+          "U256"
+        ],
+        [
+          "d",
+          "U256"
+        ]
+      ],
+      "return_type": {
+        "kind": "option",
+        "name": "$option",
+        "fields": [
+          {
+            "name": "tag",
+            "type": "bool"
+          },
+          {
+            "name": "value",
+            "type": "U256"
+          }
+        ]
+      },
+      "rootbit_sha256": "8b0fb69acf68d4f292adfed476429a4762b8b247d23ff2833441aa501aa4471e",
+      "calls": [],
+      "wide_adapter_ops": [
+        "const",
+        "name",
+        "wide_divrem_option",
+        "wide_mul"
+      ],
+      "translation_kind": "source_with_pinned_adapters",
+      "adapter_source_blob": "e57bba6bbb9695ff90cd113ab1838f2a89238bed"
+    },
+    {
+      "path": "wide_math.rs",
+      "function": "saturating_mul_u256_u64",
+      "line": 1513,
+      "source_slice_sha256": "87b441d41a8f36ab4d518fc9c270504a5ea5a938aee6a0ea9d6b4b73f7657c08",
+      "status": "translated",
+      "artifact": "saturating_mul_u256_u64_bef04aab",
+      "params": [
+        [
+          "a",
+          "U256"
+        ],
+        [
+          "b",
+          "u64"
+        ]
+      ],
+      "return_type": "U256",
+      "rootbit_sha256": "6ac59c4644a849ae84f9618bf680f141bfb59ec049e0f609c9df49249b8f23a1",
+      "calls": [],
+      "wide_adapter_ops": [
+        "arith_or",
+        "const",
+        "name",
+        "widen"
+      ],
+      "translation_kind": "source_with_pinned_adapters",
+      "adapter_source_blob": "e57bba6bbb9695ff90cd113ab1838f2a89238bed"
+    },
+    {
+      "path": "wide_math.rs",
+      "function": "fee_debt_u128_checked",
+      "line": 1521,
+      "source_slice_sha256": "701f622a112c29d648a52f92edc7fcd1615899aee6660e685c3d2b63e86a9e18",
+      "status": "translated",
+      "artifact": "fee_debt_u128_checked_d357b7f3",
+      "params": [
+        [
+          "fee_credits",
+          "i128"
+        ]
+      ],
+      "return_type": "u128",
+      "rootbit_sha256": "c607f5ef18074af3fcc5e2336a66e3f1472aa5854c90ef8a157fd43cf9ce3cbd",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "wide_math.rs",
+      "function": "wide_signed_mul_div_floor",
+      "line": 1538,
+      "source_slice_sha256": "fd1311e3b68a8ca995b5ca2cc9403627a2b8e8875e6ded28ed4b453d48573477",
+      "status": "translated",
+      "artifact": "wide_signed_mul_div_floor_6ae586b8",
+      "params": [
+        [
+          "abs_basis",
+          "U256"
+        ],
+        [
+          "k_diff",
+          "I256"
+        ],
+        [
+          "denominator",
+          "U256"
+        ]
+      ],
+      "return_type": "I256",
+      "rootbit_sha256": "f8870b8c13418eb1666f8e23e96033c964e7903a11f735a4c5634dd35ffd0ef7",
+      "calls": [],
+      "wide_adapter_ops": [
+        "+",
+        "cast",
+        "const",
+        "if",
+        "name",
+        "neg",
+        "wide_abs",
+        "wide_divrem",
+        "wide_mul"
+      ],
+      "translation_kind": "source_with_pinned_adapters",
+      "adapter_source_blob": "e57bba6bbb9695ff90cd113ab1838f2a89238bed"
+    },
+    {
+      "path": "wide_math.rs",
+      "function": "mul_div_floor_u128",
+      "line": 1600,
+      "source_slice_sha256": "61bdaf4c5cbbe4b32169c757f6ffaf843fc0e4a4e2e75b441c2958a826987788",
+      "status": "translated",
+      "artifact": "mul_div_floor_u128_ab938ec3",
+      "params": [
+        [
+          "a",
+          "u128"
+        ],
+        [
+          "b",
+          "u128"
+        ],
+        [
+          "d",
+          "u128"
+        ]
+      ],
+      "return_type": "u128",
+      "rootbit_sha256": "9ec62dbf70f8cc24e198dff5568cc648f3177216ce9f44cb03e5687c03a8bcf9",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "wide_math.rs",
+      "function": "mul_div_ceil_u128",
+      "line": 1607,
+      "source_slice_sha256": "2b21be421c2cd33cceaf80a40fba11a5dfb3c2db397a1ac80a6cf10854c036b4",
+      "status": "translated",
+      "artifact": "mul_div_ceil_u128_5d1d63fa",
+      "params": [
+        [
+          "a",
+          "u128"
+        ],
+        [
+          "b",
+          "u128"
+        ],
+        [
+          "d",
+          "u128"
+        ]
+      ],
+      "return_type": "u128",
+      "rootbit_sha256": "27c0069539d314eb8eb1aded032e000797c8692b37a6e8437da30fe8f35f0da6",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    },
+    {
+      "path": "wide_math.rs",
+      "function": "wide_mul_div_floor_u128",
+      "line": 1620,
+      "source_slice_sha256": "c248495fae9ebb43f9ef6fb568efd7aa4104f1b70df4ad032135a4e4955329b4",
+      "status": "translated",
+      "artifact": "wide_mul_div_floor_u128_28d37133",
+      "params": [
+        [
+          "a",
+          "u128"
+        ],
+        [
+          "b",
+          "u128"
+        ],
+        [
+          "d",
+          "u128"
+        ]
+      ],
+      "return_type": "u128",
+      "rootbit_sha256": "0dc645a7b65160ce4f93b8bce2a0b977adca2dbe2a76399a8440e80130b552f6",
+      "calls": [
+        "mul_div_floor_u256"
+      ],
+      "wide_adapter_ops": [
+        "const",
+        "name",
+        "narrow",
+        "wide_divrem",
+        "wide_mul",
+        "widen"
+      ],
+      "translation_kind": "source_with_pinned_adapters",
+      "adapter_source_blob": "e57bba6bbb9695ff90cd113ab1838f2a89238bed"
+    },
+    {
+      "path": "wide_math.rs",
+      "function": "wide_signed_mul_div_floor_from_k_pair",
+      "line": 1630,
+      "source_slice_sha256": "c0b8d088547fa7991312f9d57cdd7a66c41d1eeaacc0658602d8749cca5f20ee",
+      "status": "translated",
+      "artifact": "wide_signed_mul_div_floor_from_k_pair_1945556b",
+      "params": [
+        [
+          "abs_basis",
+          "u128"
+        ],
+        [
+          "k_then",
+          "i128"
+        ],
+        [
+          "k_now",
+          "i128"
+        ],
+        [
+          "den",
+          "u128"
+        ]
+      ],
+      "return_type": "i128",
+      "rootbit_sha256": "f77a7b9e2562930cf7fd28c5030d13634b17b1f6f06138086934bbe53b62c1ee",
+      "calls": [
+        "div_rem_u256"
+      ],
+      "wide_adapter_ops": [
+        "*",
+        "+",
+        "-",
+        "const",
+        "if",
+        "name",
+        "narrow",
+        "sign_extend",
+        "wide_abs",
+        "wide_divrem",
+        "widen"
+      ],
+      "translation_kind": "source_with_pinned_adapters",
+      "adapter_source_blob": "e57bba6bbb9695ff90cd113ab1838f2a89238bed"
+    },
+    {
+      "path": "wide_math.rs",
+      "function": "saturating_mul_u128_u64",
+      "line": 1701,
+      "source_slice_sha256": "df763bf8d666d0ab0612f8c6afae4fbf005bbbc73a5bb876574e7300a1091bb4",
+      "status": "translated",
+      "artifact": "saturating_mul_u128_u64_3c82c666",
+      "params": [
+        [
+          "a",
+          "u128"
+        ],
+        [
+          "b",
+          "u64"
+        ]
+      ],
+      "return_type": "u128",
+      "rootbit_sha256": "1bf19551a3b758e7eecb6c6d907c017a75ec47a64888da6cabf7c1a336e5c730",
+      "calls": [],
+      "wide_adapter_ops": [],
+      "translation_kind": "source"
+    }
+  ]
+}

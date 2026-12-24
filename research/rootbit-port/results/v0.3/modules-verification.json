@@ -1,0 +1,34 @@
+{
+  "port_version": "0.3.0",
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "source_manifest_sha256": "13b54dc2487d48d14c6b1dd09ba70a50e4b3f1a40e2b85f77428b514f930f0e3",
+  "functions": {
+    "bounded_units": {
+      "cases": 63,
+      "accepted": 63,
+      "expected_rejections": {},
+      "artifact": "bounded_units_451418f6"
+    },
+    "scaled_units": {
+      "cases": 63,
+      "accepted": 63,
+      "expected_rejections": {},
+      "artifact": "scaled_units_730ff5e8"
+    }
+  },
+  "cases": 126,
+  "lite_svm_passed": 126,
+  "local_simulator": false,
+  "oracle": "typed IR interpreter",
+  "rust_reference": {
+    "status": "not_requested",
+    "cases": 0
+  },
+  "complete_input_subset": false,
+  "full_repository_translation": false,
+  "blocked_functions": 0,
+  "nested_fn_tokens_not_analyzed": 0,
+  "unclassified_top_level_tokens": 30,
+  "scope": "pure value functions; inlined call graph and hash-pinned wide adapters; accepted output bytes and expected custom errors; no runtime rejection state"
+}
