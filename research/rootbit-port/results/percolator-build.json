@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "port_manifest_sha256": "dcf68ebed91d8bae28d7dc8042ba68a58b8d80692831ffcc67dfa4207761bd8c",
+  "kernels": {
+    "trade_account_requires_initial_margin_e5dda539": {
+      "bytes": 3344,
+      "sha256": "f93ae874648bb568f329412f75660f8fb49f718cca5414bedba1e08a135e8040",
+      "rootbit_sha256": "b87e7b275c4cbc5a07d2f35960c531c4e99f88c7835f5681fd984c494e04faa0"
+    },
+    "floor_div_signed_conservative_i128_a4b357e6": {
+      "bytes": 75120,
+      "sha256": "008e79ce7a7f7094a4147376704f09c10c7c87f8b7653358fedd6fc6978ea319",
+      "rootbit_sha256": "aa8c34e0f055bfefdcef6ea0b56e9b9c7723054c29c22d9afa5110c04d82b23a"
+    },
+    "fee_debt_u128_checked_d357b7f3": {
+      "bytes": 2608,
+      "sha256": "132d19a4106fbf4be28fc096e9023f0d5375c2d46fd013c4a10a7b3013e9c0e0",
+      "rootbit_sha256": "9df6b75c601ea60ac390e9dc9509ec7f12f0bc456ace2c2fe3dee809ff318d18"
+    },
+    "mul_div_floor_u128_ab938ec3": {
+      "bytes": 40152,
+      "sha256": "7115228516e8a13b42ddf740d2ac89ffcef312e494d678b92af23d8b2e9762c0",
+      "rootbit_sha256": "6f4bc2dda8e3b714e898c6756a5da10fe29761360843d16f471ba7d7a3140b2a"
+    },
+    "mul_div_ceil_u128_5d1d63fa": {
+      "bytes": 41408,
+      "sha256": "44a755c6d1ef291028573a8204efd44869dfad8f35900021d7c91f7d82339632",
+      "rootbit_sha256": "9a8466b0d4d9752b4b3ae81960e17ce98c931f2c8affe95fd6136d5e7993436b"
+    },
+    "saturating_mul_u128_u64_3c82c666": {
+      "bytes": 5960,
+      "sha256": "7c2bfd19380600fde245100d9176cd75a9fd44cc1d60b1a22a68a709dcdf9bc0",
+      "rootbit_sha256": "528d208a331a0498c319cb44b90c3a35783dde2520029b7c0f6a70d132ef9592"
+    }
+  }
+}

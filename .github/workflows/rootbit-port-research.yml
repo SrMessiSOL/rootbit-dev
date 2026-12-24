@@ -1,0 +1,36 @@
+name: Rootbit Port isolated research
+on:
+  push:
+    branches: ['research/percolator-rootbit']
+    paths:
+      - 'research/rootbit-port/**'
+      - '.github/workflows/rootbit-port-research.yml'
+permissions:
+  contents: read
+jobs:
+  port:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: aeyakovenko/percolator
+          ref: afdadecaf807ff6f39a7f752e35d0cc5b2042ae1
+          path: percolator-pinned
+          sparse-checkout: src
+          persist-credentials: false
+      - name: Test, translate, compile and replay generic and upstream fixtures
+        working-directory: research/rootbit-port
+        run: |
+          set -eu
+          python3 --version
+          node --version
+          rustc --version
+          python3 -m unittest discover -s tests -v
+          ./rootbit-port port fixtures/generic/scalars.rs --compiler ../.. --svm-dir ../../docs --out "${RUNNER_TEMP}/rootbit-port-generic" --samples 40 --require-complete
+          ./rootbit-port port ../../percolator-pinned/src --compiler ../.. --svm-dir ../../docs --out "${RUNNER_TEMP}/rootbit-port-percolator" --percolator --require-rust
+          diff -u results/generic-runtime.json "${RUNNER_TEMP}/rootbit-port-generic/verify/runtime.json"
+          diff -u results/percolator-runtime.json "${RUNNER_TEMP}/rootbit-port-percolator/verify/runtime.json"

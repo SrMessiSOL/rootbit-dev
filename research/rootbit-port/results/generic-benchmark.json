@@ -1,0 +1,118 @@
+{
+  "scope": "local LiteSVM only, not a Rust-vs-Rootbit benchmark",
+  "rust_reference": {
+    "status": "not_requested",
+    "cases": 0
+  },
+  "functions": {
+    "accumulated_balance": {
+      "passed": 108,
+      "accepted": 77,
+      "expected_rejections": {
+        "201": 31
+      },
+      "failed": 0,
+      "elf_bytes": 1944,
+      "elf_sha256": "a3135832a895bc1e999b9ce8a925c60cb64208b5d10ddb1f871ccd54fbfd2e17",
+      "cu_min": 194,
+      "cu_max": 194,
+      "cu_mean": 194
+    },
+    "checked_difference": {
+      "passed": 76,
+      "accepted": 38,
+      "expected_rejections": {
+        "202": 38
+      },
+      "failed": 0,
+      "elf_bytes": 1424,
+      "elf_sha256": "a41b10a8d2ae160076256ce06a734e628122b081538f660a62639a386bb0df19",
+      "cu_min": 120,
+      "cu_max": 122,
+      "cu_mean": 120.421
+    },
+    "conservative_ratio": {
+      "passed": 108,
+      "accepted": 99,
+      "expected_rejections": {
+        "200": 9
+      },
+      "failed": 0,
+      "elf_bytes": 37248,
+      "elf_sha256": "1dc901c92d88938ebed957be3874b52d1057e38c166b534a3cd88dc2cdf41f92",
+      "cu_min": 2062,
+      "cu_max": 2314,
+      "cu_mean": 2181.263
+    },
+    "safe_short_circuit": {
+      "passed": 108,
+      "accepted": 108,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 36008,
+      "elf_sha256": "4c87354e22d5c3f078666d71a83ed1243582a66dd36ecfccb8d8c548c721d8a2",
+      "cu_min": 96,
+      "cu_max": 2179,
+      "cu_mean": 1906.296
+    },
+    "generic_fallback": {
+      "passed": 76,
+      "accepted": 76,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 1952,
+      "elf_sha256": "b8d85ec2d1aac78e0865907e3b248294d1a55aab47799a83087e93462b2df24f",
+      "cu_min": 184,
+      "cu_max": 200,
+      "cu_mean": 195
+    },
+    "signed_magnitude": {
+      "passed": 36,
+      "accepted": 36,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 1984,
+      "elf_sha256": "d20cc9c427bbb5a6272e086cc5d372ee9c354a47030faa364065fad4652370b5",
+      "cu_min": 116,
+      "cu_max": 200,
+      "cu_mean": 153.333
+    },
+    "signed_negation": {
+      "passed": 36,
+      "accepted": 35,
+      "expected_rejections": {
+        "201": 1
+      },
+      "failed": 0,
+      "elf_bytes": 1840,
+      "elf_sha256": "3602e2249a828758bb8de30bf7bfd425bbd3d099c7cf9d46b3585a1c51fa7090",
+      "cu_min": 174,
+      "cu_max": 180,
+      "cu_mean": 174.171
+    },
+    "narrowed": {
+      "passed": 36,
+      "accepted": 36,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 880,
+      "elf_sha256": "9371b87c74cc5356aa0f7f40e5a9b474e294e5e7dd2d2e93a3f90ebebf7b2a8a",
+      "cu_min": 76,
+      "cu_max": 76,
+      "cu_mean": 76
+    },
+    "conditional_return": {
+      "passed": 41,
+      "accepted": 40,
+      "expected_rejections": {
+        "201": 1
+      },
+      "failed": 0,
+      "elf_bytes": 1272,
+      "elf_sha256": "d6f991b85fa6bfdef412bbd1690a1d443737544692166577dc87e04ca8a8cb28",
+      "cu_min": 69,
+      "cu_max": 110,
+      "cu_mean": 89.5
+    }
+  }
+}

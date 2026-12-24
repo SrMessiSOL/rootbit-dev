@@ -1,0 +1,94 @@
+{
+  "runtime": "LiteSVM 0.18.1 (pinned Rootbit Playground WASM)",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "wasm_sha256": "b3a9c3a8c4afa499d354e66941b73e50e96960ecfea9bbcc204cc688d9b76e78",
+  "js_sha256": "f89c11b0c1f4513a5ecc2758683e77e2bb1c45e6c4a3a2955f9d47f383a86211",
+  "fixture_sha256": "9659ab20a9fba01e3ad2180dfe1edb5b8c5bbd5c2bb045d209e90500f5ad6381",
+  "scope": "fresh local unsigned transaction per fixture; exact writable output bytes or custom rejection; rejection post-state not exposed",
+  "total": 762,
+  "passed": 762,
+  "failed": 0,
+  "suites": {
+    "rootbit-port": {
+      "passed": 762,
+      "failed": 0
+    }
+  },
+  "kernels": {
+    "trade_account_requires_initial_margin_e5dda539": {
+      "passed": 135,
+      "accepted": 135,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 3344,
+      "elf_sha256": "f93ae874648bb568f329412f75660f8fb49f718cca5414bedba1e08a135e8040",
+      "cu_min": 157,
+      "cu_max": 343,
+      "cu_mean": 251.089
+    },
+    "floor_div_signed_conservative_i128_a4b357e6": {
+      "passed": 135,
+      "accepted": 125,
+      "expected_rejections": {
+        "200": 10
+      },
+      "failed": 0,
+      "elf_bytes": 75120,
+      "elf_sha256": "008e79ce7a7f7094a4147376704f09c10c7c87f8b7653358fedd6fc6978ea319",
+      "cu_min": 169,
+      "cu_max": 2596,
+      "cu_mean": 2220.192
+    },
+    "fee_debt_u128_checked_d357b7f3": {
+      "passed": 63,
+      "accepted": 63,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 2608,
+      "elf_sha256": "132d19a4106fbf4be28fc096e9023f0d5375c2d46fd013c4a10a7b3013e9c0e0",
+      "cu_min": 134,
+      "cu_max": 255,
+      "cu_mean": 192.841
+    },
+    "mul_div_floor_u128_ab938ec3": {
+      "passed": 156,
+      "accepted": 89,
+      "expected_rejections": {
+        "200": 23,
+        "201": 44
+      },
+      "failed": 0,
+      "elf_bytes": 40152,
+      "elf_sha256": "7115228516e8a13b42ddf740d2ac89ffcef312e494d678b92af23d8b2e9762c0",
+      "cu_min": 2426,
+      "cu_max": 2820,
+      "cu_mean": 2562.82
+    },
+    "mul_div_ceil_u128_5d1d63fa": {
+      "passed": 156,
+      "accepted": 89,
+      "expected_rejections": {
+        "200": 23,
+        "201": 44
+      },
+      "failed": 0,
+      "elf_bytes": 41408,
+      "elf_sha256": "44a755c6d1ef291028573a8204efd44869dfad8f35900021d7c91f7d82339632",
+      "cu_min": 2466,
+      "cu_max": 2945,
+      "cu_mean": 2643.618
+    },
+    "saturating_mul_u128_u64_3c82c666": {
+      "passed": 117,
+      "accepted": 117,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 5960,
+      "elf_sha256": "7c2bfd19380600fde245100d9176cd75a9fd44cc1d60b1a22a68a709dcdf9bc0",
+      "cu_min": 134,
+      "cu_max": 591,
+      "cu_mean": 520.906
+    }
+  },
+  "failures": []
+}

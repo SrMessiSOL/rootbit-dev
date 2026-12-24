@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/aeyakovenko/percolator",
+  "commit": "afdadecaf807ff6f39a7f752e35d0cc5b2042ae1",
+  "files": {
+    "lib.rs": "ea47f8a39bc6af70ad501908354175c492e2ae77",
+    "v16.rs": "8c68252807eb98828d5bbcda755c85b973cca20f",
+    "v16_kani_api.rs": "dc2bab8c6c567da438800f3c7673352e78c08dc4",
+    "v16_proofs.rs": "96c089a923bea16bbbceac3a0db86c71ac228acd",
+    "wide_math.rs": "e57bba6bbb9695ff90cd113ab1838f2a89238bed"
+  }
+}

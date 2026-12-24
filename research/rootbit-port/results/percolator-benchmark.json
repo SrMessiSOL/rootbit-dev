@@ -1,0 +1,92 @@
+{
+  "scope": "local LiteSVM only, not a Rust-vs-Rootbit benchmark",
+  "rust_reference": {
+    "status": "not_run",
+    "reason": "rustc unavailable",
+    "cases": 0,
+    "planned_functions": [
+      "fee_debt_u128_checked",
+      "floor_div_signed_conservative_i128",
+      "mul_div_ceil_u128",
+      "mul_div_floor_u128",
+      "saturating_mul_u128_u64",
+      "trade_account_requires_initial_margin"
+    ]
+  },
+  "functions": {
+    "trade_account_requires_initial_margin": {
+      "passed": 135,
+      "accepted": 135,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 3344,
+      "elf_sha256": "f93ae874648bb568f329412f75660f8fb49f718cca5414bedba1e08a135e8040",
+      "cu_min": 157,
+      "cu_max": 343,
+      "cu_mean": 251.089
+    },
+    "floor_div_signed_conservative_i128": {
+      "passed": 135,
+      "accepted": 125,
+      "expected_rejections": {
+        "200": 10
+      },
+      "failed": 0,
+      "elf_bytes": 75120,
+      "elf_sha256": "008e79ce7a7f7094a4147376704f09c10c7c87f8b7653358fedd6fc6978ea319",
+      "cu_min": 169,
+      "cu_max": 2596,
+      "cu_mean": 2220.192
+    },
+    "fee_debt_u128_checked": {
+      "passed": 63,
+      "accepted": 63,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 2608,
+      "elf_sha256": "132d19a4106fbf4be28fc096e9023f0d5375c2d46fd013c4a10a7b3013e9c0e0",
+      "cu_min": 134,
+      "cu_max": 255,
+      "cu_mean": 192.841
+    },
+    "mul_div_floor_u128": {
+      "passed": 156,
+      "accepted": 89,
+      "expected_rejections": {
+        "200": 23,
+        "201": 44
+      },
+      "failed": 0,
+      "elf_bytes": 40152,
+      "elf_sha256": "7115228516e8a13b42ddf740d2ac89ffcef312e494d678b92af23d8b2e9762c0",
+      "cu_min": 2426,
+      "cu_max": 2820,
+      "cu_mean": 2562.82
+    },
+    "mul_div_ceil_u128": {
+      "passed": 156,
+      "accepted": 89,
+      "expected_rejections": {
+        "200": 23,
+        "201": 44
+      },
+      "failed": 0,
+      "elf_bytes": 41408,
+      "elf_sha256": "44a755c6d1ef291028573a8204efd44869dfad8f35900021d7c91f7d82339632",
+      "cu_min": 2466,
+      "cu_max": 2945,
+      "cu_mean": 2643.618
+    },
+    "saturating_mul_u128_u64": {
+      "passed": 117,
+      "accepted": 117,
+      "expected_rejections": {},
+      "failed": 0,
+      "elf_bytes": 5960,
+      "elf_sha256": "7c2bfd19380600fde245100d9176cd75a9fd44cc1d60b1a22a68a709dcdf9bc0",
+      "cu_min": 134,
+      "cu_max": 591,
+      "cu_mean": 520.906
+    }
+  }
+}

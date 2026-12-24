@@ -1,0 +1,75 @@
+{
+  "port_version": "0.1.0",
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "source_manifest_sha256": "dcf68ebed91d8bae28d7dc8042ba68a58b8d80692831ffcc67dfa4207761bd8c",
+  "functions": {
+    "trade_account_requires_initial_margin": {
+      "cases": 135,
+      "accepted": 135,
+      "expected_rejections": {},
+      "artifact": "trade_account_requires_initial_margin_e5dda539"
+    },
+    "floor_div_signed_conservative_i128": {
+      "cases": 135,
+      "accepted": 125,
+      "expected_rejections": {
+        "200": 10
+      },
+      "artifact": "floor_div_signed_conservative_i128_a4b357e6"
+    },
+    "fee_debt_u128_checked": {
+      "cases": 63,
+      "accepted": 63,
+      "expected_rejections": {},
+      "artifact": "fee_debt_u128_checked_d357b7f3"
+    },
+    "mul_div_floor_u128": {
+      "cases": 156,
+      "accepted": 89,
+      "expected_rejections": {
+        "200": 23,
+        "201": 44
+      },
+      "artifact": "mul_div_floor_u128_ab938ec3"
+    },
+    "mul_div_ceil_u128": {
+      "cases": 156,
+      "accepted": 89,
+      "expected_rejections": {
+        "200": 23,
+        "201": 44
+      },
+      "artifact": "mul_div_ceil_u128_5d1d63fa"
+    },
+    "saturating_mul_u128_u64": {
+      "cases": 117,
+      "accepted": 117,
+      "expected_rejections": {},
+      "artifact": "saturating_mul_u128_u64_3c82c666"
+    }
+  },
+  "cases": 762,
+  "lite_svm_passed": 762,
+  "local_simulator": true,
+  "oracle": "typed IR and independent Percolator mathematical contracts",
+  "rust_reference": {
+    "status": "not_run",
+    "reason": "rustc unavailable",
+    "cases": 0,
+    "planned_functions": [
+      "fee_debt_u128_checked",
+      "floor_div_signed_conservative_i128",
+      "mul_div_ceil_u128",
+      "mul_div_floor_u128",
+      "saturating_mul_u128_u64",
+      "trade_account_requires_initial_margin"
+    ]
+  },
+  "complete_input_subset": false,
+  "full_repository_translation": false,
+  "blocked_functions": 620,
+  "nested_fn_tokens_not_analyzed": 999,
+  "unclassified_top_level_tokens": 2041,
+  "scope": "checked scalar pure functions only; accepted output bytes and expected custom errors; no runtime rejection state"
+}

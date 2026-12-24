@@ -1,0 +1,239 @@
+{
+  "schema": 1,
+  "port_version": "0.1.0",
+  "scope": "top-level free functions only; no Cargo, macro expansion or module/type resolution",
+  "files": [
+    {
+      "path": "lib.rs",
+      "sha256": "cd7e36c8eda9e15cd463d89972bc3ceb072074252c79097331ff7cb5693bb3d3",
+      "git_blob_sha1": "ea47f8a39bc6af70ad501908354175c492e2ae77",
+      "bytes": 4758,
+      "top_level_functions": 0,
+      "nested_fn_tokens_not_analyzed": 0,
+      "unclassified_top_level_tokens": 174
+    },
+    {
+      "path": "v16.rs",
+      "sha256": "cf1daaff388f52e009e9a4a816f6c50912671493312c8eb4bde1c32c366b4536",
+      "git_blob_sha1": "8c68252807eb98828d5bbcda755c85b973cca20f",
+      "bytes": 1143172,
+      "top_level_functions": 85,
+      "nested_fn_tokens_not_analyzed": 719,
+      "unclassified_top_level_tokens": 1003
+    },
+    {
+      "path": "v16_kani_api.rs",
+      "sha256": "1a9463f58956fc6eb6e273784ffb997f4d31226866f51be7e6cad60d001e76ed",
+      "git_blob_sha1": "dc2bab8c6c567da438800f3c7673352e78c08dc4",
+      "bytes": 101521,
+      "top_level_functions": 93,
+      "nested_fn_tokens_not_analyzed": 114,
+      "unclassified_top_level_tokens": 102
+    },
+    {
+      "path": "v16_proofs.rs",
+      "sha256": "99566e9e249759d46735759388856f2c0c0a4cf0af9082db9300ccef808bd173",
+      "git_blob_sha1": "96c089a923bea16bbbceac3a0db86c71ac228acd",
+      "bytes": 372737,
+      "top_level_functions": 427,
+      "nested_fn_tokens_not_analyzed": 11,
+      "unclassified_top_level_tokens": 541
+    },
+    {
+      "path": "wide_math.rs",
+      "sha256": "5c3c47f5d99cb0dd986d8abb59fa16e2a2f03c0a26b80bca5c27242ef0281872",
+      "git_blob_sha1": "e57bba6bbb9695ff90cd113ab1838f2a89238bed",
+      "bytes": 67378,
+      "top_level_functions": 21,
+      "nested_fn_tokens_not_analyzed": 155,
+      "unclassified_top_level_tokens": 221
+    }
+  ],
+  "nested_fn_tokens_not_analyzed": 999,
+  "unclassified_top_level_tokens": 2041,
+  "translated": 6,
+  "blocked": 620,
+  "complete": false,
+  "full_manifest_sha256": "dcf68ebed91d8bae28d7dc8042ba68a58b8d80692831ffcc67dfa4207761bd8c",
+  "translated_functions": [
+    {
+      "path": "v16.rs",
+      "function": "trade_account_requires_initial_margin",
+      "line": 26112,
+      "source_slice_sha256": "98e79d117e5cfdb07be04038e1056ea861f72ba913f5de0fcda0d8d1f9876d6b",
+      "status": "translated",
+      "artifact": "trade_account_requires_initial_margin_e5dda539",
+      "params": [
+        [
+          "current",
+          "i128"
+        ],
+        [
+          "next",
+          "i128"
+        ]
+      ],
+      "return_type": "bool",
+      "rootbit_sha256": "b87e7b275c4cbc5a07d2f35960c531c4e99f88c7835f5681fd984c494e04faa0"
+    },
+    {
+      "path": "wide_math.rs",
+      "function": "floor_div_signed_conservative_i128",
+      "line": 1423,
+      "source_slice_sha256": "f7cabd8bea7542818acc25540a607277c972fc140d30af700f1d7b8ada858478",
+      "status": "translated",
+      "artifact": "floor_div_signed_conservative_i128_a4b357e6",
+      "params": [
+        [
+          "n",
+          "i128"
+        ],
+        [
+          "d",
+          "u128"
+        ]
+      ],
+      "return_type": "i128",
+      "rootbit_sha256": "aa8c34e0f055bfefdcef6ea0b56e9b9c7723054c29c22d9afa5110c04d82b23a"
+    },
+    {
+      "path": "wide_math.rs",
+      "function": "fee_debt_u128_checked",
+      "line": 1521,
+      "source_slice_sha256": "701f622a112c29d648a52f92edc7fcd1615899aee6660e685c3d2b63e86a9e18",
+      "status": "translated",
+      "artifact": "fee_debt_u128_checked_d357b7f3",
+      "params": [
+        [
+          "fee_credits",
+          "i128"
+        ]
+      ],
+      "return_type": "u128",
+      "rootbit_sha256": "9df6b75c601ea60ac390e9dc9509ec7f12f0bc456ace2c2fe3dee809ff318d18"
+    },
+    {
+      "path": "wide_math.rs",
+      "function": "mul_div_floor_u128",
+      "line": 1600,
+      "source_slice_sha256": "61bdaf4c5cbbe4b32169c757f6ffaf843fc0e4a4e2e75b441c2958a826987788",
+      "status": "translated",
+      "artifact": "mul_div_floor_u128_ab938ec3",
+      "params": [
+        [
+          "a",
+          "u128"
+        ],
+        [
+          "b",
+          "u128"
+        ],
+        [
+          "d",
+          "u128"
+        ]
+      ],
+      "return_type": "u128",
+      "rootbit_sha256": "6f4bc2dda8e3b714e898c6756a5da10fe29761360843d16f471ba7d7a3140b2a"
+    },
+    {
+      "path": "wide_math.rs",
+      "function": "mul_div_ceil_u128",
+      "line": 1607,
+      "source_slice_sha256": "2b21be421c2cd33cceaf80a40fba11a5dfb3c2db397a1ac80a6cf10854c036b4",
+      "status": "translated",
+      "artifact": "mul_div_ceil_u128_5d1d63fa",
+      "params": [
+        [
+          "a",
+          "u128"
+        ],
+        [
+          "b",
+          "u128"
+        ],
+        [
+          "d",
+          "u128"
+        ]
+      ],
+      "return_type": "u128",
+      "rootbit_sha256": "9a8466b0d4d9752b4b3ae81960e17ce98c931f2c8affe95fd6136d5e7993436b"
+    },
+    {
+      "path": "wide_math.rs",
+      "function": "saturating_mul_u128_u64",
+      "line": 1701,
+      "source_slice_sha256": "df763bf8d666d0ab0612f8c6afae4fbf005bbbc73a5bb876574e7300a1091bb4",
+      "status": "translated",
+      "artifact": "saturating_mul_u128_u64_3c82c666",
+      "params": [
+        [
+          "a",
+          "u128"
+        ],
+        [
+          "b",
+          "u64"
+        ]
+      ],
+      "return_type": "u128",
+      "rootbit_sha256": "528d208a331a0498c319cb44b90c3a35783dde2520029b7c0f6a70d132ef9592"
+    }
+  ],
+  "blocked_diagnostics": {
+    "unsupported attribute or qualifier cfg ( all ( kani , feature = \"closure\" ) )": 295,
+    "unsupported attribute or qualifier cfg ( all ( kani , feature = \"contracts\" ) )": 132,
+    "unsupported type V16Result": 55,
+    "unsupported type &": 23,
+    "unsupported type V16Config": 10,
+    "unsupported type V16ActiveBitmap": 9,
+    "unsupported type u8": 9,
+    "unsupported type U256": 9,
+    "unsupported type AssetStateV16": 7,
+    "unsupported type SourceCreditStateV16": 7,
+    "unsupported type usize": 4,
+    "unsupported type AssetLifecycleV16": 4,
+    "unsupported type HealthCertV16": 3,
+    "unsupported type SideV16": 3,
+    "unsupported type PortfolioLegV16": 3,
+    "unsupported type Option": 3,
+    "unsupported type ResolvedPayoutReceiptV16": 2,
+    "unsupported attribute or qualifier cfg ( any ( kani , feature = \"fuzz\" ) )": 2,
+    "unsupported type SideModeV16": 2,
+    "unsupported type BackingBucketStatusV16": 2,
+    "expected semicolon or block end, got (": 2,
+    "unsupported type (": 2,
+    "unsupported attribute or qualifier cfg ( not ( kani ) )": 2,
+    "unsupported type u16": 1,
+    "unsupported attribute or qualifier cfg_attr ( all ( kani , feature = \"contracts\" ) , kani :: ensures ( | result : & V16Result < ( u128 , u128 ) > | match result { Ok ( ( v , e ) ) => * v == vault . wrapping_sub ( amount ) && * e == bucket_earnings . wrapping_sub ( amount ) , Err ( _ ) => true , } ) )": 1,
+    "unsupported type u32": 1,
+    "expected :, got bitmap": 1,
+    "unsupported method saturating_sub": 1,
+    "unsupported attribute or qualifier cfg_attr ( all ( kani , feature = \"contracts\" ) , kani :: ensures ( | result : & V16Result < u128 > | { let post_maintenance = certified_maintenance_req . checked_sub ( old_leg_maintenance ) . and_then ( | v | v . checked_add ( new_leg_maintenance ) ) ; let post_equity = if charged_fee > i128 :: MAX as u128 { None } else { certified_equity . checked_sub ( charged_fee as i128 ) } ; match ( post_maintenance , post_equity ) { ( Some ( m ) , Some ( e ) ) if e < 0 => match m . checked_add ( e . unsigned_abs ( ) ) { Some ( d ) => * result == Ok ( d ) , None => * result == Err ( V16Error :: ArithmeticOverflow ) , } , ( Some ( m ) , Some ( e ) ) => * result == Ok ( if m > e as u128 { m - e as u128 } else { 0 } ) , _ => * result == Err ( V16Error :: ArithmeticOverflow ) , } } ) )": 1,
+    "unsupported attribute or qualifier cfg_attr ( all ( kani , feature = \"contracts\" ) , kani :: modifies ( asset ) )": 1,
+    "expected :, got receipt": 1,
+    "unsupported attribute or qualifier cfg_attr ( all ( kani , feature = \"contracts\" ) , kani :: ensures ( | result : & V16Result < ( u64 , u16 ) > | { let valid = current != 0 && target != 0 && cap_anchor != 0 && current <= MAX_ORACLE_PRICE && target <= MAX_ORACLE_PRICE && cap_anchor <= MAX_ORACLE_PRICE && ( remainder_before_bps_num as u64 ) < MAX_MARGIN_BPS ; if ! valid { * result == Err ( V16Error :: InvalidConfig ) } else if ! exposed { * result == Ok ( ( target , 0 ) ) } else if current == target || max_change_bps == 0 { * result == Ok ( ( current , 0 ) ) } else { let allowance = ( cap_anchor as u128 ) * ( max_change_bps as u128 ) + remainder_before_bps_num as u128 ; let distance = if current > target { current - target } else { target - current } as u128 ; match result { Ok ( ( next , 0 ) ) if * next == target => distance * ( MAX_MARGIN_BPS as u128 ) <= allowance , Ok ( ( next , rem ) ) => { let moved = if * next > current { * next - current } else { current - * next } as u128 ; ( moved == 0 || ( * next > current ) == ( target > current ) ) && moved < distance && ( * rem as u64 ) < MAX_MARGIN_BPS && moved * ( MAX_MARGIN_BPS as u128 ) + * rem as u128 == allowance } Err ( _ ) => false , } } } ) )": 1,
+    "unsupported type MarketModeV16": 1,
+    "unsupported type PermissionlessRecoveryReasonV16": 1,
+    "unresolved/unsupported operand type": 1,
+    "unsupported path V16Core::kernel_should_clear_prior_reset_obligation": 1,
+    "unsupported path V16Core::kernel_refresh_detached_selected_leg": 1,
+    "unsupported type [": 1,
+    "unsupported type ActionableSummaryV16": 1,
+    "unsupported type V16Error": 1,
+    "expected (, got <": 1,
+    "unsupported path V16Core::kernel_provider_protection_num": 1,
+    "unsupported path V16Core::kernel_provider_protection_floor_observe": 1,
+    "unsupported path V16Core::kernel_provider_protection_floor_shift": 1,
+    "unsupported path V16Core::loss_stale_trade_scope_allowed": 1,
+    "unsupported path V16Core::terminal_claim_free_overlap_recredit": 1,
+    "unsupported path V16Core::kernel_classify_position_delta": 1,
+    "unsupported attribute or qualifier cfg ( any ( kani , feature = \"audit-scan\" ) )": 1,
+    "unsupported type ResolvedPayoutLedgerV16": 1,
+    "unsupported type I256": 1,
+    "expected ;, got (": 1,
+    "unsupported path I256::from_i128": 1,
+    "unsupported type core": 1
+  }
+}
