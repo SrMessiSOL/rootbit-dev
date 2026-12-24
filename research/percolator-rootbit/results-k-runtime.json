@@ -1,0 +1,67 @@
+{
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "runtime": "LiteSVM 0.18.1",
+  "seed": 20270103,
+  "histories": [
+    {
+      "history": 0,
+      "calls": 8,
+      "cu_total": 37212,
+      "exact_divisibility": true,
+      "final_sha256": "6e01a26c4bc15d33b82d6f66fa6365cf7bf15be8faf94c7a4ca18b0cd739cd05"
+    },
+    {
+      "history": 1,
+      "calls": 8,
+      "cu_total": 37521,
+      "exact_divisibility": false,
+      "final_sha256": "1f86e0b3175692d971444493d73c63a17cc7648533cc8df8a69f2de60aff0e32"
+    },
+    {
+      "history": 2,
+      "calls": 8,
+      "cu_total": 36806,
+      "exact_divisibility": true,
+      "final_sha256": "c4d7762abade77a6e46bb4f165b307cf549f61466aa583e88bbadb49def6a935"
+    },
+    {
+      "history": 3,
+      "calls": 8,
+      "cu_total": 37763,
+      "exact_divisibility": false,
+      "final_sha256": "48d7926cb33d49997fafefbf59eaa11942b15724d378446ebc008e42da284b45"
+    },
+    {
+      "history": 4,
+      "calls": 8,
+      "cu_total": 36987,
+      "exact_divisibility": true,
+      "final_sha256": "c19d583cbd066e55e48ae3c78bb26db22818ccaa4f90c787bc84dcc53b16bbb4"
+    },
+    {
+      "history": 5,
+      "calls": 8,
+      "cu_total": 37606,
+      "exact_divisibility": false,
+      "final_sha256": "624844d8d1c819113a9da15e1a3fb2bba0a055b3e4b3253281de86737239ccc6"
+    },
+    {
+      "history": 6,
+      "calls": 8,
+      "cu_total": 36789,
+      "exact_divisibility": true,
+      "final_sha256": "cafad1fda49643a9214e1a4480183e6a702600c045e4308b6703fb91e34a246b"
+    },
+    {
+      "history": 7,
+      "calls": 8,
+      "cu_total": 37759,
+      "exact_divisibility": false,
+      "final_sha256": "11f1979f4e4756afa57339c05336d5829d7ed463ac5a8aaddab5e6191c3c49ec"
+    }
+  ],
+  "passed": 8,
+  "runtime_calls": 64,
+  "scope": "synthetic mathematical projection, no token settlement"
+}

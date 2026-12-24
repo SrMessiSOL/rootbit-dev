@@ -3,10 +3,10 @@
   "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
   "wasm_sha256": "b3a9c3a8c4afa499d354e66941b73e50e96960ecfea9bbcc204cc688d9b76e78",
   "js_sha256": "f89c11b0c1f4513a5ecc2758683e77e2bb1c45e6c4a3a2955f9d47f383a86211",
-  "fixture_sha256": "9bca693abc90abead6478aad1dc480146c1e58dca122a5c24d6d95fe4ed23ed4",
+  "fixture_sha256": "245fc1fa53b1ec662d6122eb67ca6791bc70ed66186a55861a6f3106a36785b9",
   "scope": "fresh local unsigned transaction per fixture; exact writable output bytes or custom rejection; rejection post-state not exposed",
-  "total": 25313,
-  "passed": 25313,
+  "total": 25489,
+  "passed": 25489,
   "failed": 0,
   "suites": {
     "narrow": {
@@ -38,6 +38,10 @@
       "failed": 0
     },
     "funding_leg": {
+      "passed": 176,
+      "failed": 0
+    },
+    "k_leg": {
       "passed": 176,
       "failed": 0
     }
@@ -552,6 +556,22 @@
       "cu_min": 7079,
       "cu_max": 8463,
       "cu_mean": 7493.963
+    },
+    "state_k_leg_projection": {
+      "passed": 176,
+      "accepted": 167,
+      "expected_rejections": {
+        "110": 5,
+        "120": 2,
+        "122": 1,
+        "130": 1
+      },
+      "failed": 0,
+      "elf_bytes": 46288,
+      "elf_sha256": "fd576dfa6ff31df2e9e9bb301caf555e565747bc5b39ce876c092a7c3c839564",
+      "cu_min": 4478,
+      "cu_max": 5248,
+      "cu_mean": 4740.599
     }
   },
   "failures": []

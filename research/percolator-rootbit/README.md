@@ -111,6 +111,23 @@ pass both simulators with identical state hashes. See
 and scope. LiteSVM simulations are local and unsigned; no mainnet or validator.
 The external WASM is a separate pinned dependency, not deployed code.
 
+## Milestone 6 — isolated experimental branch and K projection
+
+The project is now in the `research/percolator-rootbit` branch of
+`SrMessiSOL/rootbit-dev`, with source under `research/percolator-rootbit/`.
+No main/default branch changes or merge. The dedicated CI workflow is
+branch-scoped; its remote execution is not yet observed.
+
+A fifth arithmetic-only state kernel, `state_k_leg_projection`, evaluates
+the signed K-pair floor with full-width intermediate arithmetic in a
+56-byte synthetic record. Its snapshot reset is a research convention,
+not production K reconciliation. **38 distinct ELFs** reproduce their
+receipt hashes. All **25,489 standalone cases** pass actual pinned LiteSVM:
+22,657 accepted writable-byte matches and 2,832 exact custom rejections.
+Eight further K-only histories (64 accepted runtime calls) feed the actual
+returned bytes into subsequent invocations; all match independent integer
+arithmetic. No production state, funds, authorization or live network.
+
 ## Reproduce (Python 3.10+)
 
 With trusted, pinned Rootbit source available separately:
@@ -130,6 +147,7 @@ python3 tests/replay_compact128.py --compiler /path/to/rootbit-dev --samples 160
 python3 proofs/check_arithmetic.py
 python3 tests/replay_state.py --compiler /path/to/rootbit-dev --samples 160 --sequence-samples 12
 python3 tests/replay_funding_leg.py --compiler /path/to/rootbit-dev --samples 100 --sequence-samples 8
+python3 tests/replay_k_leg.py --compiler /path/to/rootbit-dev --samples 100 --sequence-samples 8
 python3 proofs/check_state.py
 python3 tests/replay_composed.py --compiler /path/to/rootbit-dev --scenarios 3 --ticks 4
 python3 tools/build_all.py --compiler /path/to/rootbit-dev --output /tmp/percolator-elfs
@@ -156,7 +174,9 @@ python3 tests/replay_upstream.py --compiler /path/to/rootbit-dev \
 
 **Not run yet:** the upstream Rust oracle (no rustc in this environment),
 actual validator execution, full engine proof, and formal compiler equivalence.
-The manual-dispatch GitHub Actions workflow has not run remotely.
+The branch-specific GitHub Actions workflow has not been observed running.
+The expanded Rust oracle additionally checks selected signed and K-pair
+helpers; these comparisons are prepared, not measured.
 
 ## Completion gate
 

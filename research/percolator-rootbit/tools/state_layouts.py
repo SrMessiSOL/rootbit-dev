@@ -14,6 +14,7 @@ I128_MIN=-(1<<127)
 ASSET_FUNDING=("version","last_slot","price","a_long","a_short","f_long0","f_long1","f_short0","f_short1")
 LOSS_CARRY=("version","weight0","weight1","b_snap0","b_snap1","b_rem0","b_rem1","cumulative0","cumulative1")
 FUNDING_LEG=("version","basis","a_basis","f_snap0","f_snap1","cumulative0","cumulative1")
+K_LEG=("version","basis","a_basis","k_snap0","k_snap1","cumulative0","cumulative1")
 MARKET=("version","sequence","lag_penalty")+tuple(
     f"m{i}_{k}" for i in range(4) for k in ("price","a_long","a_short","maint_bps","initial_bps"))
 PORTFOLIO=("version","capital","fee_debt","equity_penalty")+tuple(
@@ -51,4 +52,4 @@ def value(record,prefix,signed=False):
 def layout_manifest():
     return {name:{"bytes":8*len(fields),"offsets":{f:8*i for i,f in enumerate(fields)}}
         for name,fields in (("asset_funding",ASSET_FUNDING),("loss_carry",LOSS_CARRY),
-                           ("funding_leg",FUNDING_LEG),("market_valuation4",MARKET),("portfolio_valuation4",PORTFOLIO))}
+                           ("funding_leg",FUNDING_LEG),("k_leg",K_LEG),("market_valuation4",MARKET),("portfolio_valuation4",PORTFOLIO))}

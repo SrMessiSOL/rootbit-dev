@@ -14,6 +14,7 @@ import replay_risk as risk
 import replay_compact128 as compact
 import replay_state as state
 import replay_funding_leg as leg
+import replay_k_leg as k_leg
 
 ROOT=wide.ROOT
 
@@ -78,6 +79,13 @@ def all_cases():
             yield {"inputs":leg.words("target",t,True),"accounts":{"book":book},"status":status,
                    "expect":{"book."+k:v for k,v in out.items()}}
     yield "funding_leg","state_funding_leg_carry",leg_rows()
+    def k_rows():
+        for book,t in k_leg.vectors(random.Random(20270102),100):
+            status,out=k_leg.reference(book,t)
+            yield {"inputs":k_leg.words("target",t,True),"accounts":{"book":book},"status":status,
+                   "expect":{"book."+k:v for k,v in out.items()}}
+    yield "k_leg","state_k_leg_projection",k_rows()
+
 
 
 def paired_cases():

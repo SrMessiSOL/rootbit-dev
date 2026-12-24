@@ -165,7 +165,7 @@ def main():
     report={"compiler":__version__,"compiler_commit":pin["commit"],"seed":args.seed,
             "requested_random_samples":args.samples,"requested_sequence_samples":args.sequence_samples,
             "measurement":"local simulator instruction count, not actual SVM CU",
-            "layouts":{k:v for k,v in layout_manifest().items() if k!="funding_leg"},"kernels":{},"sequences":{}}
+            "layouts":{k:v for k,v in layout_manifest().items() if k not in ("funding_leg","k_leg")},"kernels":{},"sequences":{}}
     programs={}
     def run(name,accounts,inp,expected,status):
         if name not in programs:

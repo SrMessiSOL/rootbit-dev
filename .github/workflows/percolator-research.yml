@@ -55,3 +55,5 @@ jobs:
           diff -u results-litesvm.json "${RUNNER_TEMP}/percolator-runtime.json"
           python3 tests/replay_composed.py --compiler ../.. --scenarios 3 --ticks 4 --svm-dir ../../docs --elfs "${RUNNER_TEMP}/percolator-elfs" > "${RUNNER_TEMP}/percolator-composed.json"
           diff -u results-composed-litesvm.json "${RUNNER_TEMP}/percolator-composed.json"
+          python3 tests/replay_k_runtime.py --compiler ../.. --svm-dir ../../docs --elfs "${RUNNER_TEMP}/percolator-elfs" > "${RUNNER_TEMP}/percolator-k-runtime.json"
+          diff -u results-k-runtime.json "${RUNNER_TEMP}/percolator-k-runtime.json"

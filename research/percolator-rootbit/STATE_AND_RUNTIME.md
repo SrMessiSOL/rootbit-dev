@@ -1,4 +1,4 @@
-# Milestone 5 — stateful research projections and actual LiteSVM replay
+# Milestones 5–6 — stateful research projections and actual LiteSVM replay
 
 Percolator v16.9.1 remains the pinned mathematical reference. Research-only,
 offline, no real account/custody ABI, no transaction submission, no funds.
@@ -16,6 +16,7 @@ different and are not implemented.
 | 72-byte asset funding record; state_funding_accrual | Updates both side F indexes together from a supplied signed rate, elapsed slots, price and side A. Exact signed floor, both persistent I128 results checked, MIN rejected. Updates supplied slot/price after arithmetic success. |
 | 72-byte loss-carry record; state_loss_carry | From supplied U128 weight, target index, previous B-like snapshot and remainder, computes exact U256 numerator, quotient and remainder at scale 10^21. Carries the remainder and updates a checked U128 synthetic cumulative quotient. |
 | 56-byte funding-leg record; state_funding_leg_carry | Pays no actual value; computes mathematical signed funding delta and advances F snapshot by the specified exact signed ceiling rule. Checks persistent I128 cumulative amount and snapshot, and residual direction. |
+| 56-byte K-leg record; state_k_leg_projection | Evaluates the exact signed K-pair floor, updating a checked synthetic cumulative I128 and setting the research snapshot to target. No production K reconciliation, price accrual or transfer. |
 | 184-byte market valuation input and 232-byte portfolio record; state_portfolio_revalue4 | Derives four effective quantities from supplied absolute basis and side A, computes conservative notionals and two-stage margins, and records observation sequence and gross valuation. No health certificate, eligibility, or authorization. |
 
 The loss-carry record is not the production social-loss or insurance ledger.
@@ -34,6 +35,12 @@ trade, withdrawal, liquidation, transfer or market close.
   state sequences (48 calls), including eight expected sequence rejections.
   Four exact-divisibility histories equal a direct settlement at the final
   target.
+- `results-k-leg.json`: 176 standalone cases and eight six-call sequences
+  (48 calls), including eight expected sequence rejections. Four histories
+  whose payments are each exactly integral match direct settlement.
+- `results-k-runtime.json`: eight additional eight-call accepted histories
+  (64 actual LiteSVM invocations), feeding writable output bytes into each
+  next invocation and verifying final SHA256 and per-step output.
 - `results-state-proof.json`: nine additional SMT mathematical lemmas checked
   with Z3 4.13.3.0; assumptions satisfiable, negated conclusions unsatisfiable.
   Combined with milestone 4, 25 mathematical lemmas. Not a formal verification
@@ -64,9 +71,9 @@ disabled. No real keys, RPC or external network calls. The pinned Playground
 `measure` API returns CU and writable account post-bytes on success; on
 failure it returns the transaction error, not rollback account bytes.
 
-`results-litesvm.json` records all 25,313 standalone replay invocations across
-37 distinct generated programs: 22,490 accepted calculations match the
-expected writable bytes and 2,823 expected custom errors match exactly.
+`results-litesvm.json` records all 25,489 standalone replay invocations across
+38 distinct generated programs: 22,657 accepted calculations match the
+expected writable bytes and 2,832 expected custom errors match exactly.
 Runtime rejection post-state is not exposed by the Playground API; error
 codes were checked, not runtime rollback account bytes. The independent
 Python simulator's rollback model was also tested, separately.
@@ -101,6 +108,7 @@ The runners reject a mismatched JS, WASM or ELF hash. Node.js 24 was used.
 python3 tools/gen_state.py --check
 python3 tests/replay_state.py --compiler /path/to/rootbit-dev --samples 160 --sequence-samples 12
 python3 tests/replay_funding_leg.py --compiler /path/to/rootbit-dev --samples 100 --sequence-samples 8
+python3 tests/replay_k_leg.py --compiler /path/to/rootbit-dev --samples 100 --sequence-samples 8
 python3 proofs/check_state.py
 python3 tests/replay_composed.py --compiler /path/to/rootbit-dev --scenarios 3 --ticks 4
 python3 tools/build_all.py --compiler /path/to/rootbit-dev --output /tmp/percolator-elfs
@@ -109,6 +117,7 @@ node tests/run_litesvm.cjs /path/to/rootbit-dev/docs /tmp/percolator-elfs /tmp/p
 python3 tests/export_litesvm.py --compiler /path/to/rootbit-dev --elfs /tmp/percolator-elfs --output /tmp/percolator-paired.jsonl --paired
 node tests/run_litesvm.cjs /path/to/rootbit-dev/docs /tmp/percolator-elfs /tmp/percolator-elfs/manifest.json /tmp/percolator-paired.jsonl
 python3 tests/replay_composed.py --compiler /path/to/rootbit-dev --scenarios 3 --ticks 4 --svm-dir /path/to/rootbit-dev/docs --elfs /tmp/percolator-elfs
+python3 tests/replay_k_runtime.py --compiler /path/to/rootbit-dev --svm-dir /path/to/rootbit-dev/docs --elfs /tmp/percolator-elfs
 ```
 
 The exact original Rust oracle is not run here: no Rust compiler is installed.

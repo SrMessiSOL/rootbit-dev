@@ -2,7 +2,7 @@
 from gen_limbs import B, ROOT, words, cmp, word_or
 from gen_compact128 import division_body
 from gen_risk import POS_SCALE,MAX_PRICE,MAX_Q,ADL_ONE,MIN_A,MAX_BPS,FUNDING_DEN,W
-from state_layouts import ASSET_FUNDING,LOSS_CARRY,MARKET,PORTFOLIO,FUNDING_LEG
+from state_layouts import ASSET_FUNDING,LOSS_CARRY,MARKET,PORTFOLIO,FUNDING_LEG,K_LEG
 
 SOCIAL_DEN=10**21
 
@@ -173,10 +173,9 @@ def add_magnitude_to_i128(mag,field,short,negative="negative"):
     return body
 
 
-def funding_leg():
-    # Spec §8 single-leg mathematical F carry, with no actual value
-    # transfer: paid = floor(basis * (target - snap) / D)
-    # advance = ceil(paid * D / basis).
+def signed_index_payment():
+    # Exact wide intermediate for floor(basis * (target - snap) / D).
+    # Naming matches F carry; K projection renames the snapshot.
     body=["require book.version == 1 else 130","require book.basis > 0 else 120",
           f"require book.basis <= {MAX_Q} else 120",f"require book.a_basis >= {MIN_A} else 122",
           f"require book.a_basis <= {ADL_ONE} else 122"]
@@ -206,6 +205,11 @@ def funding_leg():
     for i in range(4):
         body += [f"t = qo{i} + carry",f"qo{i} = t % {B}",f"carry = t / {B}"]
     body += ["require carry == 0 else 110","end","end",f"require qo3 < {B//2} else 110"]
+    return body
+
+
+def funding_leg():
+    body=signed_index_payment()
     # Denominator used above is immutable. Rebuild its digits, multiply
     # by rounded payment magnitude, divide by basis. Positive payment
     # advances by ceil; negative payment advances by -floor.
@@ -226,7 +230,21 @@ def funding_leg():
     return make_state("state_funding_leg_carry",["target0","target1"],[("book","signer mut owned",FUNDING_LEG)],
         body,"Exact mathematical funding settlement and remaining sub-unit snapshot, synthetic cumulative amount only.")
 
-def generated():return dict([funding(),loss_carry(),portfolio(),funding_leg()])
+def k_leg():
+    # A mathematical projection of signed K-pair settlement only.
+    # This research record resets its snapshot to the supplied target;
+    # no claim about production K reset rules or actual value transfer.
+    body=[line.replace("f_snap","k_snap") for line in signed_index_payment()]
+    body+=add_magnitude_to_i128("qo","cumulative","paid")
+    body+=["book.k_snap0 = target0","book.k_snap1 = target1",
+           f"book.cumulative0 = paidq0 + paidq1 * {B}",
+           f"book.cumulative1 = paidq2 + paidq3 * {B}"]
+    return make_state("state_k_leg_projection",["target0","target1"],
+        [("book","signer mut owned",K_LEG)],body,
+        "Independent signed K-pair floor projection; synthetic snapshot and cumulative amount only.")
+
+
+def generated():return dict([funding(),loss_carry(),portfolio(),funding_leg(),k_leg()])
 
 
 
