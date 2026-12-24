@@ -26,7 +26,7 @@ def main():
     from rb.language import Program
     expected={}
     for fname in ("results.json","results-wide.json","results-full.json","results-signed.json",
-                  "results-risk.json","results-compact128.json","results-state.json","results-funding-leg.json","results-k-leg.json"):
+                  "results-risk.json","results-compact128.json","results-state.json","results-funding-leg.json","results-k-leg.json","results-credit.json"):
         report=json.loads((ROOT/fname).read_text())
         for name,metrics in report["kernels"].items():
             old=expected.get(name)

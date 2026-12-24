@@ -1,0 +1,49 @@
+{
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "seed": 20270104,
+  "requested_random_samples": 160,
+  "measurement": "local simulator instruction count",
+  "kernels": {
+    "source_credit_rate_math": {
+      "passed": 243,
+      "accepted": 215,
+      "expected_rejections": {
+        "103": 1,
+        "140": 25,
+        "141": 1,
+        "142": 1
+      },
+      "elf_bytes": 45760,
+      "elf_sha256": "f906b6fb4e86c6561bf28bd758c2931500ea05bef17525835668d04ae34569d6",
+      "accepted_local_steps_min": 750,
+      "accepted_local_steps_mean": 2549.898,
+      "accepted_local_steps_max": 3221
+    },
+    "soft_credit_math": {
+      "passed": 322,
+      "accepted": 302,
+      "expected_rejections": {
+        "143": 1,
+        "144": 19
+      },
+      "elf_bytes": 40000,
+      "elf_sha256": "97c73f061d6f5a279f0e439048defaed40d3aa21ce8700dae8f3e49c79a069ae",
+      "accepted_local_steps_min": 3090,
+      "accepted_local_steps_mean": 4755.252,
+      "accepted_local_steps_max": 7117
+    },
+    "quote_stock_reconcile_math": {
+      "passed": 192,
+      "accepted": 145,
+      "expected_rejections": {
+        "145": 47
+      },
+      "elf_bytes": 14944,
+      "elf_sha256": "b9f6e9257703a3fd2a402fc782ffda97a334af350ebeb0933fd4520a7400e34c",
+      "accepted_local_steps_min": 1255,
+      "accepted_local_steps_mean": 1286.503,
+      "accepted_local_steps_max": 1301
+    }
+  }
+}

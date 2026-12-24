@@ -1,0 +1,167 @@
+{
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "runtime": "LiteSVM 0.18.1",
+  "seed": 20270105,
+  "passed": 12,
+  "runtime_calls": 120,
+  "calls_by_kernel": {
+    "source_credit_rate_math": 48,
+    "soft_credit_math": 48,
+    "quote_stock_reconcile_math": 12,
+    "portfolio_valuation4": 12
+  },
+  "cu_by_kernel": {
+    "source_credit_rate_math": 129205,
+    "soft_credit_math": 175214,
+    "quote_stock_reconcile_math": 15072,
+    "portfolio_valuation4": 112452
+  },
+  "histories": [
+    {
+      "scenario": 0,
+      "soft_sum": 0,
+      "capital": 711666522876,
+      "deductions": 402436,
+      "no_positive_credit_equity": 711666120440,
+      "soft_inclusive_equity": 711666120440,
+      "gross_maintenance": 1297561625,
+      "gross_initial": 2830238366,
+      "junior_residual": 3680277,
+      "output_sha256": "f22c6d58cb92123c8d61ae8f670be3db93b93aba6e5a5d100edc6253ec3a5b49"
+    },
+    {
+      "scenario": 1,
+      "soft_sum": 2297289741,
+      "capital": 845293019692,
+      "deductions": 299831,
+      "no_positive_credit_equity": 845292719861,
+      "soft_inclusive_equity": 847590009602,
+      "gross_maintenance": 371834716,
+      "gross_initial": 770059400,
+      "junior_residual": 3146609,
+      "output_sha256": "94a9e1c58d4f0710ff7f25ec63ec68fae4eb3ef8218f2966564fbf82419c5c4e"
+    },
+    {
+      "scenario": 2,
+      "soft_sum": 148752414,
+      "capital": 456293249356,
+      "deductions": 299409,
+      "no_positive_credit_equity": 456292949947,
+      "soft_inclusive_equity": 456441702361,
+      "gross_maintenance": 56298833,
+      "gross_initial": 78203335,
+      "junior_residual": 6385099,
+      "output_sha256": "f1f9a4c3588f8e591a59910dce598100e598608681f18c0927d07904a4726a12"
+    },
+    {
+      "scenario": 3,
+      "soft_sum": 81128705,
+      "capital": 803413670851,
+      "deductions": 423493,
+      "no_positive_credit_equity": 803413247358,
+      "soft_inclusive_equity": 803494376063,
+      "gross_maintenance": 878123963,
+      "gross_initial": 1643962895,
+      "junior_residual": 6760873,
+      "output_sha256": "d7f0c20c25c57a61efba4659ab15df47799e0ba298fa1ceeb8d526aae234e47d"
+    },
+    {
+      "scenario": 4,
+      "soft_sum": 116868797,
+      "capital": 47361195897,
+      "deductions": 290679,
+      "no_positive_credit_equity": 47360905218,
+      "soft_inclusive_equity": 47477774015,
+      "gross_maintenance": 491769927,
+      "gross_initial": 652526477,
+      "junior_residual": 3517106,
+      "output_sha256": "42a89a295572640e40827de5075792697e166a6d27ad25a36850f32cd07721ef"
+    },
+    {
+      "scenario": 5,
+      "soft_sum": 424928426,
+      "capital": 391201888672,
+      "deductions": 247853,
+      "no_positive_credit_equity": 391201640819,
+      "soft_inclusive_equity": 391626569245,
+      "gross_maintenance": 715401094,
+      "gross_initial": 1491520229,
+      "junior_residual": 3604549,
+      "output_sha256": "bf9c968d65572b848f49ead508055ffc7880fdbd3182fa346360ce74b7f925f8"
+    },
+    {
+      "scenario": 6,
+      "soft_sum": 129587454,
+      "capital": 429657661941,
+      "deductions": 459708,
+      "no_positive_credit_equity": 429657202233,
+      "soft_inclusive_equity": 429786789687,
+      "gross_maintenance": 554356970,
+      "gross_initial": 1586626020,
+      "junior_residual": 6237188,
+      "output_sha256": "847dd9178361140deb082526eb8668134fb545a1139fe99381662ad14ec8dd5e"
+    },
+    {
+      "scenario": 7,
+      "soft_sum": 187777236,
+      "capital": 756518676382,
+      "deductions": 241783,
+      "no_positive_credit_equity": 756518434599,
+      "soft_inclusive_equity": 756706211835,
+      "gross_maintenance": 94836827,
+      "gross_initial": 238499822,
+      "junior_residual": 9924129,
+      "output_sha256": "c2d1e4e9d36cf0562a4239782cf9f186d53d8ee637454b99f75114dd20e8f50b"
+    },
+    {
+      "scenario": 8,
+      "soft_sum": 223713861,
+      "capital": 921299923312,
+      "deductions": 315763,
+      "no_positive_credit_equity": 921299607549,
+      "soft_inclusive_equity": 921523321410,
+      "gross_maintenance": 327158172,
+      "gross_initial": 574628444,
+      "junior_residual": 3155356,
+      "output_sha256": "c675755eceb57c6da164e9383fccb773ac5ba4ffa7833b0144482e0cae1bd8da"
+    },
+    {
+      "scenario": 9,
+      "soft_sum": 142785758,
+      "capital": 453658044272,
+      "deductions": 366921,
+      "no_positive_credit_equity": 453657677351,
+      "soft_inclusive_equity": 453800463109,
+      "gross_maintenance": 356700495,
+      "gross_initial": 819211498,
+      "junior_residual": 8758848,
+      "output_sha256": "fd92ec4fe09f8565350dbe9df5a0aacb98887dec50676b5fcaa15f905c385eac"
+    },
+    {
+      "scenario": 10,
+      "soft_sum": 324809182,
+      "capital": 426706284314,
+      "deductions": 355421,
+      "no_positive_credit_equity": 426705928893,
+      "soft_inclusive_equity": 427030738075,
+      "gross_maintenance": 421873149,
+      "gross_initial": 907941544,
+      "junior_residual": 6475003,
+      "output_sha256": "26ca5d027810bfb6eaf29e187b43fd7e9ba4d931e7dc50527663f3a2ec7d5f98"
+    },
+    {
+      "scenario": 11,
+      "soft_sum": 65576112,
+      "capital": 136186127037,
+      "deductions": 224922,
+      "no_positive_credit_equity": 136185902115,
+      "soft_inclusive_equity": 136251478227,
+      "gross_maintenance": 69118546,
+      "gross_initial": 532441184,
+      "junior_residual": 3891189,
+      "output_sha256": "3635785826a16fc60b38c90f40a801532a2ead83097c66889c50a34c59af6478"
+    }
+  ],
+  "scope": "synthetic host dataflow, supplied aggregates; no approval or custody"
+}

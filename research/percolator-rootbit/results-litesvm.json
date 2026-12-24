@@ -3,10 +3,10 @@
   "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
   "wasm_sha256": "b3a9c3a8c4afa499d354e66941b73e50e96960ecfea9bbcc204cc688d9b76e78",
   "js_sha256": "f89c11b0c1f4513a5ecc2758683e77e2bb1c45e6c4a3a2955f9d47f383a86211",
-  "fixture_sha256": "245fc1fa53b1ec662d6122eb67ca6791bc70ed66186a55861a6f3106a36785b9",
+  "fixture_sha256": "438e00796506feac0f7ff3e6bf7de1836c0255b57d36d80e8658115030163bee",
   "scope": "fresh local unsigned transaction per fixture; exact writable output bytes or custom rejection; rejection post-state not exposed",
-  "total": 25489,
-  "passed": 25489,
+  "total": 26246,
+  "passed": 26246,
   "failed": 0,
   "suites": {
     "narrow": {
@@ -43,6 +43,10 @@
     },
     "k_leg": {
       "passed": 176,
+      "failed": 0
+    },
+    "credit_stock": {
+      "passed": 757,
       "failed": 0
     }
   },
@@ -572,6 +576,49 @@
       "cu_min": 4478,
       "cu_max": 5248,
       "cu_mean": 4740.599
+    },
+    "source_credit_rate_math": {
+      "passed": 243,
+      "accepted": 215,
+      "expected_rejections": {
+        "103": 1,
+        "140": 25,
+        "141": 1,
+        "142": 1
+      },
+      "failed": 0,
+      "elf_bytes": 45760,
+      "elf_sha256": "f906b6fb4e86c6561bf28bd758c2931500ea05bef17525835668d04ae34569d6",
+      "cu_min": 750,
+      "cu_max": 3221,
+      "cu_mean": 2549.898
+    },
+    "soft_credit_math": {
+      "passed": 322,
+      "accepted": 302,
+      "expected_rejections": {
+        "143": 1,
+        "144": 19
+      },
+      "failed": 0,
+      "elf_bytes": 40000,
+      "elf_sha256": "97c73f061d6f5a279f0e439048defaed40d3aa21ce8700dae8f3e49c79a069ae",
+      "cu_min": 3090,
+      "cu_max": 7117,
+      "cu_mean": 4755.252
+    },
+    "quote_stock_reconcile_math": {
+      "passed": 192,
+      "accepted": 145,
+      "expected_rejections": {
+        "145": 47
+      },
+      "failed": 0,
+      "elf_bytes": 14944,
+      "elf_sha256": "b9f6e9257703a3fd2a402fc782ffda97a334af350ebeb0933fd4520a7400e34c",
+      "cu_min": 1255,
+      "cu_max": 1301,
+      "cu_mean": 1286.503
     }
   },
   "failures": []

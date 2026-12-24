@@ -128,6 +128,21 @@ Eight further K-only histories (64 accepted runtime calls) feed the actual
 returned bytes into subsequent invocations; all match independent integer
 arithmetic. No production state, funds, authorization or live network.
 
+## Milestone 7 — realizable-credit and stock math
+
+Three new offline kernels implement exact source-credit ratio, local
+soft-credit floors, and static quote-stock reconciliation from supplied
+synthetic terms. **41 distinct ELFs** reproduce their receipt hashes.
+**26,246/26,246 standalone LiteSVM calls** passed: 23,319 accepted byte
+matches and 2,927 exact custom rejections. Eight new Z3 lemmas bring the
+mathematical total to 33. Twelve four-leg host dataflows additionally
+exercise 120 runtime calls with no discrepancy. See
+[CREDIT_AND_STOCK.md](CREDIT_AND_STOCK.md).
+
+The eventual separate repository will be created only after the full
+reference, state-machine and verification gates are satisfied. The current
+branch is a research checkpoint, not a complete Percolator port.
+
 ## Reproduce (Python 3.10+)
 
 With trusted, pinned Rootbit source available separately:
@@ -138,6 +153,7 @@ python3 tools/gen_signed.py --check
 python3 tools/gen_risk.py --check
 python3 tools/gen_compact128.py --check
 python3 tools/gen_state.py --check
+python3 tools/gen_credit.py --check
 python3 tests/replay.py --compiler /path/to/rootbit-dev
 python3 tests/replay_wide.py --compiler /path/to/rootbit-dev --samples 150 --composition-samples 2
 python3 tests/replay_full.py --compiler /path/to/rootbit-dev --samples 80 --digit-samples 500
@@ -149,6 +165,8 @@ python3 tests/replay_state.py --compiler /path/to/rootbit-dev --samples 160 --se
 python3 tests/replay_funding_leg.py --compiler /path/to/rootbit-dev --samples 100 --sequence-samples 8
 python3 tests/replay_k_leg.py --compiler /path/to/rootbit-dev --samples 100 --sequence-samples 8
 python3 proofs/check_state.py
+python3 tests/replay_credit.py --compiler /path/to/rootbit-dev
+python3 proofs/check_credit.py
 python3 tests/replay_composed.py --compiler /path/to/rootbit-dev --scenarios 3 --ticks 4
 python3 tools/build_all.py --compiler /path/to/rootbit-dev --output /tmp/percolator-elfs
 ```

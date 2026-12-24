@@ -1,0 +1,54 @@
+{
+  "z3_version": "4.13.3.0",
+  "scope": "arithmetic lemmas only, not compiler, credit provenance or protocol equivalence",
+  "lemmas": {
+    "sequential_saturating_claim_subtraction": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "7803a28d3bb95ae4f4e83585afc96ec20a252ea67fb7bda0467821b52f17560e",
+      "proved": true
+    },
+    "available_backing_nonnegative": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "4862ea4de8d8682e13017e3de1c7cbdfdde76d1f66abd818f15849100547578c",
+      "proved": true
+    },
+    "credit_scaled_product_fits_wide": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "c81ff041e1942f26760bf0f02f19448d15a82709c9f566c8c862465a0454e54c",
+      "proved": true
+    },
+    "credit_rate_floor_conservative": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "3e2f7c83ed75fc4b9b3840a5f1fe4f4bcc12b18f1b044c62f292b27e3e67fc3c",
+      "proved": true
+    },
+    "soft_credit_floor_is_bounded": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "ad398181e2196d3463a9a60d2b3aa6741aec5eab43a706e7bf2661529858d4f8",
+      "proved": true
+    },
+    "soft_credit_second_floor_is_bounded": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "ecc43cad8d31f8b363e4b2b2874833cebb75ed7260be5c7d2f63c102fcd13d42",
+      "proved": true
+    },
+    "stock_subtractions_equal_residual": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "5cbe1c3bd3c7a989c70754708af8cfa454866b4978e409ac65205bd24f42725b",
+      "proved": true
+    },
+    "stock_reclassification_preserves_total": {
+      "assumptions": "sat",
+      "negated_conclusion": "unsat",
+      "smt_sha256": "3a79558b00abf0f2817c6ce434c10a31a395fbd6212ef07f155e524dd93e9763",
+      "proved": true
+    }
+  }
+}

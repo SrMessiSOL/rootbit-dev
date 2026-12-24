@@ -71,9 +71,9 @@ disabled. No real keys, RPC or external network calls. The pinned Playground
 `measure` API returns CU and writable account post-bytes on success; on
 failure it returns the transaction error, not rollback account bytes.
 
-`results-litesvm.json` records all 25,489 standalone replay invocations across
-38 distinct generated programs: 22,657 accepted calculations match the
-expected writable bytes and 2,832 expected custom errors match exactly.
+`results-litesvm.json` records all 26,246 standalone replay invocations across
+41 distinct generated programs: 23,319 accepted calculations match the
+expected writable bytes and 2,927 expected custom errors match exactly.
 Runtime rejection post-state is not exposed by the Playground API; error
 codes were checked, not runtime rollback account bytes. The independent
 Python simulator's rollback model was also tested, separately.
@@ -98,6 +98,12 @@ and used in the next call. All final state hashes matched the reference and
 local simulator replay. No single-transaction atomicity or real protocol
 state machine claim.
 
+## Milestone 7 credit and stock arithmetic
+
+Three further pure kernels and 120 composed actual LiteSVM calls are
+covered in [CREDIT_AND_STOCK.md](CREDIT_AND_STOCK.md). The complete
+standalone replay now includes their 757 cases.
+
 ## Reproduction from a trusted pinned Rootbit checkout
 
 The external WASM is not copied into this project. Use the two files under
@@ -106,10 +112,13 @@ The runners reject a mismatched JS, WASM or ELF hash. Node.js 24 was used.
 
 ```sh
 python3 tools/gen_state.py --check
+python3 tools/gen_credit.py --check
 python3 tests/replay_state.py --compiler /path/to/rootbit-dev --samples 160 --sequence-samples 12
 python3 tests/replay_funding_leg.py --compiler /path/to/rootbit-dev --samples 100 --sequence-samples 8
 python3 tests/replay_k_leg.py --compiler /path/to/rootbit-dev --samples 100 --sequence-samples 8
 python3 proofs/check_state.py
+python3 tests/replay_credit.py --compiler /path/to/rootbit-dev
+python3 proofs/check_credit.py
 python3 tests/replay_composed.py --compiler /path/to/rootbit-dev --scenarios 3 --ticks 4
 python3 tools/build_all.py --compiler /path/to/rootbit-dev --output /tmp/percolator-elfs
 python3 tests/export_litesvm.py --compiler /path/to/rootbit-dev --elfs /tmp/percolator-elfs --output /tmp/percolator-all.jsonl
@@ -118,6 +127,7 @@ python3 tests/export_litesvm.py --compiler /path/to/rootbit-dev --elfs /tmp/perc
 node tests/run_litesvm.cjs /path/to/rootbit-dev/docs /tmp/percolator-elfs /tmp/percolator-elfs/manifest.json /tmp/percolator-paired.jsonl
 python3 tests/replay_composed.py --compiler /path/to/rootbit-dev --scenarios 3 --ticks 4 --svm-dir /path/to/rootbit-dev/docs --elfs /tmp/percolator-elfs
 python3 tests/replay_k_runtime.py --compiler /path/to/rootbit-dev --svm-dir /path/to/rootbit-dev/docs --elfs /tmp/percolator-elfs
+python3 tests/replay_credit_runtime.py --compiler /path/to/rootbit-dev --svm-dir /path/to/rootbit-dev/docs --elfs /tmp/percolator-elfs
 ```
 
 The exact original Rust oracle is not run here: no Rust compiler is installed.
