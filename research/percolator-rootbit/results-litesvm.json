@@ -3,10 +3,10 @@
   "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
   "wasm_sha256": "b3a9c3a8c4afa499d354e66941b73e50e96960ecfea9bbcc204cc688d9b76e78",
   "js_sha256": "f89c11b0c1f4513a5ecc2758683e77e2bb1c45e6c4a3a2955f9d47f383a86211",
-  "fixture_sha256": "41b331ac7ed818b60e0018aab6a23070849f7581ad1ade0c7ed9fab6e4d23ea5",
+  "fixture_sha256": "1877a23799268af69d9d9ecb71b6d6514194e3609c7413760000862bb3d33265",
   "scope": "fresh local unsigned transaction per fixture; exact writable output bytes or custom rejection; rejection post-state not exposed",
-  "total": 26623,
-  "passed": 26623,
+  "total": 26770,
+  "passed": 26770,
   "failed": 0,
   "suites": {
     "narrow": {
@@ -50,11 +50,15 @@
       "failed": 0
     },
     "integrated_engine": {
-      "passed": 163,
+      "passed": 165,
       "failed": 0
     },
     "reservation_state": {
       "passed": 214,
+      "failed": 0
+    },
+    "position_observation_lifecycle": {
+      "passed": 145,
       "failed": 0
     }
   },
@@ -654,23 +658,24 @@
       "cu_mean": 19973.477
     },
     "state_integrated_portfolio4": {
-      "passed": 75,
-      "accepted": 65,
+      "passed": 77,
+      "accepted": 67,
       "expected_rejections": {
         "103": 1,
-        "120": 2,
+        "120": 1,
         "130": 1,
         "141": 1,
         "150": 1,
         "151": 1,
-        "152": 3
+        "152": 3,
+        "159": 1
       },
       "failed": 0,
-      "elf_bytes": 34984,
-      "elf_sha256": "5fb37ec1a1d93bda22d536b172a2c888e583e7ae53e487520bbd280b10c8be0a",
-      "cu_min": 3879,
-      "cu_max": 3879,
-      "cu_mean": 3879
+      "elf_bytes": 35800,
+      "elf_sha256": "2be9197a5451803803d34717d7d0afcd3fba74dcdfb8b30584908e793fefea74",
+      "cu_min": 3883,
+      "cu_max": 3979,
+      "cu_mean": 3884.791
     },
     "state_reservation_book4": {
       "passed": 214,
@@ -693,6 +698,30 @@
       "cu_min": 3650,
       "cu_max": 3782,
       "cu_mean": 3726.41
+    },
+    "state_synthetic_position_lifecycle": {
+      "passed": 145,
+      "accepted": 89,
+      "expected_rejections": {
+        "120": 16,
+        "121": 1,
+        "122": 1,
+        "123": 1,
+        "130": 1,
+        "150": 1,
+        "151": 2,
+        "152": 3,
+        "153": 10,
+        "159": 1,
+        "160": 2,
+        "161": 17
+      },
+      "failed": 0,
+      "elf_bytes": 15712,
+      "elf_sha256": "058335cd22adf1089020ac72c47a88dc6a89031af65f93e0e453618e029ba731",
+      "cu_min": 5755,
+      "cu_max": 6176,
+      "cu_mean": 5934.562
     }
   },
   "failures": []

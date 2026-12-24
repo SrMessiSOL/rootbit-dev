@@ -155,6 +155,17 @@ leg output against the three independent F/K/B programs.
 See [ENGINE_INTEGRATION.md](ENGINE_INTEGRATION.md). This remains a partial
 state-machine research port, not a production implementation.
 
+## Milestone 9 — synthetic observation lifecycle
+
+A dedicated versioned lifecycle kernel supports synthetic attach,
+resize, detach and idle observation at validated revision/rounding
+boundaries while preserving historical index accumulators. The
+portfolio kernel now includes inactive legs. **45 distinct ELFs**,
+**26,770/26,770 standalone LiteSVM calls** and 42 mathematical lemmas.
+Six new actual runtime histories exercise 108 calls with two writable
+records. See [POSITION_LIFECYCLE.md](POSITION_LIFECYCLE.md).
+No production trade, clearing or collateral lifecycle is implemented.
+
 ## Reproduce (Python 3.10+)
 
 With trusted, pinned Rootbit source available separately:
@@ -168,6 +179,7 @@ python3 tools/gen_state.py --check
 python3 tools/gen_credit.py --check
 python3 tools/gen_engine.py --check
 python3 tools/gen_reservation.py --check
+python3 tools/gen_lifecycle.py --check
 python3 tests/replay.py --compiler /path/to/rootbit-dev
 python3 tests/replay_wide.py --compiler /path/to/rootbit-dev --samples 150 --composition-samples 2
 python3 tests/replay_full.py --compiler /path/to/rootbit-dev --samples 80 --digit-samples 500
@@ -184,6 +196,7 @@ python3 proofs/check_credit.py
 python3 tests/replay_engine.py --compiler /path/to/rootbit-dev
 python3 tests/replay_reservation.py --compiler /path/to/rootbit-dev
 python3 proofs/check_reservation.py
+python3 tests/replay_lifecycle.py --compiler /path/to/rootbit-dev
 python3 tests/replay_composed.py --compiler /path/to/rootbit-dev --scenarios 3 --ticks 4
 python3 tools/build_all.py --compiler /path/to/rootbit-dev --output /tmp/percolator-elfs
 ```

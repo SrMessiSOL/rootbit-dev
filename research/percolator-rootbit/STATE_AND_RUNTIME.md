@@ -71,9 +71,9 @@ disabled. No real keys, RPC or external network calls. The pinned Playground
 `measure` API returns CU and writable account post-bytes on success; on
 failure it returns the transaction error, not rollback account bytes.
 
-`results-litesvm.json` records all 26,623 standalone replay invocations across
-44 distinct generated programs: 23,593 accepted calculations match the
-expected writable bytes and 3,030 expected custom errors match exactly.
+`results-litesvm.json` records all 26,770 standalone replay invocations across
+45 distinct generated programs: 23,684 accepted calculations match the
+expected writable bytes and 3,086 expected custom errors match exactly.
 Runtime rejection post-state is not exposed by the Playground API; error
 codes were checked, not runtime rollback account bytes. The independent
 Python simulator's rollback model was also tested, separately.
@@ -111,6 +111,12 @@ a separate canonical synthetic reserve record are described in
 [ENGINE_INTEGRATION.md](ENGINE_INTEGRATION.md). The complete standalone
 replay adds 377 cases; another 544 runtime calls cover chained histories.
 
+## Milestone 9 observation lifecycle
+
+A synthetic position observation lifecycle and inactive portfolio slots add
+147 standalone cases and 108 runtime calls. See
+[POSITION_LIFECYCLE.md](POSITION_LIFECYCLE.md).
+
 ## Reproduction from a trusted pinned Rootbit checkout
 
 The external WASM is not copied into this project. Use the two files under
@@ -122,6 +128,7 @@ python3 tools/gen_state.py --check
 python3 tools/gen_credit.py --check
 python3 tools/gen_engine.py --check
 python3 tools/gen_reservation.py --check
+python3 tools/gen_lifecycle.py --check
 python3 tests/replay_state.py --compiler /path/to/rootbit-dev --samples 160 --sequence-samples 12
 python3 tests/replay_funding_leg.py --compiler /path/to/rootbit-dev --samples 100 --sequence-samples 8
 python3 tests/replay_k_leg.py --compiler /path/to/rootbit-dev --samples 100 --sequence-samples 8
@@ -131,6 +138,7 @@ python3 proofs/check_credit.py
 python3 tests/replay_engine.py --compiler /path/to/rootbit-dev
 python3 tests/replay_reservation.py --compiler /path/to/rootbit-dev
 python3 proofs/check_reservation.py
+python3 tests/replay_lifecycle.py --compiler /path/to/rootbit-dev
 python3 tests/replay_composed.py --compiler /path/to/rootbit-dev --scenarios 3 --ticks 4
 python3 tools/build_all.py --compiler /path/to/rootbit-dev --output /tmp/percolator-elfs
 python3 tests/export_litesvm.py --compiler /path/to/rootbit-dev --elfs /tmp/percolator-elfs --output /tmp/percolator-all.jsonl

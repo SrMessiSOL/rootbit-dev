@@ -111,22 +111,23 @@
       "accepted_local_steps_max": 20461
     },
     "state_integrated_portfolio4": {
-      "passed": 75,
-      "accepted": 65,
+      "passed": 77,
+      "accepted": 67,
       "expected_rejections": {
         "103": 1,
-        "120": 2,
+        "120": 1,
         "130": 1,
         "141": 1,
         "150": 1,
         "151": 1,
-        "152": 3
+        "152": 3,
+        "159": 1
       },
-      "elf_bytes": 34984,
-      "elf_sha256": "5fb37ec1a1d93bda22d536b172a2c888e583e7ae53e487520bbd280b10c8be0a",
-      "accepted_local_steps_min": 3879,
-      "accepted_local_steps_mean": 3879,
-      "accepted_local_steps_max": 3879
+      "elf_bytes": 35800,
+      "elf_sha256": "2be9197a5451803803d34717d7d0afcd3fba74dcdfb8b30584908e793fefea74",
+      "accepted_local_steps_min": 3883,
+      "accepted_local_steps_mean": 3884.791,
+      "accepted_local_steps_max": 3979
     }
   }
 }

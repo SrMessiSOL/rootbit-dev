@@ -1,0 +1,103 @@
+{
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "runtime": "LiteSVM 0.18.1",
+  "scope": "synthetic position observation lifecycle; no production opening/resizing/clearing or funds",
+  "passed_histories": 6,
+  "runtime_calls": 108,
+  "calls_by_kernel": {
+    "state_synthetic_position_lifecycle": 72,
+    "state_integrated_leg_refresh": 18,
+    "state_integrated_portfolio4": 18
+  },
+  "expected_rejections": {
+    "state_synthetic_position_lifecycle": 6,
+    "state_integrated_leg_refresh": 0,
+    "state_integrated_portfolio4": 0
+  },
+  "accepted_cu_by_kernel": {
+    "state_synthetic_position_lifecycle": 385245,
+    "state_integrated_leg_refresh": 348129,
+    "state_integrated_portfolio4": 70758
+  },
+  "histories": [
+    {
+      "history": 0,
+      "epoch": 3,
+      "active_legs": 3,
+      "control_revisions": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "final_portfolio_sha256": "2d77611b15bdbaf42feae19b9df4063460b6af9534e9366328ea2869f6dda7a9",
+      "dataflow_sha256": "6a25cd76266f72103ef0fadf63ff6085baa638b8ea30a34a1c085e76150e23be"
+    },
+    {
+      "history": 1,
+      "epoch": 3,
+      "active_legs": 3,
+      "control_revisions": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "final_portfolio_sha256": "aac69e159efa42e2e951fa07da5a14de98565bae63b2219a97d393f215503e3e",
+      "dataflow_sha256": "a2395eeb13efe6807cad955d26e4800a478932e578cc33c21ee82760f65e2358"
+    },
+    {
+      "history": 2,
+      "epoch": 3,
+      "active_legs": 3,
+      "control_revisions": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "final_portfolio_sha256": "5a8127a20486496ef1a9dfc693cd20072a10dc56cdb49ac172fe9a2d6f2f03c4",
+      "dataflow_sha256": "078e8614c3cfc1e60333a9b80761928c4e2348a16bba204ba2bc7d75c41d5693"
+    },
+    {
+      "history": 3,
+      "epoch": 3,
+      "active_legs": 3,
+      "control_revisions": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "final_portfolio_sha256": "616e28542f26fbc2cb50963f161718b050052af6486ceb72d025eb6133bcaa3f",
+      "dataflow_sha256": "819ec636db1a22773debe7d0dabae229756cd27a136bf1b6a8e6f1bd8c5c8aef"
+    },
+    {
+      "history": 4,
+      "epoch": 3,
+      "active_legs": 3,
+      "control_revisions": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "final_portfolio_sha256": "db19e4b5f5e94b1295d34c7ac9717971e7224f32fa06acbdd55ca74b504e5017",
+      "dataflow_sha256": "c9c3468ac1c68075e73b4dd2d472705d62df00a4983f9685662773838cb4571c"
+    },
+    {
+      "history": 5,
+      "epoch": 3,
+      "active_legs": 3,
+      "control_revisions": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "final_portfolio_sha256": "ba4556d9940dc43fcbdb82bb9bd4d65fb016553e6804e5ecbfd3d60fa51367df",
+      "dataflow_sha256": "cbf4aa689f9527294400f42baf276ebe2dd882515da19a7183f61ccabecdd831"
+    }
+  ]
+}

@@ -52,6 +52,7 @@ jobs:
           python3 tools/gen_credit.py --check
           python3 tools/gen_engine.py --check
           python3 tools/gen_reservation.py --check
+          python3 tools/gen_lifecycle.py --check
           python3 tools/build_all.py --compiler ../.. --output "${RUNNER_TEMP}/percolator-elfs"
           python3 tests/export_litesvm.py --compiler ../.. --elfs "${RUNNER_TEMP}/percolator-elfs" --output "${RUNNER_TEMP}/percolator-all.jsonl"
           node tests/run_litesvm.cjs ../../docs "${RUNNER_TEMP}/percolator-elfs" "${RUNNER_TEMP}/percolator-elfs/manifest.json" "${RUNNER_TEMP}/percolator-all.jsonl" > "${RUNNER_TEMP}/percolator-runtime.json"
@@ -66,3 +67,5 @@ jobs:
           diff -u results-engine-runtime.json "${RUNNER_TEMP}/percolator-engine-runtime.json"
           python3 tests/replay_reservation_runtime.py --compiler ../.. --svm-dir ../../docs --elfs "${RUNNER_TEMP}/percolator-elfs" > "${RUNNER_TEMP}/percolator-reservation-runtime.json"
           diff -u results-reservation-runtime.json "${RUNNER_TEMP}/percolator-reservation-runtime.json"
+          python3 tests/replay_lifecycle_runtime.py --compiler ../.. --svm-dir ../../docs --elfs "${RUNNER_TEMP}/percolator-elfs" > "${RUNNER_TEMP}/percolator-lifecycle-runtime.json"
+          diff -u results-lifecycle-runtime.json "${RUNNER_TEMP}/percolator-lifecycle-runtime.json"

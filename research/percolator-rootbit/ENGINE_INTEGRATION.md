@@ -3,6 +3,8 @@
 Reference: Percolator v16.9.1, pinned upstream
 `afdadecaf807ff6f39a7f752e35d0cc5b2042ae1`, and the Rootbit compiler
 `4238011c7e32a4922df309674d36c92acb06b314` (3.7.0).
+This records the milestone-8 baseline; milestone 9 supersedes portfolio
+aggregation to include inactive legs (see [POSITION_LIFECYCLE.md](POSITION_LIFECYCLE.md)).
 This is an independent mathematical research implementation, not the
 production Percolator account ABI or a live financial protocol.
 
@@ -60,7 +62,7 @@ that could authorize actual actions.
   Together with milestone 7, 42 mathematical lemmas, not formal compiler
   or full-protocol equivalence.
 
-The complete regression is **44 hash-reproducible ELFs and 26,623/26,623
+The milestone-8 regression was **44 hash-reproducible ELFs and 26,623/26,623
 standalone LiteSVM calls** (23,593 accepted byte matches and 3,030 exact
 expected rejections). The integrated leg's 65 accepted standalone
 fixtures measured 19,418–20,461 local runtime CU (mean 19,973.477);

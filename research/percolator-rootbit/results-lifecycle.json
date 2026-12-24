@@ -1,0 +1,41 @@
+{
+  "compiler": "3.7.0",
+  "compiler_commit": "4238011c7e32a4922df309674d36c92acb06b314",
+  "seed": 20270110,
+  "measurement": "local simulator instruction count",
+  "layout": {
+    "control_bytes": 40,
+    "control_fields": [
+      "version",
+      "instance",
+      "asset_index",
+      "side",
+      "revision"
+    ]
+  },
+  "kernels": {
+    "state_synthetic_position_lifecycle": {
+      "passed": 145,
+      "accepted": 89,
+      "expected_rejections": {
+        "120": 16,
+        "121": 1,
+        "122": 1,
+        "123": 1,
+        "130": 1,
+        "150": 1,
+        "151": 2,
+        "152": 3,
+        "153": 10,
+        "159": 1,
+        "160": 2,
+        "161": 17
+      },
+      "elf_bytes": 15712,
+      "elf_sha256": "058335cd22adf1089020ac72c47a88dc6a89031af65f93e0e453618e029ba731",
+      "accepted_local_steps_min": 5755,
+      "accepted_local_steps_mean": 5934.562,
+      "accepted_local_steps_max": 6176
+    }
+  }
+}

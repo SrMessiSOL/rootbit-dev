@@ -16,10 +16,17 @@ require leg0.instance == book.instance else 150
 require leg0.asset_index == 0 else 151
 require leg0.side <= 1 else 103
 require leg0.sequence == target_sequence else 152
-require leg0.basis > 0 else 120
 require leg0.basis <= 100000000000000 else 120
 require leg0.quantity1 == 0 else 120
 require leg0.quantity0 <= 100000000000000 else 120
+if leg0.basis == 0
+require (leg0.weight0 | leg0.weight1) == 0 else 159
+require (leg0.quantity0 | leg0.quantity1) == 0 else 159
+require (leg0.notional0 | leg0.notional1) == 0 else 159
+require (leg0.maintenance0 | leg0.maintenance1) == 0 else 159
+require (leg0.initial0 | leg0.initial1) == 0 else 159
+require (leg0.b_rem0 | leg0.b_rem1) == 0 else 159
+end
 if leg0.f_cumulative1 == 9223372036854775808
 require leg0.f_cumulative0 != 0 else 110
 end
@@ -31,10 +38,17 @@ require leg1.instance == book.instance else 150
 require leg1.asset_index == 1 else 151
 require leg1.side <= 1 else 103
 require leg1.sequence == target_sequence else 152
-require leg1.basis > 0 else 120
 require leg1.basis <= 100000000000000 else 120
 require leg1.quantity1 == 0 else 120
 require leg1.quantity0 <= 100000000000000 else 120
+if leg1.basis == 0
+require (leg1.weight0 | leg1.weight1) == 0 else 159
+require (leg1.quantity0 | leg1.quantity1) == 0 else 159
+require (leg1.notional0 | leg1.notional1) == 0 else 159
+require (leg1.maintenance0 | leg1.maintenance1) == 0 else 159
+require (leg1.initial0 | leg1.initial1) == 0 else 159
+require (leg1.b_rem0 | leg1.b_rem1) == 0 else 159
+end
 if leg1.f_cumulative1 == 9223372036854775808
 require leg1.f_cumulative0 != 0 else 110
 end
@@ -46,10 +60,17 @@ require leg2.instance == book.instance else 150
 require leg2.asset_index == 2 else 151
 require leg2.side <= 1 else 103
 require leg2.sequence == target_sequence else 152
-require leg2.basis > 0 else 120
 require leg2.basis <= 100000000000000 else 120
 require leg2.quantity1 == 0 else 120
 require leg2.quantity0 <= 100000000000000 else 120
+if leg2.basis == 0
+require (leg2.weight0 | leg2.weight1) == 0 else 159
+require (leg2.quantity0 | leg2.quantity1) == 0 else 159
+require (leg2.notional0 | leg2.notional1) == 0 else 159
+require (leg2.maintenance0 | leg2.maintenance1) == 0 else 159
+require (leg2.initial0 | leg2.initial1) == 0 else 159
+require (leg2.b_rem0 | leg2.b_rem1) == 0 else 159
+end
 if leg2.f_cumulative1 == 9223372036854775808
 require leg2.f_cumulative0 != 0 else 110
 end
@@ -61,10 +82,17 @@ require leg3.instance == book.instance else 150
 require leg3.asset_index == 3 else 151
 require leg3.side <= 1 else 103
 require leg3.sequence == target_sequence else 152
-require leg3.basis > 0 else 120
 require leg3.basis <= 100000000000000 else 120
 require leg3.quantity1 == 0 else 120
 require leg3.quantity0 <= 100000000000000 else 120
+if leg3.basis == 0
+require (leg3.weight0 | leg3.weight1) == 0 else 159
+require (leg3.quantity0 | leg3.quantity1) == 0 else 159
+require (leg3.notional0 | leg3.notional1) == 0 else 159
+require (leg3.maintenance0 | leg3.maintenance1) == 0 else 159
+require (leg3.initial0 | leg3.initial1) == 0 else 159
+require (leg3.b_rem0 | leg3.b_rem1) == 0 else 159
+end
 if leg3.f_cumulative1 == 9223372036854775808
 require leg3.f_cumulative0 != 0 else 110
 end

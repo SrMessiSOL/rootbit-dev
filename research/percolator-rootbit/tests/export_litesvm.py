@@ -18,6 +18,7 @@ import replay_k_leg as k_leg
 import replay_credit as credit
 import replay_engine as engine
 import replay_reservation as reservation
+import replay_lifecycle as lifecycle
 
 ROOT=wide.ROOT
 
@@ -93,6 +94,7 @@ def all_cases():
     for name,cases in engine.fixtures().items():
         yield "integrated_engine",name,cases
     yield "reservation_state","state_reservation_book4",reservation.fixtures()
+    yield "position_observation_lifecycle","state_synthetic_position_lifecycle",lifecycle.fixtures()
 
 
 

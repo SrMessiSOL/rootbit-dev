@@ -115,7 +115,8 @@ def portfolio_ref(legs,b,expected_sequence,target_sequence):
         if l["asset_index"]!=i:return 151,b
         if l["side"]>1:return 103,b
         if l["sequence"]!=target_sequence:return 152,b
-        if not 0<l["basis"]<=MAX_Q or value(l,"quantity")>MAX_Q:return 120,b
+        if l["basis"]>MAX_Q or value(l,"quantity")>MAX_Q:return 120,b
+        if not l["basis"] and any(value(l,k) for k in ("weight","quantity","notional","maintenance","initial","b_rem")):return 159,b
         if I128_MIN in (value(l,"f_cumulative",True),value(l,"k_cumulative",True)):return 110,b
     out=b|{"sequence":target_sequence}
     for f in ("notional","maintenance","initial"):
@@ -175,6 +176,8 @@ def fixtures(seed=20270106,samples=64):
         p_rows.append((legs[:2]+[legs[2]|{field:v}]+legs[3:],port,0,1))
     p_rows += [(legs,port,1,1),(legs,port,0,0),
                (legs[:3]+[legs[3]|words("notional",U128_MAX)],port,0,1)]
+    idle=[l|{"basis":0}|{f+str(w):0 for f in ("weight","quantity","notional","maintenance","initial","b_rem") for w in range(2)} for l in legs]
+    p_rows += [(idle,port,0,1),(legs[:3]+idle[3:],port,0,1)]
     # Full-width synthetic totals; exercise sign extension and carry.
     for _ in range(samples):
         ls=[l|words("notional",rng.randrange(U128_MAX//4+1))|

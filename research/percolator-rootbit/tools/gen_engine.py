@@ -74,8 +74,12 @@ def aggregate():
         body += [f"require {leg}.version == 1 else 130",f"require {leg}.instance == book.instance else 150",
                  f"require {leg}.asset_index == {i} else 151",f"require {leg}.side <= 1 else 103",
                  f"require {leg}.sequence == target_sequence else 152",
-                 f"require {leg}.basis > 0 else 120",f"require {leg}.basis <= {MAX_Q} else 120",
+                 f"require {leg}.basis <= {MAX_Q} else 120",
                  f"require {leg}.quantity1 == 0 else 120",f"require {leg}.quantity0 <= {MAX_Q} else 120"]
+        body += [f"if {leg}.basis == 0"]
+        for k in ("weight","quantity","notional","maintenance","initial","b_rem"):
+            body += [f"require ({leg}.{k}0 | {leg}.{k}1) == 0 else 159"]
+        body += ["end"]
         for k in ("f_cumulative","k_cumulative"):
             body += [f"if {leg}.{k}1 == {1<<63}",f"require {leg}.{k}0 != 0 else 110","end"]
     # Sum each quantity into six radix-2^32 words. Risk sums must fit U128.
